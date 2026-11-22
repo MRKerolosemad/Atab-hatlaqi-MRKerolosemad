@@ -1101,3 +1101,39 @@ body.printing-diploma #certModal {
   width: 100vw;
   height: 100vh;
 }
+
+/* ========================================================
+   المرحلة 11: مملكة الجينات والوراثة (تصميم خاص بلون وراثي متوهج)
+======================================================== */
+.stage-node-btn.theme-genetics {
+  border-color: #C084FC !important;
+  background: linear-gradient(135deg, #3B0764 0%, #6B21A8 50%, #9333EA 100%) !important;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.5) !important;
+}
+.stage-node-btn.theme-genetics .node-num {
+  background: #FDE047 !important;
+  color: #3B0764 !important;
+  font-weight: 800 !important;
+}
+.stage-node-btn.theme-genetics .node-icon {
+  filter: drop-shadow(0 0 6px #FDE047);
+}
+.stage-node-btn.theme-genetics.current {
+  animation: pulse-genetics 1.5s infinite !important;
+}
+.stage-row.theme-genetics .stage-tooltip {
+  background: linear-gradient(135deg, #2E1065, #581C87) !important;
+  border: 1px solid #C084FC !important;
+  color: #FDE047 !important;
+}
+@keyframes pulse-genetics {
+  0% {
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.8), 0 0 20px rgba(168, 85, 247, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(168, 85, 247, 0), 0 0 25px rgba(168, 85, 247, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0), 0 0 20px rgba(168, 85, 247, 0.5);
+  }
+}

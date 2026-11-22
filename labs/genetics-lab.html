@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XYK1ZMZPK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5XYK1ZMZPK');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المعمل الافتراضي لعلم الوراثة والأليلات – منصة أتعب هتلاقي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap">
+<link rel="stylesheet" href="../css/brand.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  :root {
+    --lab-p: #6B21A8;
+    --lab-p-light: #9333EA;
+    --lab-gold: #F59E0B;
+    --lab-blue: #0284C7;
+  }
+  
+  .lab-header {
+    background: linear-gradient(135deg, #1E1035 0%, #3B0764 50%, #581C87 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 22px;
+    border: 2px solid #C084FC;
+    box-shadow: 0 10px 25px rgba(107,33,168,0.25);
+  }
+  .lab-header h1 {
+    font-size: 26px;
+    margin: 8px 0 4px;
+    font-family: 'Reem Kufi', 'Cairo', sans-serif;
+  }
+  .lab-header p {
+    color: #E9D5FF;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* أزرار التبويبات بالمعمل */
+  .lab-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .lab-tab-btn {
+    font: inherit;
+    font-weight: 700;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+  .lab-tab-btn:hover {
+    border-color: var(--lab-p);
+  }
+  .lab-tab-btn.active {
+    background: linear-gradient(135deg, var(--lab-p), var(--lab-p-light));
+    color: #fff;
+    border-color: var(--lab-p-light);
+    box-shadow: 0 4px 14px rgba(107,33,168,0.3);
+  }
+
+  .tab-content-panel {
+    display: none;
+  }
+  .tab-content-panel.active {
+    display: block;
+  }
+
+  /* واجهة المحاكي */
+  .sim-panel {
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+  }
+
+  .parents-select-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .parent-box {
+    background: var(--surface2);
+    border-radius: 14px;
+    padding: 18px;
+    border: 2px solid var(--line);
+    text-align: center;
+  }
+  .parent-box.father { border-color: #38BDF8; }
+  .parent-box.mother { border-color: #F472B6; }
+
+  .genotype-picker {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .pick-btn {
+    font: inherit;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pick-btn.selected {
+    background: #6B21A8;
+    color: #fff;
+    border-color: #A855F7;
+    box-shadow: 0 2px 8px rgba(107,33,168,0.3);
+  }
+
+  /* شبكة بانيت (Punnett Square) التفاعلية */
+  .punnett-wrap {
+    margin: 24px auto;
+    max-width: 540px;
+    background: var(--surface2);
+    border-radius: 16px;
+    padding: 18px;
+    border: 2px solid #A855F7;
+  }
+  .punnett-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 8px;
+    text-align: center;
+  }
+  .punnett-header-cell {
+    background: #6B21A8;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 12px;
+    border-radius: 10px;
+    width: 25%;
+  }
+  .punnett-child-cell {
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 8px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .punnett-child-cell.highlight {
+    transform: scale(1.04);
+    box-shadow: 0 4px 12px rgba(107,33,168,0.25);
+  }
+  .child-eye-icon {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .child-geno {
+    font-size: 20px;
+    font-weight: 800;
+    display: block;
+  }
+  .child-pheno {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* إحصائيات ونسب النتائج */
+  .stats-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .stat-card {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    border: 1px solid var(--line);
+  }
+  .stat-card b {
+    display: block;
+    font-size: 24px;
+    margin-top: 4px;
+  }
+
+  /* شريط التكبير المجهري */
+  .zoom-levels {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 0;
+    margin-bottom: 18px;
+  }
+  .zoom-step-btn {
+    font: inherit;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: var(--surface2);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .zoom-step-btn.active {
+    background: #6B21A8;
+    color: #fff;
+    border-color: #C084FC;
+  }
+  .zoom-viewer-box {
+    background: #0F172A;
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    text-align: center;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 2px solid #38BDF8;
+  }
+</style>
+</head>
+<body>
+<script src="../js/layout.js" data-root="../" data-page="labs/genetics-lab.html"></script>
+
+<div class="wrap"><main>
+
+<!-- هيدر المعمل الافتراضي -->
+<section class="lab-header">
+  <span style="background:#FDE047;color:#3B0764;padding:3px 10px;border-radius:6px;font-weight:800;font-size:12px">معمل تفاعلي ثلاثي الأبعاد 🔬</span>
+  <h1>المعمل الافتراضي لعلم الوراثة والأليلات (Virtual Genetics Lab)</h1>
+  <p>جرّب بنفسك: تزاوج أليلات الآباء، انعزال الأمشاج بالانقسام الميوزي، تعبئة مربع بانيت، حساب النسب الإحصائية، واستكشف مستويات الخلية والـ DNA عملياً!</p>
+</section>
+
+<!-- أزرار التبويبات -->
+<div class="lab-tabs" role="tablist">
+  <button type="button" class="lab-tab-btn active" onclick="switchLabTab(1)">
+    <span>🔬</span><span>1. محاكي تزاوج الأليلات ومربع بانيت</span>
+  </button>
+  <button type="button" class="lab-tab-btn" onclick="switchLabTab(2)">
+    <span>🔍</span><span>2. مستكشف مستويات الخلية والـ DNA</span>
+  </button>
+  <button type="button" class="lab-tab-btn" onclick="switchLabTab(3)">
+    <span>🏆</span><span>3. تحديات المعمل وألغاز الوراثة</span>
+  </button>
+</div>
+
+<!-- ========================================================
+     التبويب 1: محاكي تزاوج الأليلات ومربع بانيت
+======================================================== -->
+<div class="tab-content-panel active" id="labPane1">
+  <div class="sim-panel">
+    <h2 style="font-size:22px;color:var(--c-v);margin:0 0 12px">
+      <span>👁️</span><span>محاكي توارث لون العيون (B = بني سائد ، b = أزرق متنحٍ)</span>
+    </h2>
+    <p class="guide">اختر الطراز الجيني لكل من الأب والأم، ثم اضغط «إجراء التزاوج والإخصاب» لترى انعزال الأمشاج وظهور الأبناء والنسب المئوية!</p>
+
+    <!-- اختيار الآباء -->
+    <div class="parents-select-grid">
+      <!-- الأب -->
+      <div class="parent-box father">
+        <div style="font-size:36px">👨</div>
+        <h3 style="margin:4px 0;color:#0284C7">الأب (Father)</h3>
+        <p style="font-size:14px;color:var(--ink-light);margin:0" id="fatherPhenoText">عيون بنية هجينة (Bb)</p>
+        <div class="genotype-picker" id="fatherPicker">
+          <button type="button" class="pick-btn" onclick="setParent('father', 'BB')">BB (بني نقي)</button>
+          <button type="button" class="pick-btn selected" onclick="setParent('father', 'Bb')">Bb (بني هجين)</button>
+          <button type="button" class="pick-btn" onclick="setParent('father', 'bb')">bb (أزرق متنحٍ)</button>
+        </div>
+      </div>
+
+      <!-- الأم -->
+      <div class="parent-box mother">
+        <div style="font-size:36px">👩</div>
+        <h3 style="margin:4px 0;color:#DB2777">الأم (Mother)</h3>
+        <p style="font-size:14px;color:var(--ink-light);margin:0" id="motherPhenoText">عيون بنية هجينة (Bb)</p>
+        <div class="genotype-picker" id="motherPicker">
+          <button type="button" class="pick-btn" onclick="setParent('mother', 'BB')">BB (بني نقي)</button>
+          <button type="button" class="pick-btn selected" onclick="setParent('mother', 'Bb')">Bb (بني هجين)</button>
+          <button type="button" class="pick-btn" onclick="setParent('mother', 'bb')">bb (أزرق متنحٍ)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- زر إجراء التزاوج -->
+    <div style="text-align:center;margin:18px 0">
+      <button type="button" class="btn" style="background:#6B21A8;color:#fff;font-size:17px;font-weight:800;padding:12px 28px;box-shadow:0 4px 16px rgba(107,33,168,0.35)" onclick="runCross()">
+        <span>⚡</span><span>إجراء التزاوج والإخصاب (Cross & Fertilize)</span>
+      </button>
+    </div>
+
+    <!-- شبكة مربع بانيت التفاعلية -->
+    <div class="punnett-wrap" id="punnettContainer">
+      <h3 style="text-align:center;color:#6B21A8;margin:0 0 12px">مربع بانيت (Punnett Square) وتوزيع الأبناء:</h3>
+      <table class="punnett-table">
+        <tr>
+          <td style="font-weight:800;color:var(--ink-light)">الأمشاج ➔</td>
+          <td class="punnett-header-cell" id="pCellM1">B</td>
+          <td class="punnett-header-cell" id="pCellM2">b</td>
+        </tr>
+        <tr>
+          <td class="punnett-header-cell" style="background:#0284C7" id="pCellF1">B</td>
+          <td class="punnett-child-cell" id="child1">
+            <span class="child-eye-icon" id="cEye1">👁️</span>
+            <span class="child-geno" id="cGeno1">BB</span>
+            <span class="child-pheno" id="cPheno1">عيون بنية (نقية)</span>
+          </td>
+          <td class="punnett-child-cell" id="child2">
+            <span class="child-eye-icon" id="cEye2">👁️</span>
+            <span class="child-geno" id="cGeno2">Bb</span>
+            <span class="child-pheno" id="cPheno2">عيون بنية (هجينة)</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="punnett-header-cell" style="background:#0284C7" id="pCellF2">b</td>
+          <td class="punnett-child-cell" id="child3">
+            <span class="child-eye-icon" id="cEye3">👁️</span>
+            <span class="child-geno" id="cGeno3">Bb</span>
+            <span class="child-pheno" id="cPheno3">عيون بنية (هجينة)</span>
+          </td>
+          <td class="punnett-child-cell" id="child4">
+            <span class="child-eye-icon" id="cEye4">👁️</span>
+            <span class="child-geno" id="cGeno4">bb</span>
+            <span class="child-pheno" id="cPheno4">عيون زرقاء (نقية)</span>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- نتائج وإحصائيات التزاوج -->
+    <div class="stats-summary">
+      <div class="stat-card">
+        <span style="color:#854D0E;font-weight:700">نسبة العيون البنية (سائد)</span>
+        <b style="color:#854D0E" id="statBrownPct">75% (3 من 4)</b>
+      </div>
+      <div class="stat-card">
+        <span style="color:#0284C7;font-weight:700">نسبة العيون الزرقاء (متنحٍ)</span>
+        <b style="color:#0284C7" id="statBluePct">25% (1 من 4)</b>
+      </div>
+      <div class="stat-card">
+        <span style="color:#7C3AED;font-weight:700">النسبة الوراثية المظهرية</span>
+        <b style="color:#7C3AED" id="statRatioText">3 بني : 1 أزرق</b>
+      </div>
+    </div>
+
+    <!-- التفسير العلمي الذكي -->
+    <div class="card" style="background:var(--surface2);border-inline-start:5px solid #6B21A8;margin-top:14px;padding:14px 18px" id="explanationBox">
+      <b>💡 التفسير العلمي للنتيجة:</b>
+      <p style="margin:6px 0 0;line-height:1.7" id="explanationText">
+        بما أن كلاً من الأب والأم هجين (Bb)، فقد أنتج كل منهما نوعين من الأمشاج: مشيج يحمل أليل (B) ومشيج يحمل أليل (b). عند التقاء المشيجين (b) و (b)، تكون فرد بطراز (bb) ظهرت عليه صفة العيون الزرقاء بنسبة 25%!
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     التبويب 2: مستكشف مستويات الخلية والـ DNA
+======================================================== -->
+<div class="tab-content-panel" id="labPane2">
+  <div class="sim-panel">
+    <h2 style="font-size:22px;color:var(--c-v);margin:0 0 12px">
+      <span>🔍</span><span>المستكشف المجهري للشفرة الوراثية: من الخلية إلى الأليل</span>
+    </h2>
+    <p class="guide">اضغط على أي مستوى للغوص مجهرياً ورؤية التفاصيل والشفرة الكيميائية الحية:</p>
+
+    <!-- شريط مستويات التكبير -->
+    <div class="zoom-levels">
+      <button type="button" class="zoom-step-btn active" onclick="setZoomLevel(1)">1. الخلية 🧫</button>
+      <button type="button" class="zoom-step-btn" onclick="setZoomLevel(2)">2. النواة 🔮</button>
+      <button type="button" class="zoom-step-btn" onclick="setZoomLevel(3)">3. الكروموسوم 🧵</button>
+      <button type="button" class="zoom-step-btn" onclick="setZoomLevel(4)">4. الـ DNA 🧬</button>
+      <button type="button" class="zoom-step-btn" onclick="setZoomLevel(5)">5. الجين 🏷️</button>
+      <button type="button" class="zoom-step-btn" onclick="setZoomLevel(6)">6. الأليل 🎨</button>
+    </div>
+
+    <!-- عارض التكبير المجهري -->
+    <div class="zoom-viewer-box" id="zoomViewer">
+      <div id="zoomGraphic" style="font-size:64px;margin-bottom:12px">🧫</div>
+      <h3 style="font-size:24px;color:#FDE047;margin:0 0 8px" id="zoomTitle">المستوى 1: الخلية (The Cell)</h3>
+      <p style="max-width:650px;line-height:1.8;color:#E2E8F0;font-size:16px;margin:0" id="zoomDesc">
+        وحدة البناء والوظيفة الأساسية في جسم الكائن الحي. تحتوي على عضيات مختلفة تسبح في السيتوبلازم، وفي مركزها تقع النواة غرفة العمليات الرئيسية.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     التبويب 3: تحديات وألغاز المعمل
+======================================================== -->
+<div class="tab-content-panel" id="labPane3">
+  <div class="sim-panel">
+    <h2 style="font-size:22px;color:var(--c-v);margin:0 0 12px">
+      <span>🏆</span><span>تحديات المحقق الوراثي (Genetics Quests)</span>
+    </h2>
+    <p class="guide">نفذ التحديات بالتحكم في الآباء وحل الألغاز الوراثية لتحصد نقاط التميز:</p>
+
+    <!-- التحدي 1 -->
+    <div class="card" style="background:var(--surface2);border-radius:14px;padding:16px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <b>🎯 التحدي الأول: لغز الطفل أزرق العينين</b>
+        <span style="background:#FDE047;color:#14284B;padding:3px 8px;border-radius:6px;font-weight:800;font-size:12px">+20 نقطة</span>
+      </div>
+      <p style="margin:8px 0;line-height:1.7">
+        المطلوب: اضبط طرازي الأب والأم بحيث يكون كلاهما عيونه <b>بنية ظاهرياً</b>، ولكن تظهر إمكانية ولادة طفل أزرق العينين (bb)!
+      </p>
+      <button type="button" class="btn" style="background:#6B21A8;color:#fff" onclick="testQuest(1)">تحقق من إنجاز التحدي الأول ✓</button>
+      <div id="qFb1" style="margin-top:8px;font-weight:700"></div>
+    </div>
+
+    <!-- التحدي 2 -->
+    <div class="card" style="background:var(--surface2);border-radius:14px;padding:16px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <b>🎯 التحدي الثاني: النقاء التام 100%</b>
+        <span style="background:#FDE047;color:#14284B;padding:3px 8px;border-radius:6px;font-weight:800;font-size:12px">+20 نقطة</span>
+      </div>
+      <p style="margin:8px 0;line-height:1.7">
+        المطلوب: اضبط الآباء بحيث تكون جميع الأبناء (100%) يحملون عيوناً بنية <b>سائدة نقية (BB)</b>!
+      </p>
+      <button type="button" class="btn" style="background:#6B21A8;color:#fff" onclick="testQuest(2)">تحقق من إنجاز التحدي الثاني ✓</button>
+      <div id="qFb2" style="margin-top:8px;font-weight:700"></div>
+    </div>
+
+    <!-- التحدي 3 -->
+    <div class="card" style="background:var(--surface2);border-radius:14px;padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <b>🎯 التحدي الثالث: التساوي 50% بني : 50% أزرق</b>
+        <span style="background:#FDE047;color:#14284B;padding:3px 8px;border-radius:6px;font-weight:800;font-size:12px">+20 نقطة</span>
+      </div>
+      <p style="margin:8px 0;line-height:1.7">
+        المطلوب: اضبط الآباء بحيث تكون نسبة الأبناء ذوي العيون البنية 50% ونسبة العيون الزرقاء 50%!
+      </p>
+      <button type="button" class="btn" style="background:#6B21A8;color:#fff" onclick="testQuest(3)">تحقق من إنجاز التحدي الثالث ✓</button>
+      <div id="qFb3" style="margin-top:8px;font-weight:700"></div>
+    </div>
+  </div>
+</div>
+
+<p style="margin-top:20px">
+  <a class="btn alt" href="genetics.html">← العودة لشرح درس الوراثة</a>
+  <a class="btn" href="../grade3.html" style="margin-inline-start:8px">الصف الثالث الإعدادي</a>
+</p>
+
+</main></div>
+
+<script>
+  // حالة المحاكي
+  var currentFather = 'Bb';
+  var currentMother = 'Bb';
+
+  function setParent(parent, geno) {
+    if (parent === 'father') {
+      currentFather = geno;
+      var fPicker = document.getElementById('fatherPicker').querySelectorAll('.pick-btn');
+      fPicker.forEach(function(b) {
+        b.classList.toggle('selected', b.textContent.indexOf(geno) !== -1);
+      });
+      var fTxt = document.getElementById('fatherPhenoText');
+      if (geno === 'BB') fTxt.textContent = 'عيون بنية نقية (BB)';
+      else if (geno === 'Bb') fTxt.textContent = 'عيون بنية هجينة (Bb)';
+      else fTxt.textContent = 'عيون زرقاء متنحية (bb)';
+    } else {
+      currentMother = geno;
+      var mPicker = document.getElementById('motherPicker').querySelectorAll('.pick-btn');
+      mPicker.forEach(function(b) {
+        b.classList.toggle('selected', b.textContent.indexOf(geno) !== -1);
+      });
+      var mTxt = document.getElementById('motherPhenoText');
+      if (geno === 'BB') mTxt.textContent = 'عيون بنية نقية (BB)';
+      else if (geno === 'Bb') mTxt.textContent = 'عيون بنية هجينة (Bb)';
+      else mTxt.textContent = 'عيون زرقاء متنحية (bb)';
+    }
+    runCross();
+  }
+
+  function runCross() {
+    var fAlleles = [currentFather[0], currentFather[1]];
+    var mAlleles = [currentMother[0], currentMother[1]];
+
+    document.getElementById('pCellF1').textContent = fAlleles[0];
+    document.getElementById('pCellF2').textContent = fAlleles[1];
+    document.getElementById('pCellM1').textContent = mAlleles[0];
+    document.getElementById('pCellM2').textContent = mAlleles[1];
+
+    var children = [
+      formatGeno(fAlleles[0], mAlleles[0]),
+      formatGeno(fAlleles[0], mAlleles[1]),
+      formatGeno(fAlleles[1], mAlleles[0]),
+      formatGeno(fAlleles[1], mAlleles[1])
+    ];
+
+    var brownCount = 0;
+    var blueCount = 0;
+
+    children.forEach(function(geno, idx) {
+      var n = idx + 1;
+      var isBrown = geno.indexOf('B') !== -1;
+      if (isBrown) brownCount++; else blueCount++;
+
+      var eyeEl = document.getElementById('cEye' + n);
+      var genoEl = document.getElementById('cGeno' + n);
+      var phenoEl = document.getElementById('cPheno' + n);
+
+      genoEl.textContent = geno;
+      if (geno === 'BB') {
+        eyeEl.textContent = '👁️';
+        eyeEl.style.color = '#854D0E';
+        phenoEl.textContent = 'عيون بنية (نقية)';
+        phenoEl.style.color = '#854D0E';
+      } else if (geno === 'Bb') {
+        eyeEl.textContent = '👁️';
+        eyeEl.style.color = '#B45309';
+        phenoEl.textContent = 'عيون بنية (هجينة)';
+        phenoEl.style.color = '#B45309';
+      } else {
+        eyeEl.textContent = '👁️';
+        eyeEl.style.color = '#0284C7';
+        phenoEl.textContent = 'عيون زرقاء (متنحية)';
+        phenoEl.style.color = '#0284C7';
+      }
+    });
+
+    var bPct = Math.round((brownCount / 4) * 100);
+    var uPct = Math.round((blueCount / 4) * 100);
+
+    document.getElementById('statBrownPct').textContent = bPct + '% (' + brownCount + ' من 4)';
+    document.getElementById('statBluePct').textContent = uPct + '% (' + blueCount + ' من 4)';
+    document.getElementById('statRatioText').textContent = brownCount + ' بني : ' + blueCount + ' أزرق';
+
+    // التفسير
+    var exp = document.getElementById('explanationText');
+    if (brownCount === 4 && blueCount === 0) {
+      if (currentFather === 'BB' && currentMother === 'BB') {
+        exp.textContent = 'جميع الأبناء (100%) يحملون عيوناً بنية نقية (BB) لعدم وجود أي أليل متنحٍ لدى الوالدين.';
+      } else {
+        exp.textContent = 'جميع الأبناء (100%) عيونهم بنية ظاهرياً لأن الأليل السائد (B) يسود سيادة تامة على أليل التنحي (b).';
+      }
+    } else if (brownCount === 3 && blueCount === 1) {
+      exp.textContent = 'اجتماع أبوين هجينين (Bb × Bb) يعطي النسبة المندلية الشهيرة 3 بني : 1 أزرق، وتظهر العيون الزرقاء عند التقاء أليلي التنحي (bb) بنسبة 25%.';
+    } else if (brownCount === 2 && blueCount === 2) {
+      exp.textContent = 'تزاوج فرد هجين (Bb) مع فرد متنحٍ (bb) يعطي نسبة متساوية: 50% عيون بنية هجينة : 50% عيون زرقاء متنحية بنسبة 1 : 1.';
+    } else {
+      exp.textContent = 'جميع الأبناء (100%) عيونهم زرقاء نقية (bb) لأن كلا الأبوين يحملان الصفة المتنحية النقية فقط.';
+    }
+  }
+
+  function formatGeno(a1, a2) {
+    if (a1 === 'B' || a2 === 'B') {
+      return (a1 === 'B' && a2 === 'b') || (a1 === 'b' && a2 === 'B') ? 'Bb' : 'BB';
+    }
+    return 'bb';
+  }
+
+  // تبديل التبويبات
+  window.switchLabTab = function(idx) {
+    var btns = document.querySelectorAll('.lab-tab-btn');
+    var panes = document.querySelectorAll('.tab-content-panel');
+    btns.forEach(function(b, i) { b.classList.toggle('active', i === (idx - 1)); });
+    panes.forEach(function(p, i) { p.classList.toggle('active', i === (idx - 1)); });
+  };
+
+  // بيانات التكبير المجهري
+  var ZOOM_DATA = {
+    1: { g: '🧫', t: 'المستوى 1: الخلية (The Cell)', d: 'وحدة البناء الأساسية للكائن الحي. تحتوي على عضيات مختلفة تسبح في السيتوبلازم، وفي مركزها تقع النواة غرفة العمليات الرئيسية.' },
+    2: { g: '🔮', t: 'المستوى 2: النواة (Nucleus)', d: 'مركز التحكم والقيادة للخلية، محاطة بغشاء نووي وتحفظ المادة الوراثية على شكل شبكة كروماتينية تتحول لكروموسومات أثناء الانقسام.' },
+    3: { g: '🧵', t: 'المستوى 3: الكروموسوم (Chromosome)', d: 'تركيب خيطي يتكون من كروماتيدين متصلين عند السنترومير. كل كروماتيد يحتوي على جزيء واحد متصل من الحمض النووي DNA ملتف حول بروتينات.' },
+    4: { g: '🧬', t: 'المستوى 4: جزيء الـ DNA', d: 'شريط حلزوني مزدوج (Double Helix) طويل جداً يحمل الشفرة الكيميائية للحياة، ويتكون من تتابع النيوكليوتيدات (أزواج القواعد النيتروجينية).' },
+    5: { g: '🏷️', t: 'المستوى 5: الجين (The Gene)', d: 'مقطع محدد من جزيء الـ DNA مسؤول عن ظهور صفة وراثية معينة في الكائن الحي (مثل جين لون العيون أو شكل الشعر).' },
+    6: { g: '🎨', t: 'المستوى 6: الأليل (The Allele)', d: 'نسخة محددة من الجين الواحد. اختلاف الأليلات وتوزيعها هو المسؤول عن تنوع الألوان والصفات بين أفراد النوع الواحد (أليل بني B وأليل أزرق b).' }
+  };
+
+  window.setZoomLevel = function(lvl) {
+    var btns = document.querySelectorAll('.zoom-step-btn');
+    btns.forEach(function(b, idx) { b.classList.toggle('active', idx === (lvl - 1)); });
+    var data = ZOOM_DATA[lvl];
+    document.getElementById('zoomGraphic').textContent = data.g;
+    document.getElementById('zoomTitle').textContent = data.t;
+    document.getElementById('zoomDesc').textContent = data.d;
+  };
+
+  // فحص التحديات
+  window.testQuest = function(qNum) {
+    var fb = document.getElementById('qFb' + qNum);
+    if (qNum === 1) {
+      if (currentFather === 'Bb' && currentMother === 'Bb') {
+        fb.style.color = '#10B981';
+        fb.innerHTML = '🎉 أحسنت ببراعة! كلاهما عيونه بنية هجينة (Bb)، واجتمع أليلا التنحي (bb) لينجبا طفلاً أزرق العينين!';
+      } else {
+        fb.style.color = '#EF4444';
+        fb.innerHTML = '❌ لم تكتمل الشروط بعد! يجب أن يكون كلا الأبوين عيونه بنية (يحمل أليل B) وهجين (يحمل أليل b) في نفس الوقت.';
+      }
+    } else if (qNum === 2) {
+      if (currentFather === 'BB' && currentMother === 'BB') {
+        fb.style.color = '#10B981';
+        fb.innerHTML = '🎉 مبروك! كلا الأبوين نقي (BB) فكانت نسبة الأبناء 100% عيون بنية نقية (BB).';
+      } else {
+        fb.style.color = '#EF4444';
+        fb.innerHTML = '❌ تأكد من جعل الأب والأم كلاهما (BB) بنياً نقياً!';
+      }
+    } else if (qNum === 3) {
+      if ((currentFather === 'Bb' && currentMother === 'bb') || (currentFather === 'bb' && currentMother === 'Bb')) {
+        fb.style.color = '#10B981';
+        fb.innerHTML = '🎉 عبقري! تزاوج هجين (Bb) مع متنحٍ (bb) يعطي تماماً 50% عيون بنية و50% عيون زرقاء.';
+      } else {
+        fb.style.color = '#EF4444';
+        fb.innerHTML = '❌ للحصول على نسبة 50% إلى 50%، اجعل أحد الأبوين (Bb) هجين والآخر (bb) متنحٍ!';
+      }
+    }
+  };
+
+  // تشغيل المحاكاة مبدئياً
+  runCross();
+</script>
+<script src="../js/config.js"></script>
+<script src="../js/helper.js" data-page="genetics-lab" data-logo="../assets/logo.png"></script>
+</body>
+</html>

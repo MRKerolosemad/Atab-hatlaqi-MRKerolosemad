@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XYK1ZMZPK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5XYK1ZMZPK');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الأول: الوراثة وتنوع الصفات (الجزء الأول) – منصة أتعب هتلاقي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap">
+<link rel="stylesheet" href="../css/brand.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  :root {
+    --g-purple-dark: #1E1035;
+    --g-purple-main: #6B21A8;
+    --g-purple-light: #A855F7;
+    --g-neon-blue: #06B6D4;
+    --g-gold: #F59E0B;
+  }
+
+  /* هيدر سينمائي مشوق للدرس كأنه رحلة */
+  .genetics-hero {
+    background: linear-gradient(135deg, #0F172A 0%, #2E1065 50%, #4C1D95 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 24px;
+    border: 2px solid #A855F7;
+    box-shadow: 0 10px 30px rgba(107, 33, 168, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .genetics-hero::before {
+    content: '';
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.25) 0%, transparent 70%);
+    top: -60px;
+    left: -60px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .genetics-hero-badge {
+    background: #FDE047;
+    color: #3B0764;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 13px;
+    display: inline-block;
+  }
+  .genetics-hero h1 {
+    font-size: 28px;
+    margin: 12px 0 6px;
+    color: #fff;
+    font-family: 'Reem Kufi', 'Cairo', sans-serif;
+  }
+  .genetics-hero .hero-sub {
+    color: #E9D5FF;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 720px;
+  }
+
+  /* شريط الإجراءات السريعة والمرفقات */
+  .action-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .btn-pdf {
+    background: linear-gradient(135deg, #D97706, #B45309) !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.4) !important;
+    border: 2px solid #FDE68A !important;
+  }
+  .btn-lab {
+    background: linear-gradient(135deg, #0284C7, #0369A1) !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4) !important;
+  }
+
+  /* بطاقات المحطات الاستكشافية */
+  .station-card {
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    position: relative;
+  }
+  .station-badge {
+    position: absolute;
+    top: -14px;
+    right: 22px;
+    background: linear-gradient(135deg, #6B21A8, #9333EA);
+    color: #fff;
+    padding: 3px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(107,33,168,0.3);
+  }
+  .station-title {
+    font-size: 22px;
+    color: var(--c-v);
+    margin: 8px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* صناديق التعريفات والشروحات */
+  .bio-concept {
+    background: linear-gradient(135deg, rgba(147, 51, 234, 0.08), rgba(6, 182, 212, 0.08));
+    border-inline-start: 5px solid #9333EA;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .bio-concept b {
+    color: #6B21A8;
+  }
+
+  /* تصميم الدرع والمقارنة البصرية */
+  .shield-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .shield-box {
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    border: 2px solid var(--line);
+    background: var(--surface2);
+  }
+  .shield-box.dominant {
+    border-color: #F59E0B;
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), transparent);
+  }
+  .shield-box.recessive {
+    border-color: #06B6D4;
+    background: linear-gradient(180deg, rgba(6, 182, 212, 0.08), transparent);
+  }
+  .shield-icon {
+    font-size: 42px;
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+
+  /* معادلات لون العيون البصرية */
+  .eye-equation-row {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-weight: 700;
+  }
+  .eye-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .eye-brown { color: #854D0E; font-weight: 800; }
+  .eye-blue { color: #0284C7; font-weight: 800; }
+
+  /* بنك التدريبات التفاعلية */
+  .practice-box {
+    background: var(--surface2);
+    border: 2px dashed #9333EA;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .q-item {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+  }
+  .q-title {
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .opt-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .opt-btn {
+    font: inherit;
+    font-weight: 600;
+    text-align: start;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 2px solid var(--line);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .opt-btn:hover {
+    border-color: #9333EA;
+    background: rgba(147, 51, 234, 0.05);
+  }
+  .opt-btn.correct {
+    border-color: #10B981 !important;
+    background: #ECFDF5 !important;
+    color: #065F46 !important;
+  }
+  .opt-btn.wrong {
+    border-color: #EF4444 !important;
+    background: #FEF2F2 !important;
+    color: #991B1B !important;
+  }
+  .q-feedback {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    display: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* ورقة PDF القابلة للطباعة المباشرة */
+  #pdfCheatSheet {
+    display: none;
+  }
+  @media print {
+    body * { visibility: hidden; }
+    #pdfCheatSheet, #pdfCheatSheet * { visibility: visible; }
+    #pdfCheatSheet {
+      display: block !important;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px;
+      background: #fff;
+      color: #000;
+      direction: rtl;
+    }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<script src="../js/layout.js" data-root="../" data-page="labs/genetics.html"></script>
+
+<div class="wrap"><main>
+
+<!-- الهيدر السينمائي للدرس -->
+<section class="genetics-hero">
+  <span class="genetics-hero-badge">الوحدة الثالثة: المنهج المطور 2026 🧬</span>
+  <h1>الدرس الأول: الوراثة وتنوع الصفات</h1>
+  <p class="hero-sub">
+    «مخطط الحياة: كيف تكتب الشفرة الجينية تنوعنا؟» – رحلة استكشافية حماسية وممتعة نغوص فيها معًا إلى داخل النواة لنفك أسرار الكروموسومات، الـ DNA، الأليلات، صراع السيادة التامة، ولغز لون العيون والشعر!
+  </p>
+  <div class="action-bar">
+    <a href="#download-pdf" class="btn btn-pdf" onclick="triggerPdfDownload()">📥 حمّل ملف الحصة (PDF)</a>
+    <a href="genetics-lab.html" class="btn btn-lab">🔬 ادخل المعمل الافتراضي للوراثة</a>
+    <a href="#practiceBank" class="btn" style="background:#7C3AED;color:#fff">🎯 بنك التدريبات التفاعلية</a>
+    <a href="../quiz.html" class="btn alt" style="border-color:#FDE047;color:#fff">📝 الاختبار والشهادة</a>
+    <a href="../journey.html" class="btn alt" style="border-color:#FDE047;color:#fff">🚀 مرحلة الجينات في رحلة النجوم</a>
+  </div>
+</section>
+
+<!-- بطاقة المرفقات التعليمية: حمّل ملف الحصة PDF -->
+<div class="card" id="download-pdf" style="background:linear-gradient(135deg, #FEF3C7, #FFFBEB);border:2px solid #D97706;border-radius:16px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+  <div style="flex:1 1 300px">
+    <span style="background:#D97706;color:#fff;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:800">مرفق الحصة التعليمي 📄</span>
+    <h2 style="font-size:20px;color:#92400E;margin:6px 0 4px">ملف الحصة المصور – تلخيص الجزء الأول (PDF)</h2>
+    <p style="color:#B45309;font-size:14.5px;margin:0">
+      يحتوي على كافة خرائط المفاهيم، شفرة الرموز (BB, Bb, bb)، معادلات لون العيون، أسئلة «علل» النموذجية وملاحظات مستر كيرلس عماد جاهزة للمذاكرة والطباعة بجودة عالية.
+    </p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button type="button" class="btn btn-pdf" onclick="window.print()" style="font-size:15px;display:inline-flex;align-items:center;gap:6px">
+      <span>🖨️</span><span>طباعة / حفظ كـ PDF فوري</span>
+    </button>
+  </div>
+</div>
+
+<!-- ========================================================
+     المحطة 1: لغز التشابه والاختلاف وعلم الوراثة
+======================================================== -->
+<section class="station-card">
+  <span class="station-badge">المحطة 1 🚩</span>
+  <h2 class="station-title"><span>🔍</span><span>لغز التشابه والاختلاف.. ما هو علم الوراثة؟</span></h2>
+  
+  <p style="font-size:16px;line-height:1.8">
+    هل وقفت يومًا أمام المرآة وسألت نفسك: <b>«لماذا أشبه والدي في لون العينين، بينما ملمس شعري يشبه والدتي تمامًا؟ ولماذا يمتلك أخي صفة لا توجد عند أي منا؟»</b>
+  </p>
+
+  <div class="bio-concept">
+    <b>💡 تعريف علم الوراثة (Genetics):</b><br>
+    هو العلم الذي يفسر أوجه <u>التشابه</u> و<u>الاختلاف</u> في الصفات الوراثية بين أفراد النوع الواحد، وكيفية انتقالها من الآباء إلى الأبناء عبر الأجيال المتعاقبة.
+  </div>
+
+  <p style="line-height:1.8">
+    أطلق العلماء مصطلح <b>الصفات الوراثية</b> على الصفات التي يرثها الأبناء من الآباء (مثل: لون العينين، ملمس الشعر، فصيلة الدم)، وتنتقل هذه الصفات عبر شفرة كيميائية بالغة الدقة!
+  </p>
+</section>
+
+<!-- ========================================================
+     المحطة 2: رحلة إلى داخل الخلية (أين توجد الشفرة؟)
+======================================================== -->
+<section class="station-card">
+  <span class="station-badge">المحطة 2 🚩</span>
+  <h2 class="station-title"><span>🧬</span><span>رحلة إلى أعماق الخلية: من الخلية إلى الأليل</span></h2>
+
+  <p style="line-height:1.8">
+    لنأخذ غواصة مجهرية وننطلق في رحلة متدرجة من العالم الخارجي وصولاً إلى أصغر وحدة شفرة:
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0;text-align:center">
+    <div style="background:var(--surface2);border-radius:12px;padding:14px;border:1px solid var(--line)">
+      <div style="font-size:32px">🧫</div>
+      <b style="color:var(--c-v);display:block;margin:6px 0">1. الخلية</b>
+      <small style="color:var(--ink-light)">وحدة البناء الأساسية للكائن الحي.</small>
+    </div>
+    <div style="background:var(--surface2);border-radius:12px;padding:14px;border:1px solid var(--line)">
+      <div style="font-size:32px">🔮</div>
+      <b style="color:var(--c-v);display:block;margin:6px 0">2. النواة</b>
+      <small style="color:var(--ink-light)">مركز التحكم والحافظة للمادة الوراثية.</small>
+    </div>
+    <div style="background:var(--surface2);border-radius:12px;padding:14px;border:1px solid var(--line)">
+      <div style="font-size:32px">🧵</div>
+      <b style="color:var(--c-v);display:block;margin:6px 0">3. الكروموسوم</b>
+      <small style="color:var(--ink-light)">تركيب خيطي من كروماتيدين عند السنترومير.</small>
+    </div>
+    <div style="background:var(--surface2);border-radius:12px;padding:14px;border:1px solid var(--line)">
+      <div style="font-size:32px">🧬</div>
+      <b style="color:var(--c-v);display:block;margin:6px 0">4. جزيء الـ DNA</b>
+      <small style="color:var(--ink-light)">شريط لولبي طويل ملتف حول بروتينات.</small>
+    </div>
+    <div style="background:var(--surface2);border-radius:12px;padding:14px;border:1px solid var(--line)">
+      <div style="font-size:32px">🏷️</div>
+      <b style="color:var(--c-v);display:block;margin:6px 0">5. الجين (Gene)</b>
+      <small style="color:var(--ink-light)">مقطع من DNA مسؤول عن صفة وراثية.</small>
+    </div>
+    <div style="background:var(--surface2);border-radius:12px;padding:14px;border:2px solid #A855F7">
+      <div style="font-size:32px">🎨</div>
+      <b style="color:#7C3AED;display:block;margin:6px 0">6. الأليل (Allele)</b>
+      <small style="color:var(--ink-light)">نسخة من الجين تؤدي للتنوع الوراثي!</small>
+    </div>
+  </div>
+
+  <div class="bio-concept">
+    <b>💡 ما هو الأليل (Allele)؟</b><br>
+    هو <b>نسخة من الجين الواحد</b>. توجد لنفس الجين نسخ متعددة تؤدي إلى التنوع في ظهور الصفة الوراثية (مثل: جين لون العين له أليل بني، وأليل أزرق، وأليل أخضر).
+  </div>
+</section>
+
+<!-- ========================================================
+     المحطة 3: النواقل – كيف تنتقل الشفرة؟ (الأمشاج)
+======================================================== -->
+<section class="station-card">
+  <span class="station-badge">المحطة 3 🚩</span>
+  <h2 class="station-title"><span>🚀</span><span>النواقل: كيف تسافر الشفرة عبر الأمشاج؟</span></h2>
+
+  <div style="overflow-x:auto;margin:14px 0">
+    <table style="width:100%;border-collapse:collapse;text-align:center">
+      <thead>
+        <tr style="background:var(--c-v);color:#fff">
+          <th style="padding:10px;border-radius:0 10px 0 0">المقارنة</th>
+          <th style="padding:10px">في الإنسان</th>
+          <th style="padding:10px;border-radius:10px 0 0 0">في النبات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:var(--surface2);border-bottom:1px solid var(--line)">
+          <td style="padding:10px;font-weight:700">المناسل المذكرة تنتج</td>
+          <td style="padding:10px">الخصية تنتج <b>حيوانات منوية</b></td>
+          <td style="padding:10px">المتك ينتج <b>حبوب لقاح</b></td>
+        </tr>
+        <tr style="background:var(--surface);border-bottom:1px solid var(--line)">
+          <td style="padding:10px;font-weight:700">المناسل المؤنثة تنتج</td>
+          <td style="padding:10px">المبيض ينتج <b>بويضات</b></td>
+          <td style="padding:10px">المبيض ينتج <b>بويضات</b></td>
+        </tr>
+        <tr style="background:var(--surface2)">
+          <td style="padding:10px;font-weight:700">كمية المادة الوراثية</td>
+          <td colspan="2" style="padding:10px;color:#B45309;font-weight:800">
+            تحتوي الأمشاج على <u>نصف المادة الوراثية</u> للنوع (أليل واحد فقط لكل صفة)
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========================================================
+     المحطة 4: رياضيات الوراثة (الانقسام والإخصاب)
+======================================================== -->
+<section class="station-card">
+  <span class="station-badge">المحطة 4 🚩</span>
+  <h2 class="station-title"><span>➗</span><span>رياضيات الوراثة: الانعزال والاندماج</span></h2>
+
+  <div class="bio-concept">
+    <b>قاعدة وراثية ذهبية:</b> يتحكم في كل صفة وراثية <b>أليلان</b> (نسختان من الجين)، أحدهما موروث من الأب والآخر من الأم!
+  </div>
+
+  <div style="background:var(--surface2);border-radius:14px;padding:16px;margin:12px 0;line-height:1.9">
+    <b>1. أثناء تكوين الأمشاج (الانقسام الميوزي):</b> ينعزل زوج الأليلات لدى كل من الأبوين، فيحمل كل مشيج أليلاً واحداً فقط.<br>
+    <b>2. عند حدوث الإخصاب:</b> تندمج نواة المشيج المذكر (أليل 1) مع نواة المشيج المؤنث (أليل 1) ليتكون فرد جديد يمتلك نسختين (أليلين) لكل صفة وراثية!
+  </div>
+</section>
+
+<!-- ========================================================
+     المحطة 5: صراع الأليلات ومبدأ السيادة التامة
+======================================================== -->
+<section class="station-card">
+  <span class="station-badge">المحطة 5 🚩</span>
+  <h2 class="station-title"><span>🛡️</span><span>صراع الأليلات: مبدأ السيادة التامة (Dominance)</span></h2>
+
+  <p style="line-height:1.8">
+    إذا حصل الفرد على أليلين مختلفين لنفس الصفة (أحدهما للعيون البنية والآخر للعيون الزرقاء).. فمن ينتصر؟
+  </p>
+
+  <div class="shield-grid">
+    <div class="shield-box dominant">
+      <span class="shield-icon">🛡️✨</span>
+      <h3 style="color:#B45309;margin:0 0 6px">الأليل السائد (Dominant)</h3>
+      <p style="font-size:14.5px;line-height:1.7;margin:0">
+        الأليل القوي الذي <b>يظهر تأثيره (يسود)</b> على الصفة الوراثية سواء وجد مع أليل مماثل له أو مع أليل متنحٍ.
+      </p>
+    </div>
+
+    <div class="shield-box recessive">
+      <span class="shield-icon">🛡️🌫️</span>
+      <h3 style="color:#0284C7;margin:0 0 6px">الأليل المتنحي (Recessive)</h3>
+      <p style="font-size:14.5px;line-height:1.7;margin:0">
+        الأليل الضعيف الذي <b>يختفي تأثيره تمامًا</b> في وجود الأليل السائد، ولا يظهر إلا عند اجتماعه مع أليل متنحٍ مماثل له.
+      </p>
+    </div>
+  </div>
+
+  <div class="bio-concept" style="border-inline-start-color:#F59E0B">
+    <b>🏆 مبدأ السيادة التامة:</b><br>
+    ظهور صفة الأليل السائد على الفرد واختفاء الصفة المتنحية المضادة لها عند اجتماعهما معًا في فرد هجين.
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px">
+    <div style="background:var(--surface2);border-radius:12px;padding:14px;border:1px solid var(--line)">
+      <b style="color:var(--c-v)">الفرد النقي (Homozygous):</b><br>
+      يحمل أليلين متماثلين (سائد + سائد) أو (متنحي + متنحي).<br>
+      <i>ملحوظة: الصفة المتنحية دائمًا نقية!</i>
+    </div>
+    <div style="background:var(--surface2);border-radius:12px;padding:14px;border:1px solid var(--line)">
+      <b style="color:#7C3AED">الفرد الهجين (Heterozygous):</b><br>
+      يحمل أليلين مختلفين (سائد + متنحي)، وتظهر عليه الصفة السائدة ولكن غير نقية.
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     المحطة 6: معادلات الحياة البصرية ولون العيون
+======================================================== -->
+<section class="station-card">
+  <span class="station-badge">المحطة 6 🚩</span>
+  <h2 class="station-title"><span>👁️</span><span>معادلات الحياة البصرية: توارث لون العيون</span></h2>
+
+  <p style="line-height:1.8">
+    في الإنسان، أليل العيون البنية <b>سائد (B)</b>، وأليل العيون الزرقاء <b>متنحٍ (b)</b>:
+  </p>
+
+  <div class="eye-equation-row">
+    <div>
+      <span class="eye-pill eye-brown">👁️ أليل بني سائد</span> + 
+      <span class="eye-pill eye-brown">👁️ أليل بني سائد</span>
+    </div>
+    <div style="color:var(--c-i)">= فرد عيونه بنية (صفة سائدة نقية) [BB]</div>
+  </div>
+
+  <div class="eye-equation-row">
+    <div>
+      <span class="eye-pill eye-brown">👁️ أليل بني سائد</span> + 
+      <span class="eye-pill eye-blue">👁️ أليل أزرق متنحٍ</span>
+    </div>
+    <div style="color:#7C3AED">= فرد عيونه بنية (صفة سائدة هجينة) [Bb]</div>
+  </div>
+
+  <div class="eye-equation-row">
+    <div>
+      <span class="eye-pill eye-blue">👁️ أليل أزرق متنحٍ</span> + 
+      <span class="eye-pill eye-blue">👁️ أليل أزرق متنحٍ</span>
+    </div>
+    <div style="color:#0284C7">= فرد عيونه زرقاء (صفة متنحية نقية) [bb]</div>
+  </div>
+</section>
+
+<!-- ========================================================
+     المحطة 7: الطراز المظهري مقابل الطراز الجيني
+======================================================== -->
+<section class="station-card">
+  <span class="station-badge">المحطة 7 🚩</span>
+  <h2 class="station-title"><span>🔤</span><span>المظهر مقابل الشفرة: Phenotype vs Genotype</span></h2>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0">
+    <div style="background:var(--surface2);border-radius:12px;padding:16px;border:1px solid var(--line)">
+      <h3 style="color:var(--c-v);margin:0 0 6px">الطراز المظهري (Phenotype)</h3>
+      <p style="margin:0;line-height:1.7">
+        الصفة الوراثية <b>الظاهرة</b> على الكائن الحي والتي يمكن ملاحظتها بالعين المجردة (مثل: عيون بنية، عيون زرقاء).
+      </p>
+    </div>
+    <div style="background:var(--surface2);border-radius:12px;padding:16px;border:1px solid #9333EA">
+      <h3 style="color:#7C3AED;margin:0 0 6px">الطراز الجيني (Genotype)</h3>
+      <p style="margin:0;line-height:1.7">
+        التركيب الوراثي الداخلي الذي يوضح <b>نوع الأليلات</b> (الشفرة الخفية) التي يحملها الفرد (مثل: BB أو Bb أو bb).
+      </p>
+    </div>
+  </div>
+
+  <div class="bio-concept" style="border-inline-start-color:#EF4444">
+    <b>❓ سؤال علل هام جدًا في الامتحانات:</b><br>
+    <b>علل:</b> الطراز المظهري للعيون البنية لا يستدل منه بمفرده على الطراز الجيني الحقيقي للفرد؟<br>
+    <b>الإجابة النموذجية:</b> لأن العيون البنية قد تكون صفة سائدة نقية بطراز جيني (BB)، أو صفة سائدة هجينة بطراز جيني (Bb).
+  </div>
+
+  <div class="bio-concept" style="border-inline-start-color:#10B981">
+    <b>💡 كيف يتخطى الأليل الأجيال وينجب أبوان بنيان طفلاً أزرق العينين؟</b><br>
+    عندما يتزاوج فردان كلاهما يحمل صفة سائدة هجينة (Bb × Bb)، يمكن لأليلي التنحي المخفيين (b) من الأب و(b) من الأم أن يجتمعا معًا في الإخصاب ليتكون طفل بطراز (bb) ذي عيون زرقاء فجأة!
+  </div>
+</section>
+
+<!-- ========================================================
+     بنك التدريبات التفاعلية المباشرة
+======================================================== -->
+<section class="station-card" id="practiceBank">
+  <span class="station-badge">بنك التدريبات 🎯</span>
+  <h2 class="station-title"><span>✍️</span><span>بنك التدريبات التفاعلية: اختبر فهمك الفوري</span></h2>
+  <p style="line-height:1.8">
+    أجب عن الأسئلة التالية لتتأكد من إتقانك لكل فكرة، واكتشف تعليق مستر كيرلس عماد الفوري!
+  </p>
+
+  <div class="practice-box">
+    <!-- س1 -->
+    <div class="q-item" data-ans="0">
+      <div class="q-title">1. العلم الذي يفسر أوجه التشابه والاختلاف في الصفات الوراثية بين أفراد النوع الواحد هو:</div>
+      <div class="opt-list">
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 0)">علم الوراثة</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 1)">علم الحركة والديناميكا</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 2)">علم الكيمياء الحرارية</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 3)">علم الفلك والكون</button>
+      </div>
+      <div class="q-feedback"></div>
+    </div>
+
+    <!-- س2 -->
+    <div class="q-item" data-ans="1">
+      <div class="q-title">2. يتكون الكروموسوم الواحد من كروماتيدين متصلين عند نقطة تُعرف بـ:</div>
+      <div class="opt-list">
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 0)">الريبوسوم</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 1)">السنترومير</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 2)">الميتوكوندريا</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 3)">الغشاء البلازمي</button>
+      </div>
+      <div class="q-feedback"></div>
+    </div>
+
+    <!-- س3 -->
+    <div class="q-item" data-ans="2">
+      <div class="q-title">3. تحتوي الأمشاج (الحيوانات المنوية والبويضات) على:</div>
+      <div class="opt-list">
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 0)">ضعف المادة الوراثية (4n)</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 1)">كامل المادة الوراثية (2n)</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 2)">نصف المادة الوراثية (أليل واحد لكل صفة)</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 3)">لا تحتوي على أي كروموسومات</button>
+      </div>
+      <div class="q-feedback"></div>
+    </div>
+
+    <!-- س4 -->
+    <div class="q-item" data-ans="0">
+      <div class="q-title">4. ظهور صفة الأليل السائد على الفرد واختفاء الصفة المتنحية عند اجتماعهما معًا يُعرف بـ:</div>
+      <div class="opt-list">
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 0)">مبدأ السيادة التامة</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 1)">الانقسام الميتوزي</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 2)">التوزيع العشوائي للمحاليل</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 3)">قانون بقاء الطاقة</button>
+      </div>
+      <div class="q-feedback"></div>
+    </div>
+
+    <!-- س5 -->
+    <div class="q-item" data-ans="1">
+      <div class="q-title">5. الطراز الجيني لفرد يحمل عيوناً بنية هجينة هو:</div>
+      <div class="opt-list">
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 0)">BB</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 1)">Bb</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 2)">bb</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 3)">bB كابيتال في الأخير</button>
+      </div>
+      <div class="q-feedback"></div>
+    </div>
+
+    <!-- س6 -->
+    <div class="q-item" data-ans="2">
+      <div class="q-title">6. لكي يولد طفل أزرق العينين (bb) من أبوين كلاهما عيونه بنية، يجب أن يكون الطراز الجيني للوالدين:</div>
+      <div class="opt-list">
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 0)">كلاهما سائد نقي (BB × BB)</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 1)">أحدهما سائد نقي والآخر هجين (BB × Bb)</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 2)">كلاهما سائد هجين (Bb × Bb)</button>
+        <button type="button" class="opt-btn" onclick="checkPractice(this, 3)">مستحيل علميًا إنجاب طفل أزرق العينين</button>
+      </div>
+      <div class="q-feedback"></div>
+    </div>
+  </div>
+</section>
+
+<!-- بطاقة الانتقال للمعمل واللعبة -->
+<div class="card" style="background:linear-gradient(135deg, #14284B, #2E1065);color:#fff;border-radius:16px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+  <div>
+    <h3 style="margin:0 0 6px;color:#FDE047;font-size:20px">جاهز للتطبيق العملي وحصد الأوسمة؟ 🌟</h3>
+    <p style="margin:0;color:#E9D5FF;font-size:15px">انتقل الآن للمعمل الافتراضي لتجربة تزاوج الأليلات عملياً، أو خض تحدي الوراثة في رحلة النجوم!</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a href="genetics-lab.html" class="btn btn-lab">🔬 ادخل المعمل الافتراضي</a>
+    <a href="../journey.html" class="btn" style="background:#FDE047;color:#14284B;font-weight:800">🚀 مرحلة الوراثة في اللعبة</a>
+    <a href="../quiz.html" class="btn alt" style="color:#fff;border-color:#FDE047">📝 بنك الاختبارات والشهادات</a>
+  </div>
+</div>
+
+</main></div>
+
+<!-- ورقة الطباعة PDF المنظمة تلقائيًا عند الضغط على زر التحميل أو الطباعة -->
+<div id="pdfCheatSheet">
+  <div style="text-align:center;border-bottom:3px solid #6B21A8;padding-bottom:14px;margin-bottom:20px">
+    <h1 style="color:#6B21A8;margin:0">منصة «أتعب هتلاقي» – مادة العلوم للشهادة الإعدادية</h1>
+    <h2 style="color:#D97706;margin:6px 0">الوحدة الثالثة: تنوع الصفات في الكائنات الحية</h2>
+    <h3 style="margin:4px 0">ملخص ملف الحصة: الدرس الأول – الوراثة وتنوع الصفات (الجزء الأول)</h3>
+    <p style="color:#666;font-size:14px">إعداد: أستاذ كيرلس عماد | «أتعب تعويض ربنا كبير»</p>
+  </div>
+
+  <table style="width:100%;border-collapse:collapse;margin-bottom:18px" border="1" cellpadding="8">
+    <tr style="background:#F3E8FF">
+      <th style="width:25%">المفهوم العلمي</th>
+      <th>التعريف والأهمية العلمية</th>
+    </tr>
+    <tr>
+      <td><b>علم الوراثة</b></td>
+      <td>العلم الذي يفسر أوجه التشابه والاختلاف في الصفات الوراثية بين أفراد النوع الواحد، وكيفية انتقالها من الآباء للأبناء.</td>
+    </tr>
+    <tr>
+      <td><b>الكروموسوم</b></td>
+      <td>تركيب خيطي يتكون من كروماتيدين متصلين عند السنترومير، يحمل الحمض النووي (DNA).</td>
+    </tr>
+    <tr>
+      <td><b>الجين (Gene)</b></td>
+      <td>جزء محدد من الحمض النووي (DNA) مسؤول عن ظهور صفة وراثية معينة في الكائن الحي.</td>
+    </tr>
+    <tr>
+      <td><b>الأليل (Allele)</b></td>
+      <td>نسخة من الجين الواحد، وتوجد نسخ متعددة لنفس الجين تؤدي للتنوع في الصفة.</td>
+    </tr>
+    <tr>
+      <td><b>الأمشاج (الجاميتات)</b></td>
+      <td>خلايا تنتج عن الانقسام الميوزي في المناسل وتحمل <b>نصف المادة الوراثية</b> للنوع (أليل واحد لكل صفة).</td>
+    </tr>
+    <tr>
+      <td><b>مبدأ السيادة التامة</b></td>
+      <td>ظهور صفة الأليل السائد على الفرد واختفاء الصفة المتنحية المضادة لها عند اجتماعهما معاً في فرد هجين.</td>
+    </tr>
+    <tr>
+      <td><b>الطراز المظهري</b></td>
+      <td>الصفة الوراثية الظاهرة على الفرد بالعين المجردة (مثل: عيون بنية أو زرقاء).</td>
+    </tr>
+    <tr>
+      <td><b>الطراز الجيني</b></td>
+      <td>التركيب الوراثي الذي يوضح نوع الأليلات التي يحملها الفرد (مثل: BB, Bb, bb).</td>
+    </tr>
+  </table>
+
+  <h3 style="color:#6B21A8">شفرات الطرز الجينية للون العيون في الإنسان:</h3>
+  <ul>
+    <li><b>عيون بنية نقية:</b> طراز جيني <b>BB</b> (سائد نقي).</li>
+    <li><b>عيون بنية هجينة:</b> طراز جيني <b>Bb</b> (سائد هجين - يحمل شفرة التنحي الخفية).</li>
+    <li><b>عيون زرقاء:</b> طراز جيني <b>bb</b> (متنحٍ نقي دائمًا).</li>
+  </ul>
+
+  <h3 style="color:#6B21A8">أهم أسئلة «علل لما يأتي» في الجزء الأول:</h3>
+  <ol>
+    <li><b>علل: الطراز المظهري للعيون البنية لا يستدل منه بمفرده على الطراز الجيني للفرد؟</b><br>
+    <b>ج:</b> لأن العيون البنية قد تكون سائدة نقية بطراز جيني (BB) أو سائدة هجينة بطراز جيني (Bb).</li>
+    <li><b>علل: إمكانية ولادة طفل أزرق العينين لأبوين كلاهما عيونه بنية؟</b><br>
+    <b>ج:</b> لأن كلاً من الوالدين يحمل صفة سائدة هجينة (Bb)، وعند تكوين الأمشاج والإخصاب يلتقي أليل التنحي (b) من الأب مع أليل التنحي (b) من الأم فيتكون الطفل بطراز (bb).</li>
+  </ol>
+  
+  <div style="text-align:center;margin-top:30px;border-top:2px dashed #999;padding-top:10px;font-weight:700">
+    «الذين يزرعون بالدموع يحصدون بالابتهاج» — منصة أتعب هتلاقي التعليمية
+  </div>
+</div>
+
+<script>
+  function triggerPdfDownload() {
+    window.print();
+  }
+
+  function checkPractice(btn, userPick) {
+    var item = btn.closest('.q-item');
+    var correctAns = parseInt(item.getAttribute('data-ans'), 10);
+    var btns = item.querySelectorAll('.opt-btn');
+    var fb = item.querySelector('.q-feedback');
+
+    btns.forEach(function(b, idx) {
+      b.disabled = true;
+      if (idx === correctAns) b.classList.add('correct');
+      else if (idx === userPick) b.classList.add('wrong');
+    });
+
+    fb.style.display = 'block';
+    if (userPick === correctAns) {
+      fb.style.background = '#ECFDF5';
+      fb.style.color = '#065F46';
+      fb.innerHTML = '✨ إجابة صحيحة وممتازة! أحسنت يا بطل الوراثة.';
+    } else {
+      fb.style.background = '#FEF2F2';
+      fb.style.color = '#991B1B';
+      fb.innerHTML = '❌ حاول مرة أخرى! تذكر الشرح: الإجابة الصحيحة هي: ' + btns[correctAns].textContent;
+    }
+  }
+</script>
+<script src="../js/config.js"></script>
+<script src="../js/helper.js" data-page="genetics" data-logo="../assets/logo.png"></script>
+</body>
+</html>

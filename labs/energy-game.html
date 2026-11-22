@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XYK1ZMZPK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5XYK1ZMZPK');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لعبة مهمة موازنة الطاقة في الخلية – منصة أتعب هتلاقي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap">
+<link rel="stylesheet" href="../css/brand.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  :root {
+    --g-dark: #0B132B;
+    --g-green: #059669;
+    --g-gold: #F59E0B;
+    --g-cyan: #06B6D4;
+    --g-purple: #7C3AED;
+  }
+
+  .game-hero {
+    background: linear-gradient(135deg, #064E3B 0%, #1E3A8A 50%, #4C1D95 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    border: 2px solid #FDE047;
+    box-shadow: 0 10px 30px rgba(76, 29, 149, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .game-hero h1 {
+    font-size: 26px;
+    margin: 6px 0;
+    color: #fff;
+    font-family: 'Reem Kufi', 'Cairo', sans-serif;
+  }
+
+  /* لوحة معلومات اللعبة وشريط طاقة الخلية */
+  .game-stats-bar {
+    background: #111827;
+    color: #fff;
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border: 2px solid #374151;
+    margin-bottom: 20px;
+  }
+  .stat-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .stat-val {
+    color: #FDE047;
+    font-size: 20px;
+  }
+
+  .cell-energy-wrap {
+    flex: 1 1 240px;
+  }
+  .energy-bar-bg {
+    background: #374151;
+    border-radius: 10px;
+    height: 20px;
+    overflow: hidden;
+    margin-top: 4px;
+    border: 1px solid #4B5563;
+  }
+  .energy-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #EF4444, #F59E0B, #10B981);
+    transition: width 0.3s ease;
+  }
+
+  /* منطقة اللعب الرئيسية */
+  .arena-card {
+    background: #0F172A;
+    border: 2px solid #334155;
+    border-radius: 20px;
+    padding: 24px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .arena-card.day {
+    background: linear-gradient(180deg, #065F46 0%, #064E3B 100%);
+    border-color: #34D399;
+  }
+  .arena-card.night {
+    background: linear-gradient(180deg, #1E1B4B 0%, #0F172A 100%);
+    border-color: #A855F7;
+  }
+
+  .arena-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 12px;
+  }
+  .arena-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #FDE047;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* أوعية تجميع الجزيئات */
+  .molecules-zone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+  }
+  .mol-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 16px 20px;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 110px;
+    transition: all 0.2s ease;
+  }
+  .mol-btn:hover {
+    transform: scale(1.06);
+    border-color: #FDE047;
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .mol-icon {
+    font-size: 34px;
+  }
+  .mol-qty {
+    background: #0284C7;
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  /* صانع التفاعل الحيوي */
+  .reaction-hub {
+    background: rgba(0, 0, 0, 0.35);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    margin-top: 10px;
+  }
+  .reaction-formula {
+    direction: ltr;
+    font-family: 'Cairo', monospace, sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: #FDE047;
+    margin-bottom: 12px;
+  }
+
+  .btn-action-main {
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    color: #0F172A;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 12px 28px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+    transition: all 0.2s ease;
+  }
+  .btn-action-main:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6);
+  }
+  .btn-action-main:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* شاشة الفوز ونهاية اللعبة */
+  .game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+<script src="../js/layout.js" data-root="../" data-page="labs/energy-game.html"></script>
+
+<div class="wrap"><main>
+
+<!-- هيدر اللعبة -->
+<div class="game-hero">
+  <div>
+    <span style="background:#FDE047;color:#0F172A;padding:4px 12px;border-radius:14px;font-size:13px;font-weight:800">التحدي التعليمي 🎮</span>
+    <h1>مهمة موازنة الطاقة في الخلية (Energy Balancer)</h1>
+    <p style="margin:4px 0 0;color:#D1FAE5;font-size:14.5px">
+      اصنع الجلوكوز نهاراً في البلاستيدة الخضراء، ثم حوّله في الليل داخل الميتوكوندريا إلى طاقة ATP للحفاظ على حياة الخلية وتفادي نفاذ الطاقة!
+    </p>
+  </div>
+  <div>
+    <a href="bio-lab.html" class="btn alt" style="border-color:#FDE047;color:#fff;text-decoration:none">🔬 المعمل الافتراضي</a>
+  </div>
+</div>
+
+<!-- شريط الحالة وطاقة الخلية -->
+<div class="game-stats-bar">
+  <div class="stat-badge">
+    <span>🏆 النقاط:</span>
+    <span class="stat-val" id="scoreVal">0</span>
+  </div>
+  <div class="stat-badge">
+    <span>🍬 مخزون الجلوكوز:</span>
+    <span class="stat-val" id="glucoseStock">0</span>
+  </div>
+  <div class="stat-badge">
+    <span>⚡ رصيد ATP:</span>
+    <span class="stat-val" id="atpStock">0</span>
+  </div>
+  <div class="cell-energy-wrap">
+    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700">
+      <span>مؤشر طاقة وحيوية الخلية:</span>
+      <span id="energyPct" style="color:#10B981">100%</span>
+    </div>
+    <div class="energy-bar-bg">
+      <div class="energy-bar-fill" id="energyFill"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ساحة اللعبة التفاعلية -->
+<div class="arena-card day" id="gameArena">
+  <!-- ترويسة الطور الحالي -->
+  <div class="arena-header">
+    <div class="arena-title" id="phaseTitle">
+      <span>☀️</span><span>طور النهار (داخل البلاستيدة الخضراء)</span>
+    </div>
+    <div style="font-weight:700;color:#CAF0F8">
+      الوقت المتبقي للجولة: <span id="timerVal" style="color:#FDE047;font-size:18px">30</span> ثانية
+    </div>
+  </div>
+
+  <!-- منطقة جمع الجزيئات -->
+  <div id="activePlayZone">
+    <div style="text-align:center;font-size:15px;color:#D1FAE5;margin-bottom:12px" id="phaseInstruction">
+      اجمع الجزيئات بالضغط عليها لإكمال مقادير معادلة البناء الضوئي: (6CO₂ + 6H₂O + فوتونات ضوئية):
+    </div>
+
+    <!-- أزرار الجزيئات حسب الطور -->
+    <div class="molecules-zone" id="moleculesArea">
+      <!-- يتم توليدها ديناميكياً -->
+    </div>
+
+    <!-- صانع التفاعل الحيوي وزر التحويل -->
+    <div class="reaction-hub">
+      <div class="reaction-formula" id="formulaDisplay">
+        6CO₂ + 6H₂O + ضوء الشمس ➔ C₆H₁₂O₆ (سكر) + 6O₂ ↑
+      </div>
+      <button type="button" class="btn-action-main" id="btnSynthesize" onclick="triggerSynthesis()">
+        🌱 صياغة جزيء الجلوكوز وإطلاق الأكسجين (+100 نقطة)
+      </button>
+    </div>
+  </div>
+
+  <!-- شاشة نهاية اللعبة / الفوز / الخسارة المنبثقة -->
+  <div class="game-overlay" id="endOverlay" style="display:none">
+    <div style="font-size:52px;margin-bottom:8px" id="endEmoji">🎉</div>
+    <h2 style="font-size:26px;color:#FDE047;margin:0 0 10px" id="endTitle">أداء عبقري! حققت موازنة الطاقة بنجاح</h2>
+    <p style="max-width:540px;line-height:1.8;color:#CAF0F8;font-size:16px" id="endMsg">
+      نجحت في إدارة دورة تدفق الطاقة في الخلية بالنهار والليل بكفاءة عالية ومنعت نفاذ طاقة الخلية!
+    </p>
+    <div style="font-size:20px;font-weight:800;color:#fff;margin:14px 0">
+      مجموع نقاطك النهائية: <span id="finalScore" style="color:#FDE047">0</span> نقطة
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button type="button" class="btn" onclick="startGame()" style="background:#FDE047;color:#0F172A;font-weight:800">
+        🔄 العب مرة أخرى
+      </button>
+      <a href="../quiz.html" class="btn alt" style="border-color:#FDE047;color:#fff;text-decoration:none">
+        📝 ادخل الاختبار النهائي والشهادة
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- بطاقة الشرح التعليمي للعبة -->
+<div class="card" style="margin-top:20px;background:var(--surface2)">
+  <h3 style="color:#065F46;margin:0 0 8px">🧠 ما نتعلمه من هذه المهمة:</h3>
+  <p style="margin:0;line-height:1.8;font-size:15px">
+    • <b>في النهار:</b> تلتقط البلاستيدات الخضراء الطاقة الضوئية وتدمج غاز ثاني أكسيد الكربون مع الماء لبناء جزيئات الجلوكوز وتخزينها، مطلقة غاز الأكسجين.<br>
+    • <b>في الليل:</b> تحتاج الخلية إلى استمرار وظائفها الحيوية (النمو والإنزيمات والنقل)، فتستهلك الجلوكوز مع الأكسجين داخل الميتوكوندريا لإنتاج طاقة الـ <b>ATP</b> الفورية.<br>
+    • هذا التوازن الدقيق هو سر بقاء الكائنات الحية واستمرار تدفق الطاقة في كوكب الأرض!
+  </p>
+</div>
+
+</main></div>
+
+<script>
+  var score = 0;
+  var glucoseStock = 0;
+  var atpStock = 0;
+  var cellEnergy = 100;
+  var isDayPhase = true;
+  var timeLeft = 30;
+  var gameTimer = null;
+  var energyDrainTimer = null;
+
+  // كميات الجزيئات المجمعة حالياً
+  var co2Count = 0;
+  var h2oCount = 0;
+  var lightCount = 0;
+
+  var o2Count = 0;
+  var usedGlucose = 0;
+
+  function startGame() {
+    score = 0;
+    glucoseStock = 2; // هدية البداية
+    atpStock = 0;
+    cellEnergy = 100;
+    isDayPhase = true;
+    timeLeft = 25;
+
+    co2Count = 0;
+    h2oCount = 0;
+    lightCount = 0;
+    o2Count = 0;
+    usedGlucose = 0;
+
+    document.getElementById('endOverlay').style.display = 'none';
+    updateHUD();
+    renderMolecules();
+
+    if (gameTimer) clearInterval(gameTimer);
+    if (energyDrainTimer) clearInterval(energyDrainTimer);
+
+    gameTimer = setInterval(tickGame, 1000);
+    energyDrainTimer = setInterval(drainEnergy, 1500);
+  }
+
+  function tickGame() {
+    timeLeft--;
+    document.getElementById('timerVal').textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      // تبديل الطور
+      isDayPhase = !isDayPhase;
+      timeLeft = 25;
+      var arena = document.getElementById('gameArena');
+      var pTitle = document.getElementById('phaseTitle');
+      var pInst = document.getElementById('phaseInstruction');
+      var pFormula = document.getElementById('formulaDisplay');
+      var btn = document.getElementById('btnSynthesize');
+
+      if (isDayPhase) {
+        arena.className = 'arena-card day';
+        pTitle.innerHTML = '<span>☀️</span><span>طور النهار (داخل البلاستيدة الخضراء)</span>';
+        pInst.textContent = 'اجمع الجزيئات بالضغط عليها لإتمام البناء الضوئي: (6CO₂ + 6H₂O + فوتونات ضوء):';
+        pFormula.textContent = '6CO₂ + 6H₂O + ضوء الشمس ➔ C₆H₁₂O₆ (جلوكوز) + 6O₂ ↑';
+        btn.textContent = '🌱 صياغة جزيء الجلوكوز وإطلاق الأكسجين (+100 نقطة)';
+      } else {
+        arena.className = 'arena-card night';
+        pTitle.innerHTML = '<span>🌙</span><span>طور الليل (داخل الميتوكوندريا)</span>';
+        pInst.textContent = 'الخلية تستهلك طاقتها بسرعة! اكسر الجلوكوز بوجود الأكسجين لإنتاج شحنات طاقة ATP:';
+        pFormula.textContent = 'C₆H₁₂O₆ (سكر) + 6O₂ ──[إنزيمات]──➔ 6CO₂ + 6H₂O + طاقة ATP';
+        btn.textContent = '⚡ تفكيك الجلوكوز وتوليد طاقة ATP (+150 نقطة)';
+      }
+      renderMolecules();
+    }
+  }
+
+  function drainEnergy() {
+    // استنزاف طاقة الخلية تدريجياً
+    var drain = isDayPhase ? 1.5 : 3.5; // ليلاً الاستهلاك أسرع
+    cellEnergy = Math.max(0, cellEnergy - drain);
+    updateEnergyBar();
+
+    if (cellEnergy <= 0) {
+      endGame(false);
+    } else if (score >= 800) {
+      endGame(true);
+    }
+  }
+
+  function updateEnergyBar() {
+    document.getElementById('energyPct').textContent = Math.round(cellEnergy) + '%';
+    document.getElementById('energyFill').style.width = cellEnergy + '%';
+    if (cellEnergy < 30) {
+      document.getElementById('energyFill').style.background = '#EF4444';
+    } else if (cellEnergy < 60) {
+      document.getElementById('energyFill').style.background = '#F59E0B';
+    } else {
+      document.getElementById('energyFill').style.background = 'linear-gradient(90deg, #EF4444, #F59E0B, #10B981)';
+    }
+  }
+
+  function updateHUD() {
+    document.getElementById('scoreVal').textContent = score;
+    document.getElementById('glucoseStock').textContent = glucoseStock;
+    document.getElementById('atpStock').textContent = atpStock;
+    updateEnergyBar();
+  }
+
+  function renderMolecules() {
+    var area = document.getElementById('moleculesArea');
+    if (isDayPhase) {
+      area.innerHTML = 
+        '<button type="button" class="mol-btn" onclick="gatherMol(\'co2\')">' +
+        '  <span class="mol-icon">💨</span>' +
+        '  <span>ثاني أكسيد كربون (CO₂)</span>' +
+        '  <span class="mol-qty">' + co2Count + ' / 6</span>' +
+        '</button>' +
+        '<button type="button" class="mol-btn" onclick="gatherMol(\'h2o\')">' +
+        '  <span class="mol-icon">💧</span>' +
+        '  <span>جزيئات ماء (H₂O)</span>' +
+        '  <span class="mol-qty">' + h2oCount + ' / 6</span>' +
+        '</button>' +
+        '<button type="button" class="mol-btn" onclick="gatherMol(\'light\')">' +
+        '  <span class="mol-icon">☀️</span>' +
+        '  <span>فوتونات الضوء</span>' +
+        '  <span class="mol-qty">' + lightCount + ' / 6</span>' +
+        '</button>';
+      document.getElementById('btnSynthesize').disabled = !(co2Count >= 6 && h2oCount >= 6 && lightCount >= 6);
+    } else {
+      area.innerHTML = 
+        '<button type="button" class="mol-btn" onclick="gatherMol(\'glu\')">' +
+        '  <span class="mol-icon">🍬</span>' +
+        '  <span>استخدام 1 جلوكوز</span>' +
+        '  <span class="mol-qty">' + usedGlucose + ' / 1 (المتوفر: ' + glucoseStock + ')</span>' +
+        '</button>' +
+        '<button type="button" class="mol-btn" onclick="gatherMol(\'o2\')">' +
+        '  <span class="mol-icon">🌬️</span>' +
+        '  <span>غاز الأكسجين (O₂)</span>' +
+        '  <span class="mol-qty">' + o2Count + ' / 6</span>' +
+        '</button>';
+      document.getElementById('btnSynthesize').disabled = !(usedGlucose >= 1 && o2Count >= 6);
+    }
+  }
+
+  function gatherMol(type) {
+    if (type === 'co2') co2Count = Math.min(6, co2Count + 1);
+    else if (type === 'h2o') h2oCount = Math.min(6, h2oCount + 1);
+    else if (type === 'light') lightCount = Math.min(6, lightCount + 1);
+    else if (type === 'glu') {
+      if (glucoseStock > 0 && usedGlucose < 1) {
+        glucoseStock--;
+        usedGlucose = 1;
+      }
+    } else if (type === 'o2') o2Count = Math.min(6, o2Count + 1);
+
+    renderMolecules();
+    updateHUD();
+  }
+
+  function triggerSynthesis() {
+    if (isDayPhase) {
+      if (co2Count >= 6 && h2oCount >= 6 && lightCount >= 6) {
+        co2Count = 0;
+        h2oCount = 0;
+        lightCount = 0;
+        glucoseStock++;
+        score += 100;
+        cellEnergy = Math.min(100, cellEnergy + 15);
+        renderMolecules();
+        updateHUD();
+      }
+    } else {
+      if (usedGlucose >= 1 && o2Count >= 6) {
+        usedGlucose = 0;
+        o2Count = 0;
+        atpStock += 38; // 38 ATP في الأكسدة الكاملة
+        score += 150;
+        cellEnergy = Math.min(100, cellEnergy + 40); // شحن حيوية الخلية!
+        renderMolecules();
+        updateHUD();
+      }
+    }
+  }
+
+  function endGame(won) {
+    clearInterval(gameTimer);
+    clearInterval(energyDrainTimer);
+
+    var overlay = document.getElementById('endOverlay');
+    var emoji = document.getElementById('endEmoji');
+    var title = document.getElementById('endTitle');
+    var msg = document.getElementById('endMsg');
+    var finalS = document.getElementById('finalScore');
+
+    finalS.textContent = score;
+    overlay.style.display = 'flex';
+
+    if (won) {
+      emoji.textContent = '🏆';
+      title.textContent = 'مبروك يا بطل! وسام موازنة الطاقة في الخلية 🌟';
+      msg.textContent = 'حققت نجاحاً باهراً في تخليق الجلوكوز نهاراً بالبناء الضوئي وحررت طاقة ATP ليلاً بالتنفس الخلوي باقتدار تام!';
+    } else {
+      emoji.textContent = '⚠️';
+      title.textContent = 'نفدت طاقة الخلية! حاول مجدداً';
+      msg.textContent = 'تذكر: في النهار اجمع الجلوكوز سريعاً لتخزينه، وعند حلول الليل أسرع بأكسدته مع الأكسجين بالميتوكوندريا لتوليد ATP قبل نفاد الطاقة.';
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    startGame();
+  });
+</script>
+<script src="../js/config.js"></script>
+<script src="../js/helper.js" data-page="energy-game" data-logo="../assets/logo.png"></script>
+</body>
+</html>

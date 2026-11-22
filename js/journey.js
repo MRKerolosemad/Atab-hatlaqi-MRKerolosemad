@@ -131,14 +131,15 @@
       var isCurrent = (stg.id === state.unlockedStage && !isCompleted) || (stg.id === state.unlockedStage);
 
       var row = document.createElement('div');
-      row.className = 'stage-row';
+      row.className = 'stage-row' + (stg.theme ? ' theme-' + stg.theme : '');
 
       var nodeBtn = document.createElement('button');
       nodeBtn.type = 'button';
       nodeBtn.className = 'stage-node-btn' + 
         (isCompleted ? ' completed' : '') + 
         (!isUnlocked ? ' locked' : '') + 
-        (isCurrent && !isCompleted ? ' current' : '');
+        (isCurrent && !isCompleted ? ' current' : '') +
+        (stg.theme ? ' theme-' + stg.theme : '');
       nodeBtn.setAttribute('data-id', stg.id);
       nodeBtn.setAttribute('aria-label', stg.title + (isUnlocked ? '' : ' (مقفل)'));
 

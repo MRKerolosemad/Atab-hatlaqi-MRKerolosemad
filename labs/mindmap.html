@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XYK1ZMZPK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5XYK1ZMZPK');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الخريطة الذهنية التفاعلية: البناء الضوئي والتنفس الخلوي – أتعب هتلاقي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap">
+<link rel="stylesheet" href="../css/brand.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  .mm-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .mm-sheet {
+    background: #fff;
+    border: 3px solid #10B981;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    position: relative;
+  }
+  .mm-sheet.resp {
+    border-color: #F59E0B;
+  }
+  .mm-header {
+    text-align: center;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+  .mm-header h1 {
+    font-size: 26px;
+    margin: 4px 0;
+    color: #064E3B;
+    font-family: 'Reem Kufi', 'Cairo', sans-serif;
+  }
+  .mm-header.resp h1 {
+    color: #92400E;
+  }
+  .mm-badge-motto {
+    background: #F59E0B;
+    color: #fff;
+    padding: 4px 18px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 14px;
+    display: inline-block;
+  }
+
+  /* الدائرة التفاعلية المركزية */
+  .center-cycle-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 16px 0 24px;
+    flex-wrap: wrap;
+  }
+  .cycle-node {
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 800;
+    font-size: 13px;
+    border: 2px solid #F59E0B;
+    background: #FEF3C7;
+    color: #92400E;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+  }
+
+  /* فروع الخريطة القابلة للنقر */
+  .mm-branch-btn {
+    width: 100%;
+    background: #F8FAFC;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    text-align: right;
+    cursor: pointer;
+    font: inherit;
+    transition: all 0.2s ease;
+    display: block;
+  }
+  .mm-branch-btn:hover {
+    transform: translateY(-2px);
+    border-color: #10B981;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.15);
+  }
+  .mm-branch-btn.resp-btn:hover {
+    border-color: #F59E0B;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.15);
+  }
+
+  .branch-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .branch-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #064E3B;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .branch-title.resp-title {
+    color: #92400E;
+  }
+  .branch-sub {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .branch-click-pill {
+    background: #ECFDF5;
+    color: #065F46;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  /* صندوق المعادلة الشامل */
+  .eq-container {
+    background: #064E3B;
+    color: #fff;
+    border: 2px dashed #34D399;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    direction: ltr;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 18px 0;
+  }
+  .eq-container.resp-eq {
+    background: #78350F;
+    border-color: #FDE047;
+  }
+
+  /* شريط التكامل السفلي */
+  .integral-bar {
+    background: #FEF3C7;
+    border: 2px solid #F59E0B;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    font-weight: 700;
+    color: #92400E;
+    margin-top: 18px;
+  }
+
+  /* المودال */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999; padding: 16px;
+  }
+  .modal-card {
+    background: #fff; border-radius: 18px; padding: 26px;
+    max-width: 550px; width: 100%; position: relative;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+  }
+  .close-x {
+    position: absolute; top: 14px; left: 14px;
+    border: none; background: #F1F5F9; border-radius: 50%;
+    width: 32px; height: 32px; cursor: pointer; font-size: 16px; font-weight: bold;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    .mm-sheet, .mm-sheet * { visibility: visible; }
+    .mm-sheet { position: relative; display: block !important; margin: 0 auto; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<script src="../js/layout.js" data-root="../" data-page="labs/mindmap.html"></script>
+
+<div class="wrap"><main class="mm-wrapper">
+
+<!-- أزرار الإجراءات العلوية -->
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px">
+  <div>
+    <h2 style="margin:0;font-size:22px;color:#064E3B">الخريطة الذهنية التفاعلية التجميعية</h2>
+    <p style="margin:2px 0 0;color:var(--muted);font-size:14px">إعداد: أستاذ كيرلس عماد – اضغط على أي فرع لتشاهد تفاصيله العلمية ومعادلاته فورياً</p>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button type="button" class="btn" style="background:#059669;color:#fff;font-weight:800" onclick="window.print()">
+      <span>📥 حمّل / اطبع كـ PDF</span>
+    </button>
+    <a href="../grade2.html" class="btn alt">← بوابة 2 إعدادي</a>
+  </div>
+</div>
+
+<!-- ========================================================
+     الصفحة الأولى من الخريطة: البناء الضوئي في البلاستيدات
+======================================================== -->
+<div class="mm-sheet" id="sheet1">
+  <div class="mm-header">
+    <span class="mm-badge-motto">اتعب... تعويض ربنا كبير</span>
+    <h1>البناء الضوئي والتنفس الخلوي</h1>
+    <p style="margin:4px 0;color:#059669;font-weight:700">خريطة ذهنية تجميعية — إعداد أستاذ كيرلس عماد</p>
+  </div>
+
+  <div class="center-cycle-box">
+    <div style="text-align:center">
+      <span style="font-size:26px">☀️</span>
+      <div style="font-weight:800;color:#059669">البناء الضوئي</div>
+    </div>
+    <div class="cycle-node">
+      <span>الطاقة</span>
+      <span>في الخلية</span>
+    </div>
+    <div style="text-align:center">
+      <span style="font-size:26px">〰️</span>
+      <div style="font-weight:800;color:#B45309">التنفس الخلوي</div>
+    </div>
+  </div>
+
+  <div style="background:#ECFDF5;border-radius:12px;padding:12px 18px;margin-bottom:18px;border:1px solid #A7F3D0">
+    <h3 style="margin:0;color:#065F46;font-size:18px">🌿 البناء الضوئي في البلاستيدات الخضراء</h3>
+  </div>
+
+  <!-- فرع 1: الكلوروفيل -->
+  <button type="button" class="mm-branch-btn" onclick="showPopup('chlorophyll')">
+    <div class="branch-header">
+      <span class="branch-title"><span>🍃</span><span>الكلوروفيل المنشط</span></span>
+      <span class="branch-click-pill">اضغط للشرح 🔍</span>
+    </div>
+    <div class="branch-sub">
+      يمتص الضوء <b>الأحمر والأزرق</b> فيتحول إلى كلوروفيل a منشّط (مثار) لبدء تحلل الماء.
+    </div>
+  </button>
+
+  <div style="text-align:center;font-size:20px;color:#059669;margin:4px 0">▼</div>
+
+  <!-- مقارنة الجرانا والستروما جنبًا إلى جنب -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+    <!-- فرع 2: في الجرانا (التفاعلات الضوئية) -->
+    <button type="button" class="mm-branch-btn" onclick="showPopup('grana')" style="border-color:#34D399;background:#F0FDF4">
+      <div class="branch-header">
+        <span class="branch-title"><span>☀️</span><span>في الجرانا (الثايلاكويد)</span></span>
+        <span class="branch-click-pill">التفاعلات الضوئية</span>
+      </div>
+      <div class="branch-sub">
+        1) تحلل الماء ضوئياً: ينتج أكسجين يخرج من النبات + هيدروجين.<br>
+        2) جزء من الطاقة يُخزن في صورة ATP.<br>
+        <b class="ltr" style="display:block;margin-top:4px;color:#065F46">H₂O ➔ O₂ ↑ + H₂</b>
+      </div>
+    </button>
+
+    <!-- فرع 3: في الستروما (التفاعلات اللاضوئية) -->
+    <button type="button" class="mm-branch-btn" onclick="showPopup('stroma')" style="border-color:#60A5FA;background:#EFF6FF">
+      <div class="branch-header">
+        <span class="branch-title" style="color:#1E40AF"><span>🌑</span><span>في الستروما (الحشوة)</span></span>
+        <span class="branch-click-pill" style="background:#DBEAFE;color:#1E40AF">التفاعلات اللاضوئية</span>
+      </div>
+      <div class="branch-sub">
+        1) الهيدروجين الناتج + CO₂ مع الإنزيمات.<br>
+        2) يتكوّن سكر الجلوكوز ثم يُخزّن على هيئة نشا.<br>
+        <b class="ltr" style="display:block;margin-top:4px;color:#1E40AF">H₂ + CO₂ ➔ C₆H₁₂O₆ + H₂O</b>
+      </div>
+    </button>
+  </div>
+
+  <!-- المعادلة الكلية للبناء الضوئي -->
+  <div class="eq-container">
+    <div style="font-size:14px;color:#A7F3D0;margin-bottom:6px;direction:rtl">المعادلة الكلية للبناء الضوئي:</div>
+    6CO₂ + 6H₂O &nbsp; ──[ كلوروفيل + ضوء الشمس ]──➔ &nbsp; C₆H₁₂O₆ + 6O₂ ↑
+  </div>
+
+  <!-- شريط يكملان بعضهما -->
+  <div class="integral-bar">
+    <div style="background:#DCFCE7;padding:6px 12px;border-radius:8px;color:#166534">
+      <b>البناء الضوئي ينتج:</b> جلوكوز + O₂
+    </div>
+    <div style="font-weight:800;color:#B45309">يكملان بعضهما 🔄</div>
+    <div style="background:#FEE2E2;padding:6px 12px;border-radius:8px;color:#991B1B">
+      <b>التنفس الخلوي يستهلك:</b> جلوكوز + O₂
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================
+     الصفحة الثانية من الخريطة: التنفس الخلوي لتحرير الطاقة
+======================================================== -->
+<div class="mm-sheet resp" id="sheet2">
+  <div class="mm-header resp">
+    <span class="mm-badge-motto">«الذين يزرعون بالدموع يحصدون بالابتهاج»</span>
+    <h1>التنفس الخلوي لتحرير الطاقة من الجلوكوز</h1>
+    <p style="margin:4px 0;color:#B45309;font-weight:700">اتعب... تعويض ربنا كبير — إعداد أستاذ كيرلس عماد</p>
+  </div>
+
+  <!-- الجلوكوز C6H12O6 -->
+  <button type="button" class="mm-branch-btn resp-btn" onclick="showPopup('glucose')">
+    <div class="branch-header">
+      <span class="branch-title resp-title"><span>🍬</span><span>الجلوكوز C₆H₁₂O₆</span></span>
+      <span class="branch-click-pill" style="background:#FEF3C7;color:#92400E">المادة البادئة</span>
+    </div>
+    <div class="branch-sub">
+      المادة التي تبدأ بها عملية التنفس الخلوي داخل الخلية الحية لتحرير الطاقة المخزنة في روابطها.
+    </div>
+  </button>
+
+  <div style="text-align:center;font-size:20px;color:#B45309;margin:4px 0">▼</div>
+
+  <!-- فرع السيتوبلازم (التحلل الجزئي) -->
+  <button type="button" class="mm-branch-btn resp-btn" onclick="showPopup('cytoplasm')" style="background:#FFFBEB;border-color:#FCD34D">
+    <div class="branch-header">
+      <span class="branch-title resp-title"><span>💧</span><span>في السيتوبلازم: المرحلة الأولى (التحلل الجزئي)</span></span>
+      <span class="branch-click-pill" style="background:#FEF3C7;color:#92400E">بدون أكسجين</span>
+    </div>
+    <div class="branch-sub">
+      • <b>لا تحتاج إلى O₂</b>.<br>
+      • يتحلل الجلوكوز إلى <b>2 حمض بيروفيك</b> مع تحرر جزء من الطاقة (ATP).
+    </div>
+  </button>
+
+  <div style="text-align:center;font-size:18px;font-weight:800;color:#DC2626;margin:4px 0">+ O₂ &nbsp; ▼</div>
+
+  <!-- فرع الميتوكوندريا (الأكسدة الكاملة) -->
+  <button type="button" class="mm-branch-btn resp-btn" onclick="showPopup('mitochondria')" style="background:#EFF6FF;border-color:#93C5FD">
+    <div class="branch-header">
+      <span class="branch-title" style="color:#1D4ED8"><span>🔋</span><span>في الميتوكوندريا: المرحلة الثانية (الأكسدة الكاملة)</span></span>
+      <span class="branch-click-pill" style="background:#DBEAFE;color:#1E40AF">بوجود الأكسجين O₂</span>
+    </div>
+    <div class="branch-sub">
+      • بوجود O₂ والإنزيمات، يتحول حمض البيروفيك إلى: <b>CO₂ و H₂O وكمية طاقة كبيرة (ATP)</b>.<br>
+      • ثنيات الأعراف تزيد مساحة السطح لإنتاج المزيد من الطاقة بكفاءة عالية.
+    </div>
+  </button>
+
+  <!-- المعادلة الكلية للتنفس الخلوي -->
+  <div class="eq-container resp-eq">
+    <div style="font-size:14px;color:#FDE047;margin-bottom:6px;direction:rtl">المعادلة الكلية للتنفس الخلوي:</div>
+    C₆H₁₂O₆ + 6O₂ &nbsp; ──[ إنزيمات ]──➔ &nbsp; 6CO₂ + 6H₂O + طاقة (ATP)
+  </div>
+
+  <div style="text-align:center;margin-top:16px;color:#64748B;font-size:14px;font-weight:700">
+    «اتعب تعويض ربنا كبير» — منصة أتعب هتلاقي التعليمية – أستاذ كيرلس عماد
+  </div>
+</div>
+
+</main></div>
+
+<!-- نافذة المودال المنبثقة -->
+<div class="modal-overlay" id="popupModal" style="display:none" onclick="if(event.target===this)closePopup()">
+  <div class="modal-card">
+    <button type="button" class="close-x" onclick="closePopup()">✕</button>
+    <div id="popupContent"></div>
+  </div>
+</div>
+
+<script>
+  var popups = {
+    chlorophyll: {
+      t: 'الكلوروفيل وامتصاص الضوء',
+      c: '<p>يمتص الكلوروفيل الضوء الأحمر والأزرق فقط من ألوان الطيف السبعة، وتكتسب إلكتروناته طاقة فيتحول إلى كلوروفيل a منشّط (مثار) لبدء تحلل الماء ضوئياً في الجرانا.</p>'
+    },
+    grana: {
+      t: 'في الجرانا (التفاعلات الضوئية)',
+      c: '<p>تحدث على أغشية الثايلاكويد لوجود صبغ الكلوروفيل، وفيها يتحلل الماء ضوئياً: <b>H₂O ➔ O₂ + H₂</b>، ويخرج الأكسجين كناتج ثانوي، بينما يخزن جزء من الطاقة في ATP، وينتقل الهيدروجين للستروما.</p>'
+    },
+    stroma: {
+      t: 'في الستروما (التفاعلات اللاضوئية)',
+      c: '<p>تحدث في أرضية البلاستيدة لوجود معظم الإنزيمات الحيوية، حيث يتحد الهيدروجين مع غاز CO₂ بمساعدة الإنزيمات وطاقة ATP ليتكون سكر الجلوكوز ثم يُخزن نشا.</p>'
+    },
+    glucose: {
+      t: 'الجلوكوز (C₆H₁₂O₆)',
+      c: '<p>هو المادة البادئة للتنفس الخلوي، وهو جزيء سكر سداسي الكربون عالي الطاقة صنعته النباتات في البناء الضوئي ليكون رصيد الطاقة الرئيسي في الخلية.</p>'
+    },
+    cytoplasm: {
+      t: 'في السيتوبلازم (التحلل الجزئي)',
+      c: '<p>المرحلة الأولى من التنفس الخلوي: تحدث في السيتوبلازم <b>في غياب الأكسجين (لا تحتاج O₂)</b>، وفيها ينشطر جزيء الجلوكوز إلى 2 حمض بيروفيك وتتحرر كمية محدودة من الطاقة (ATP).</p>'
+    },
+    mitochondria: {
+      t: 'في الميتوكوندريا (الأكسدة الكاملة)',
+      c: '<p>المرحلة الثانية من التنفس الخلوي: تحدث داخل الميتوكوندريا <b>في وجود O₂ والإنزيمات</b>، حيث يتأكسد حمض البيروفيك بالكامل إلى CO₂ وماء مع تحرير كمية طاقة كبيرة جداً (ATP).</p>'
+    }
+  };
+
+  function showPopup(k) {
+    var p = popups[k];
+    if (!p) return;
+    document.getElementById('popupContent').innerHTML = 
+      '<h3 style="color:#064E3B;margin:0 0 10px;font-size:20px">' + p.t + '</h3>' +
+      '<div style="line-height:1.8;font-size:15px;color:#334155">' + p.c + '</div>';
+    document.getElementById('popupModal').style.display = 'flex';
+  }
+
+  function closePopup() {
+    document.getElementById('popupModal').style.display = 'none';
+  }
+</script>
+<script src="../js/config.js"></script>
+<script src="../js/helper.js" data-page="mindmap" data-logo="../assets/logo.png"></script>
+</body>
+</html>

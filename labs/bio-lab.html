@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XYK1ZMZPK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5XYK1ZMZPK');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المعمل الافتراضي: تدفق الطاقة (البناء الضوئي والتنفس) – أتعب هتلاقي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap">
+<link rel="stylesheet" href="../css/brand.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  :root {
+    --lab-green: #059669;
+    --lab-blue: #0284C7;
+    --lab-purple: #7C3AED;
+    --lab-gold: #D97706;
+  }
+
+  /* هيدر المعمل التفاعلي */
+  .lab-banner {
+    background: linear-gradient(135deg, #064E3B 0%, #0F766E 50%, #1E3A8A 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 24px 22px;
+    margin-bottom: 22px;
+    border: 2px solid #34D399;
+    box-shadow: 0 10px 28px rgba(6, 78, 59, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .lab-banner h1 {
+    font-size: 26px;
+    margin: 6px 0;
+    color: #fff;
+    font-family: 'Reem Kufi', 'Cairo', sans-serif;
+  }
+
+  /* أزرار التبديل بين المحاكيات الثلاثة */
+  .sim-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .sim-tab-btn {
+    flex: 1 1 220px;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    padding: 14px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+  }
+  .sim-tab-btn:hover {
+    border-color: var(--lab-green);
+    transform: translateY(-2px);
+  }
+  .sim-tab-btn.active {
+    background: linear-gradient(135deg, #065F46, #0D9488);
+    color: #fff;
+    border-color: #34D399;
+    box-shadow: 0 4px 14px rgba(6, 95, 70, 0.35);
+  }
+
+  /* الحاوية العامة للمحاكاة */
+  .sim-container {
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  }
+  .sim-pane {
+    display: none;
+  }
+  .sim-pane.active {
+    display: block;
+    animation: fadeIn 0.3s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* محاكاة 1: اختبار النشا */
+  .stage-box {
+    background: var(--surface2);
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--line);
+    position: relative;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+  .steps-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .step-pill {
+    flex: 1 1 120px;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .step-pill.active {
+    background: #059669;
+    color: #fff;
+    border-color: #059669;
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
+  }
+  .step-pill.done {
+    background: #D1FAE5;
+    color: #065F46;
+    border-color: #34D399;
+  }
+
+  /* مظهر ورقة النشا التفاعلية */
+  .leaf-svg {
+    max-width: 240px;
+    height: auto;
+    transition: all 0.5s ease;
+  }
+
+  /* محاكاة 2: المنزلقات والرسم البياني */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .ctrl-card {
+    background: var(--surface2);
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid var(--line);
+  }
+  .ctrl-card label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    margin-bottom: 8px;
+    font-size: 14.5px;
+  }
+  .ctrl-slider {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: #CBD5E1;
+    outline: none;
+    accent-color: #059669;
+  }
+  .graph-box {
+    background: #0F172A;
+    border-radius: 16px;
+    padding: 18px;
+    margin: 16px 0;
+    border: 2px solid #334155;
+  }
+  .bubble-tube {
+    position: relative;
+    width: 80px;
+    height: 180px;
+    background: rgba(56, 189, 248, 0.15);
+    border: 3px solid #38BDF8;
+    border-radius: 0 0 40px 40px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .bubble-el {
+    position: absolute;
+    bottom: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    animation: riseBubble 2s infinite linear;
+  }
+  @keyframes riseBubble {
+    0% { transform: translateY(0) scale(0.6); opacity: 0; }
+    20% { opacity: 0.9; }
+    100% { transform: translateY(-160px) scale(1.1); opacity: 0; }
+  }
+
+  /* محاكاة 3: ناقوس التنفس */
+  .jar-stage {
+    background: #111827;
+    border-radius: 18px;
+    padding: 24px;
+    color: #fff;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #374151;
+    position: relative;
+    transition: background 0.5s ease;
+  }
+  .jar-stage.day {
+    background: linear-gradient(180deg, #38BDF8 0%, #BAE6FD 100%);
+    color: #0F172A;
+  }
+  .jar-stage.night {
+    background: linear-gradient(180deg, #0B132B 0%, #1C2541 100%);
+    color: #F8FAFC;
+  }
+  .bell-jar-svg {
+    max-width: 280px;
+    height: auto;
+  }
+
+  /* لوحة التفسير العلمي المباشر */
+  .explanation-panel {
+    background: var(--surface2);
+    border-inline-start: 5px solid var(--lab-green);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 18px;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+  .explanation-panel b {
+    color: var(--lab-green);
+  }
+</style>
+</head>
+<body>
+<script src="../js/layout.js" data-root="../" data-page="labs/bio-lab.html"></script>
+
+<div class="wrap"><main>
+
+<!-- هيدر المعمل -->
+<div class="lab-banner">
+  <div>
+    <span style="background:#FDE047;color:#064E3B;padding:4px 12px;border-radius:14px;font-size:13px;font-weight:800">معمل العلوم المطور 🔬</span>
+    <h1>المعمل الافتراضي: تدفق الطاقة في الخلية</h1>
+    <p style="margin:4px 0 0;color:#D1FAE5;font-size:15px">3 محاكيات تفاعلية متكاملة: اختبار النشا باليود، منحنيات العوامل المؤثرة، وناقوس التبادل الغازي نهاراً وليلاً.</p>
+  </div>
+  <div>
+    <a href="photosynthesis.html" class="btn alt" style="border-color:#34D399;color:#fff;text-decoration:none">← شرح البناء الضوئي</a>
+  </div>
+</div>
+
+<!-- أزرار التبديل بين المحاكيات الثلاث -->
+<div class="sim-tabs" role="tablist">
+  <button type="button" class="sim-tab-btn active" id="tab1" onclick="switchSim(1)">
+    <span>🧪</span><span>1. محاكاة اختبار النشا (الورقة)</span>
+  </button>
+  <button type="button" class="sim-tab-btn" id="tab2" onclick="switchSim(2)">
+    <span>📈</span><span>2. محاكاة العوامل ومعدل البناء</span>
+  </button>
+  <button type="button" class="sim-tab-btn" id="tab3" onclick="switchSim(3)">
+    <span>🔔</span><span>3. محاكاة ناقوس التبادل الغازي</span>
+  </button>
+</div>
+
+<!-- ========================================================
+     المحاكاة الأولى: اختبار النشا باليود
+======================================================== -->
+<div class="sim-pane active" id="pane1">
+  <section class="sim-container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <h2 style="margin:0;font-size:20px;color:#065F46">محاكاة 1: الكشف عن النشا في أوراق النبات (اليود)</h2>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn alt" id="btnVariegated" onclick="selectLeafType('variegated')" style="background:#ECFDF5;border-color:#059669;color:#065F46;font-weight:800">ورقة مبرقشة</button>
+        <button type="button" class="btn alt" id="btnCovered" onclick="selectLeafType('covered')">ورقة بشريط معتم</button>
+      </div>
+    </div>
+
+    <!-- شريط خطوات التجربة الأربعة -->
+    <div class="steps-bar">
+      <div class="step-pill active" id="sp1">1. ماء يغلي (كسر الجدر)</div>
+      <div class="step-pill" id="sp2">2. كحول إيثيلي (إزالة الكلوروفيل)</div>
+      <div class="step-pill" id="sp3">3. غسل بالماء (تطرية)</div>
+      <div class="step-pill" id="sp4">4. إضافة اليود (الكشف)</div>
+    </div>
+
+    <!-- مسرح المحاكاة التفاعلية -->
+    <div class="stage-box" id="leafStage">
+      <!-- ورقة النبات SVG التفاعلية -->
+      <svg class="leaf-svg" id="leafSvg" viewBox="0 0 200 280">
+        <!-- الظل -->
+        <ellipse cx="100" cy="260" rx="60" ry="10" fill="rgba(0,0,0,0.08)"/>
+        <!-- الساق -->
+        <path d="M100 220 Q100 250 95 265" stroke="#78350F" stroke-width="5" fill="none"/>
+        <!-- نصل الورقة الخارجي -->
+        <path id="leafBody" d="M100 20 C160 70 180 150 100 220 C20 150 40 70 100 20 Z" fill="#10B981" stroke="#047857" stroke-width="2"/>
+        <!-- الجزء الداخلي (إما لون أبيض للورقة المبرقشة أو شريط معتم) -->
+        <g id="leafPattern">
+          <!-- نمط الورقة المبرقشة الافتراضي (حواف بيضاء/صفراء) -->
+          <path id="variegatedZone" d="M100 35 C135 75 145 140 100 195 C55 140 65 75 100 35 Z" fill="#34D399"/>
+        </g>
+        <!-- العروق الوسطى -->
+        <path d="M100 30 Q100 120 100 215" stroke="rgba(255,255,255,0.4)" stroke-width="3" fill="none"/>
+        <!-- عروق جانبية -->
+        <path d="M100 80 Q125 70 145 75 M100 110 Q130 100 155 110 M100 140 Q130 135 150 150" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none"/>
+        <path d="M100 80 Q75 70 55 75 M100 110 Q70 100 45 110 M100 140 Q70 135 50 150" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none"/>
+      </svg>
+
+      <!-- نص الحالة الفورية -->
+      <div id="stepStateText" style="margin-top:14px;font-weight:800;color:#065F46;font-size:16px;text-align:center">
+        الحالة الحالية: الورقة في الماء المغلي لكسر جدران الخلايا النباتية.
+      </div>
+    </div>
+
+    <!-- أزرار التحكم بالخطوات -->
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+      <button type="button" class="btn" id="btnNextStep" onclick="nextLeafStep()" style="background:#059669;color:#fff;font-weight:800">
+        <span>الخطوة التالية ➔</span>
+      </button>
+      <button type="button" class="btn alt" onclick="resetLeafSim()">
+        <span>إعادة التجربة 🔄</span>
+      </button>
+    </div>
+
+    <!-- لوحة التفسير العلمي -->
+    <div class="explanation-panel" id="leafExp">
+      <b>التفسير العلمي والملاحظة:</b><br>
+      • <b>الماء المغلي:</b> يكسر جدران الخلايا لتسهيل نفاذ المواد الكيميائية إلى داخل السيتوبلازم.<br>
+      • <b>الكحول الإيثيلي الساخن:</b> يذيب صبغ الكلوروفيل الأخضر ويزيله حتى لا يعيق وضوح تغير لون محلول اليود.<br>
+      • <b>محلول اليود (الكاشف):</b> يكشف عن النشا؛ يتحول للأزرق الداكن فقط في المناطق التي قامت بالبناء الضوئي وخزنت النشا.
+    </div>
+  </section>
+</div>
+
+<!-- ========================================================
+     المحاكاة الثانية: تأثير العوامل على معدل البناء الضوئي
+======================================================== -->
+<div class="sim-pane" id="pane2">
+  <section class="sim-container">
+    <h2 style="margin:0 0 8px;font-size:20px;color:#065F46">محاكاة 2: تأثير العوامل البيئية على معدل البناء الضوئي</h2>
+    <p style="margin:0 0 16px;color:var(--muted)">حرّك المنزلقات ولاحظ تغير معدل البناء الضوئي وتدفق فقاعات الأكسجين ورسم المنحنى البياني فورياً:</p>
+
+    <!-- المنزلقات الثلاثة -->
+    <div class="controls-grid">
+      <div class="ctrl-card">
+        <label>
+          <span>🌡️ درجة الحرارة (°C)</span>
+          <span id="tempVal" style="color:#DC2626">20°C (المثلى)</span>
+        </label>
+        <input type="range" class="ctrl-slider" id="tempSlider" min="0" max="50" value="20" oninput="updateRateSim()">
+        <small style="display:block;margin-top:6px;color:var(--muted)">أعلى معدل عند 20°C ويتوقف عند 50°C</small>
+      </div>
+
+      <div class="ctrl-card">
+        <label>
+          <span>💨 تركيز غاز CO₂ (%)</span>
+          <span id="co2Val" style="color:#2563EB">0.10%</span>
+        </label>
+        <input type="range" class="ctrl-slider" id="co2Slider" min="0" max="20" value="10" oninput="updateRateSim()">
+        <small style="display:block;margin-top:6px;color:var(--muted)">يزداد حتى يثبت عند تركيز 0.1%</small>
+      </div>
+
+      <div class="ctrl-card">
+        <label>
+          <span>💡 شدة الاستضاءة (%)</span>
+          <span id="lightVal" style="color:#D97706">80%</span>
+        </label>
+        <input type="range" class="ctrl-slider" id="lightSlider" min="0" max="100" value="80" oninput="updateRateSim()">
+        <small style="display:block;margin-top:6px;color:var(--muted)">تزداد طردياً ثم تثبت تدريجياً</small>
+      </div>
+    </div>
+
+    <!-- شاشة العرض المزدوجة (الرسم البياني + أنبوبة تصاعد الأكسجين) -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:center">
+      <!-- محاكي نبات الإلوديا المائي وفقاعات O2 -->
+      <div class="graph-box" style="text-align:center">
+        <div style="color:#38BDF8;font-weight:800;font-size:16px;margin-bottom:12px">
+          معدل تصاعد فقاعات غاز الأكسجين (O₂): <span id="ratePctBadge" style="color:#FDE047">95%</span>
+        </div>
+        <div class="bubble-tube" id="tubeArea">
+          <!-- فقاعات ديناميكية -->
+          <div class="bubble-el" style="left:20px;width:12px;height:12px;animation-duration:1.2s"></div>
+          <div class="bubble-el" style="left:45px;width:16px;height:16px;animation-duration:1.5s;animation-delay:0.4s"></div>
+          <div class="bubble-el" style="left:30px;width:10px;height:10px;animation-duration:0.9s;animation-delay:0.8s"></div>
+          <!-- نبات مائي مرسوم -->
+          <div style="position:absolute;bottom:0;left:15px;width:50px;height:70px;background:linear-gradient(180deg,#10B981,#047857);clip-path:polygon(50% 0%, 80% 30%, 65% 60%, 90% 100%, 10% 100%, 35% 60%, 20% 30%);"></div>
+        </div>
+        <div style="color:#94A3B8;font-size:13px;margin-top:10px">نبات إلوديا مائي في مخبار مدرج</div>
+      </div>
+
+      <!-- الرسم البياني التفاعلي لحظياً عبر Canvas -->
+      <div class="graph-box">
+        <div style="color:#34D399;font-weight:800;font-size:16px;margin-bottom:8px">المنحنى البياني لمعدل البناء الضوئي:</div>
+        <canvas id="rateCanvas" width="400" height="200" style="width:100%;height:auto;display:block"></canvas>
+      </div>
+    </div>
+
+    <!-- التفسير العلمي -->
+    <div class="explanation-panel">
+      <b>القاعدة العلمية المستنتجة:</b><br>
+      • <b>درجة الحرارة:</b> تزداد سرعة التفاعلات حتى <b>20°C</b>، ثم يؤدي ارتفاع الحرارة إلى تغيير الطبيعة البروتينية للإنزيمات بالستروما، فيقل المعدل حتى يتوقف تماماً عند 50°C.<br>
+      • <b>تركيز CO₂ وشدة الضوء:</b> تزداد العملية طردياً حتى حد معين (0.1% لـ CO₂)، ثم يثبت المنحنى لأن عاملاً آخر أصبح هو العامل المحدد للسرعة.
+    </div>
+  </section>
+</div>
+
+<!-- ========================================================
+     المحاكاة الثالثة: ناقوس التنفس والتبادل الغازي
+======================================================== -->
+<div class="sim-pane" id="pane3">
+  <section class="sim-container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <h2 style="margin:0;font-size:20px;color:#065F46">محاكاة 3: ناقوس التنفس والتبادل الغازي (نهاراً وليلاً)</h2>
+      <!-- زر تبديل نهار وليل -->
+      <div style="display:flex;gap:6px">
+        <button type="button" class="btn" id="btnDay" onclick="setDayNight(true)" style="background:#FDE047;color:#0F172A;font-weight:800">☀️ نهاراً (ضوء)</button>
+        <button type="button" class="btn alt" id="btnNight" onclick="setDayNight(false)">🌙 ليلاً (ظلام)</button>
+      </div>
+    </div>
+
+    <!-- اختيار الكاشف الموضوع تحت الناقوس -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+      <button type="button" class="btn alt" id="btnReagent1" onclick="setReagent('lime')" style="border-color:#0284C7;color:#0284C7;font-weight:800">🥛 ماء الجير الرائق</button>
+      <button type="button" class="btn alt" id="btnReagent2" onclick="setReagent('blue')">🔷 أزرق الميثيلين</button>
+      <button type="button" class="btn alt" id="btnReagent3" onclick="setReagent('soda')">🧂 الجير الصودي</button>
+      <button type="button" class="btn alt" id="btnReagent4" onclick="setReagent('mouse')">🐭 الفأر والنبات</button>
+    </div>
+
+    <!-- مسرح الناقوس الزجاجي -->
+    <div class="jar-stage day" id="jarStage">
+      <svg class="bell-jar-svg" viewBox="0 0 300 280">
+        <!-- قاعدة الخشب -->
+        <rect x="20" y="240" width="260" height="20" rx="4" fill="#854D0E"/>
+        <!-- الناقوس الزجاجي -->
+        <path d="M50 240 L50 90 Q50 30 150 30 Q250 30 250 90 L250 240 Z" fill="rgba(255,255,255,0.25)" stroke="#E2E8F0" stroke-width="3"/>
+        <circle cx="150" cy="22" r="10" fill="#CBD5E1"/>
+
+        <!-- أصيص النبات -->
+        <polygon points="100,240 160,240 155,190 105,190" fill="#B45309"/>
+        <path d="M130 190 Q120 130 110 110 Q140 120 150 140 Q160 110 140 90 Q110 110 130 190" fill="#10B981"/>
+
+        <!-- الكاشف أو الكأس بجوار الأصيص -->
+        <g id="jarItem">
+          <!-- كأس زجاجي به سائل الكاشف -->
+          <rect x="180" y="200" width="45" height="40" rx="4" fill="rgba(255,255,255,0.4)" stroke="#94A3B8" stroke-width="2"/>
+          <rect id="reagentLiquid" x="182" y="215" width="41" height="23" rx="2" fill="#E2E8F0"/>
+          <text id="reagentLabel" x="202" y="195" font-size="10" text-anchor="middle" font-weight="bold" fill="#0F172A">ماء جير رائق</text>
+        </g>
+      </svg>
+
+      <!-- وصف الحالة الحية -->
+      <div id="jarStatusDesc" style="margin-top:14px;font-weight:800;font-size:16px;text-align:center">
+        نهاراً: يظل ماء الجير رائقاً لاستهلاك النبات لغاز ثاني أكسيد الكربون (CO₂) في عملية البناء الضوئي.
+      </div>
+    </div>
+
+    <!-- التفسير العلمي للناقوس -->
+    <div class="explanation-panel" id="jarScientificExp">
+      <b>التفسير العلمي الدقيق:</b><br>
+      • <b>نهاراً:</b> يقوم النبات بعمليتي البناء الضوئي والتنفس، ولكن معدل البناء الضوئي يفوق التنفس؛ فيستهلك النبات كل CO₂ الناتج ويطلق O₂، لذا <b>يظل ماء الجير رائقاً</b> ولا يتغير لون أزرق الميثيلين.<br>
+      • <b>ليلاً:</b> يتوقف البناء الضوئي تماماً لغياب الضوء، بينما يستمر التنفس الخلوي فقط؛ فيتراكم CO₂ مؤدياً لـ <b>تعكر ماء الجير</b>، ويُستهلك الأكسجين مؤدياً لـ <b>زوال لون أزرق الميثيلين</b>.
+    </div>
+  </section>
+</div>
+
+<!-- بطاقة الخاتمة والانتقال -->
+<div class="card" style="background:linear-gradient(135deg, #064E3B, #0F766E);color:#fff;border-radius:18px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+  <div>
+    <h3 style="margin:0 0 4px;color:#FDE047;font-size:20px">انتهيت من استكشاف المعمل؟ 🌟</h3>
+    <p style="margin:0;color:#D1FAE5;font-size:14.5px">انتقل الآن لخوض لعبة موازنة الطاقة أو اختبر معلوماتك في بنك الأسئلة واحصل على شهادتك المعتمدة.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a href="energy-game.html" class="btn" style="background:#FDE047;color:#064E3B;font-weight:800;text-decoration:none">🎮 العب لعبة الطاقة</a>
+    <a href="../quiz.html" class="btn alt" style="border-color:#FDE047;color:#fff;text-decoration:none">📝 بنك الاختبارات والشهادات</a>
+  </div>
+</div>
+
+</main></div>
+
+<script>
+  /* ----------------------------------------------------
+     التبديل بين المحاكيات الثلاثة
+  ---------------------------------------------------- */
+  function switchSim(idx) {
+    for (var i = 1; i <= 3; i++) {
+      document.getElementById('pane' + i).className = 'sim-pane' + (i === idx ? ' active' : '');
+      document.getElementById('tab' + i).className = 'sim-tab-btn' + (i === idx ? ' active' : '');
+    }
+    if (idx === 2) updateRateSim();
+  }
+
+  /* ----------------------------------------------------
+     المحاكاة 1: اختبار النشا
+  ---------------------------------------------------- */
+  var leafType = 'variegated'; // 'variegated' أو 'covered'
+  var leafStep = 1;
+
+  function selectLeafType(type) {
+    leafType = type;
+    document.getElementById('btnVariegated').style.background = type === 'variegated' ? '#ECFDF5' : '';
+    document.getElementById('btnVariegated').style.borderColor = type === 'variegated' ? '#059669' : '';
+    document.getElementById('btnCovered').style.background = type === 'covered' ? '#ECFDF5' : '';
+    document.getElementById('btnCovered').style.borderColor = type === 'covered' ? '#059669' : '';
+    resetLeafSim();
+  }
+
+  function resetLeafSim() {
+    leafStep = 1;
+    applyLeafStepVisuals();
+  }
+
+  function nextLeafStep() {
+    if (leafStep < 4) {
+      leafStep++;
+      applyLeafStepVisuals();
+    }
+  }
+
+  function applyLeafStepVisuals() {
+    // تحديث أزرار الخطوات
+    for (var i = 1; i <= 4; i++) {
+      var el = document.getElementById('sp' + i);
+      if (i < leafStep) el.className = 'step-pill done';
+      else if (i === leafStep) el.className = 'step-pill active';
+      else el.className = 'step-pill';
+    }
+
+    var leafBody = document.getElementById('leafBody');
+    var leafPattern = document.getElementById('leafPattern');
+    var txt = document.getElementById('stepStateText');
+    var exp = document.getElementById('leafExp');
+
+    if (leafType === 'variegated') {
+      if (leafStep === 1) {
+        leafBody.setAttribute('fill', '#10B981');
+        leafPattern.innerHTML = '<path d="M100 35 C135 75 145 140 100 195 C55 140 65 75 100 35 Z" fill="#34D399"/>';
+        txt.textContent = 'الخطوة 1: غلي الورقة المبرقشة في ماء يغلي لمدة دقيقتين (علل: لكسر جدران الخلايا).';
+      } else if (leafStep === 2) {
+        leafBody.setAttribute('fill', '#F3F4F6');
+        leafPattern.innerHTML = '<path d="M100 35 C135 75 145 140 100 195 C55 140 65 75 100 35 Z" fill="#E5E7EB"/>';
+        txt.textContent = 'الخطوة 2: وضع الورقة في كحول إيثيلي بحمام مائي ساخن (علل: لإزالة الكلوروفيل الأخضر فتصبح بيضاء).';
+      } else if (leafStep === 3) {
+        leafBody.setAttribute('fill', '#F9FAFB');
+        leafPattern.innerHTML = '<path d="M100 35 C135 75 145 140 100 195 C55 140 65 75 100 35 Z" fill="#F3F4F6"/>';
+        txt.textContent = 'الخطوة 3: غسل الورقة بالماء البارد لجعل أنسجتها طرية وسهلة الامتصاص.';
+      } else if (leafStep === 4) {
+        // إضافة اليود: الأجزاء الخضراء أصلاً (الوسط) تتحول لأزرق داكن، والحواف غير الخضراء تظل بنية مصفرة
+        leafBody.setAttribute('fill', '#FDE68A'); // حواف بلون اليود البني المصفر
+        leafPattern.innerHTML = '<path d="M100 35 C135 75 145 140 100 195 C55 140 65 75 100 35 Z" fill="#1E3A8A"/>'; // أزرق داكن لوجود النشا!
+        txt.innerHTML = '<span style="color:#1E3A8A;font-size:18px">النتيجة: تلون الأجزاء الخضراء المعرضة للضوء بالأزرق الداكن لوجود النشا، وبقاء الأجزاء البيضاء بنية مصفرة!</span>';
+      }
+    } else {
+      // ورقة بشريط معتم
+      if (leafStep === 1) {
+        leafBody.setAttribute('fill', '#10B981');
+        leafPattern.innerHTML = '<rect x="40" y="100" width="120" height="40" fill="#1F2937" rx="4"/>';
+        txt.textContent = 'الخطوة 1: غلي الورقة المحجوبة بشريط معتم في الماء المغلي لكسر الجدران الخلوية.';
+      } else if (leafStep === 2) {
+        leafBody.setAttribute('fill', '#F3F4F6');
+        leafPattern.innerHTML = '<rect x="40" y="100" width="120" height="40" fill="#D1D5DB" rx="4"/>';
+        txt.textContent = 'الخطوة 2: نزع الشريط المعتم وغمر الورقة في كحول إيثيلي ساخن لإزالة صبغ الكلوروفيل.';
+      } else if (leafStep === 3) {
+        leafBody.setAttribute('fill', '#F9FAFB');
+        leafPattern.innerHTML = '<rect x="40" y="100" width="120" height="40" fill="#E5E7EB" rx="4"/>';
+        txt.textContent = 'الخطوة 3: غسل الورقة بالماء البارد لتطريتها قبل إضافة الكاشف.';
+      } else if (leafStep === 4) {
+        leafBody.setAttribute('fill', '#1E3A8A'); // كل الورقة أزرق داكن
+        leafPattern.innerHTML = '<rect x="40" y="100" width="120" height="40" fill="#FDE68A" rx="4"/>'; // منطقة الشريط بنية مصفرة!
+        txt.innerHTML = '<span style="color:#1E3A8A;font-size:18px">النتيجة: تلون الأجزاء المعرضة للضوء بالأزرق الداكن، وبقاء منطقة الشريط المعتم بنية مصفرة لغياب النشا!</span>';
+      }
+    }
+  }
+
+  /* ----------------------------------------------------
+     المحاكاة 2: العوامل ومعدل البناء الضوئي
+  ---------------------------------------------------- */
+  function updateRateSim() {
+    var T = parseFloat(document.getElementById('tempSlider').value);
+    var C = parseFloat(document.getElementById('co2Slider').value) / 100;
+    var L = parseFloat(document.getElementById('lightSlider').value);
+
+    document.getElementById('tempVal').textContent = T + '°C' + (T === 20 ? ' (المثلى)' : '');
+    document.getElementById('co2Val').textContent = C.toFixed(2) + '%';
+    document.getElementById('lightVal').textContent = L + '%';
+
+    // معادلة معدل البناء الضوئي المحاكية للكتاب الوزاري
+    // أقصى قيمة عند 20 ثم انحدار حتى 50
+    var tempFactor = 0;
+    if (T <= 20) tempFactor = T / 20;
+    else if (T <= 50) tempFactor = Math.max(0, 1 - ((T - 20) / 30));
+
+    // CO2 يثبت عند 0.1%
+    var co2Factor = Math.min(1, C / 0.10);
+
+    // الضوء يرتفع ثم يثبت
+    var lightFactor = Math.min(1, L / 70);
+
+    var finalRate = Math.round(tempFactor * co2Factor * lightFactor * 100);
+    document.getElementById('ratePctBadge').textContent = finalRate + '%';
+
+    // رسم المنحنى البياني على الكانفاس
+    drawRateGraph(T, finalRate);
+  }
+
+  function drawRateGraph(currentT, currentRate) {
+    var canvas = document.getElementById('rateCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var w = canvas.width, h = canvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // رسم المحاور
+    ctx.strokeStyle = '#64748B';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(40, 20);
+    ctx.lineTo(40, h - 30);
+    ctx.lineTo(w - 20, h - 30);
+    ctx.stroke();
+
+    // نصوص المحاور
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '11px Cairo';
+    ctx.fillText('معدل البناء', 10, 20);
+    ctx.fillText('الحرارة (°C)', w - 70, h - 10);
+    ctx.fillText('0', 36, h - 15);
+    ctx.fillText('20', 160, h - 15);
+    ctx.fillText('50', 340, h - 15);
+
+    // رسم المنحنى الوزاري لدرجة الحرارة
+    ctx.strokeStyle = '#10B981';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(40, h - 30);
+    ctx.quadraticCurveTo(160, 40, 340, h - 30);
+    ctx.stroke();
+
+    // رسم النقطة الحالية
+    var currX = 40 + (currentT / 50) * 300;
+    var currY = (h - 30) - (currentRate / 100) * (h - 60);
+
+    ctx.fillStyle = '#FDE047';
+    ctx.beginPath();
+    ctx.arc(currX, currY, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#FFD166';
+    ctx.stroke();
+  }
+
+  /* ----------------------------------------------------
+     المحاكاة 3: ناقوس التنفس والتبادل الغازي
+  ---------------------------------------------------- */
+  var isDay = true;
+  var currentReagent = 'lime';
+
+  function setDayNight(dayMode) {
+    isDay = dayMode;
+    document.getElementById('btnDay').className = 'btn' + (dayMode ? '' : ' alt');
+    document.getElementById('btnDay').style.background = dayMode ? '#FDE047' : '';
+    document.getElementById('btnNight').className = 'btn' + (!dayMode ? '' : ' alt');
+    document.getElementById('btnNight').style.background = !dayMode ? '#48CAE4' : '';
+    applyJarVisuals();
+  }
+
+  function setReagent(reagent) {
+    currentReagent = reagent;
+    ['lime', 'blue', 'soda', 'mouse'].forEach(function(r, idx) {
+      var btn = document.getElementById('btnReagent' + (idx + 1));
+      if (r === reagent) {
+        btn.style.fontWeight = '800';
+        btn.style.borderColor = '#059669';
+      } else {
+        btn.style.fontWeight = 'normal';
+        btn.style.borderColor = '';
+      }
+    });
+    applyJarVisuals();
+  }
+
+  function applyJarVisuals() {
+    var stage = document.getElementById('jarStage');
+    var liquid = document.getElementById('reagentLiquid');
+    var label = document.getElementById('reagentLabel');
+    var desc = document.getElementById('jarStatusDesc');
+    var exp = document.getElementById('jarScientificExp');
+
+    stage.className = 'jar-stage ' + (isDay ? 'day' : 'night');
+
+    if (currentReagent === 'lime') {
+      label.textContent = 'ماء الجير';
+      if (isDay) {
+        liquid.setAttribute('fill', '#E2E8F0'); // رائق
+        desc.textContent = '☀️ نهاراً: يظل ماء الجير رائقاً لاستهلاك النبات لغاز CO₂ في عملية البناء الضوئي.';
+      } else {
+        liquid.setAttribute('fill', '#FFFFFF'); // متعكر أبيض كربونات كالسيوم
+        desc.textContent = '🌙 ليلاً: يتعكر ماء الجير لوفرة غاز CO₂ الناتج من عملية التنفس الخلوي فقط!';
+      }
+    } else if (currentReagent === 'blue') {
+      label.textContent = 'أزرق الميثيلين';
+      if (isDay) {
+        liquid.setAttribute('fill', '#2563EB'); // أزرق صريح
+        desc.textContent = '☀️ نهاراً: لا يتغير لون أزرق الميثيلين لوفرة غاز O₂ الناتج من البناء الضوئي.';
+      } else {
+        liquid.setAttribute('fill', 'rgba(255,255,255,0.2)'); // شفاف زال لونه
+        desc.textContent = '🌙 ليلاً: يزول لون أزرق الميثيلين تدريجياً لغياب واستهلاك O₂ في التنفس الخلوي!';
+      }
+    } else if (currentReagent === 'soda') {
+      label.textContent = 'جير صودي';
+      liquid.setAttribute('fill', '#F59E0B');
+      if (isDay) {
+        desc.textContent = '☀️ نهاراً: يقل معدل البناء الضوئي لامتصاص الجير الصودي لغاز CO₂ من هواء الناقوس.';
+      } else {
+        desc.textContent = '🌙 ليلاً: تستمر عملية التنفس لفترة ثم تتوقف عند نفاذ الأكسجين من هواء الناقوس.';
+      }
+    } else if (currentReagent === 'mouse') {
+      label.textContent = 'فأر تجارب';
+      liquid.setAttribute('fill', '#94A3B8');
+      if (isDay) {
+        desc.textContent = '☀️ نهاراً مع النبات: يعيش الفأر بأمان لتبادل الغازات بين النبات والفأر (O₂ و CO₂).';
+      } else {
+        desc.textContent = '🌙 ليلاً في الظلام: يتنافس الفأر والنبات على استهلاك الأكسجين في التنفس الخلوي.';
+      }
+    }
+  }
+
+  // التهيئة عند التحميل
+  window.addEventListener('DOMContentLoaded', function() {
+    updateRateSim();
+  });
+</script>
+<script src="../js/config.js"></script>
+<script src="../js/helper.js" data-page="bio-lab" data-logo="../assets/logo.png"></script>
+</body>
+</html>

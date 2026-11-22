@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XYK1ZMZPK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5XYK1ZMZPK');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الثاني: عملية التنفس الخلوي – منصة أتعب هتلاقي التعليمية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap">
+<link rel="stylesheet" href="../css/brand.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  :root {
+    --dark-bg: #0B132B;
+    --dark-card: #1C2541;
+    --neon-cyan: #48CAE4;
+    --neon-orange: #FF7B00;
+    --neon-lime: #70E000;
+    --atp-gold: #FFD166;
+  }
+
+  /* هيدر داكن أنيق يوحي بأعماق الخلية والميتوكوندريا */
+  .resp-hero {
+    background: linear-gradient(135deg, #0A1128 0%, #1C2541 45%, #251336 80%, #3A0CA3 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 24px;
+    border: 2px solid #48CAE4;
+    box-shadow: 0 10px 30px rgba(72, 202, 228, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .resp-hero::after {
+    content: '';
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(255, 123, 0, 0.25) 0%, rgba(72, 202, 228, 0.15) 50%, transparent 70%);
+    bottom: -60px;
+    left: -60px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .resp-badge {
+    background: #FFD166;
+    color: #0B132B;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 13px;
+    display: inline-block;
+  }
+  .resp-hero h1 {
+    font-size: 28px;
+    margin: 12px 0 6px;
+    color: #fff;
+    font-family: 'Reem Kufi', 'Cairo', sans-serif;
+  }
+  .resp-hero .hero-sub {
+    color: #CAF0F8;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 760px;
+  }
+
+  /* أزرار التبديل بين الجزأين */
+  .part-tabs {
+    display: flex;
+    gap: 12px;
+    margin: 18px 0 24px;
+    flex-wrap: wrap;
+  }
+  .part-tab-btn {
+    flex: 1 1 240px;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    padding: 14px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+  }
+  .part-tab-btn:hover {
+    border-color: var(--neon-cyan);
+    transform: translateY(-2px);
+  }
+  .part-tab-btn.active {
+    background: linear-gradient(135deg, #1C2541, #3A0CA3);
+    color: #fff;
+    border-color: #48CAE4;
+    box-shadow: 0 4px 16px rgba(72, 202, 228, 0.3);
+  }
+  .part-tab-btn.active .part-num {
+    background: #FFD166;
+    color: #0B132B;
+  }
+  .part-num {
+    background: var(--surface2);
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  /* بطاقة الحصة PDF */
+  .pdf-quick-card {
+    background: linear-gradient(135deg, #F0F9FF, #E0F2FE);
+    border: 2px dashed #0284C7;
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 16px 0 24px;
+  }
+  .pdf-quick-card h3 {
+    margin: 0 0 4px;
+    color: #0369A1;
+    font-size: 18px;
+  }
+  .pdf-quick-card p {
+    margin: 0;
+    color: #0284C7;
+    font-size: 14px;
+  }
+  .btn-pdf-download {
+    background: linear-gradient(135deg, #0284C7, #0369A1) !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    padding: 10px 18px !important;
+    border-radius: 10px !important;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    cursor: pointer;
+    border: none;
+  }
+
+  /* بطاقات المحطات والأقسام */
+  .concept-card {
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    position: relative;
+  }
+  .concept-badge {
+    position: absolute;
+    top: -14px;
+    right: 22px;
+    background: linear-gradient(135deg, #1C2541, #3A0CA3);
+    color: #FFD166;
+    padding: 3px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    border: 1px solid #48CAE4;
+  }
+  .concept-title {
+    font-size: 22px;
+    color: #1C2541;
+    margin: 8px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+  }
+
+  /* صندوق تشبيه الصراف الآلي */
+  .atm-analogy-box {
+    background: linear-gradient(135deg, #0B132B, #1C2541);
+    color: #fff;
+    border: 2px solid #FFD166;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 16px 0;
+    box-shadow: 0 8px 24px rgba(11, 19, 43, 0.4);
+  }
+  .atm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .atm-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 209, 102, 0.4);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .atm-icon {
+    font-size: 32px;
+    margin-bottom: 6px;
+  }
+  .atm-item b {
+    color: #FFD166;
+    display: block;
+    font-size: 16px;
+  }
+  .atm-item span {
+    font-size: 13.5px;
+    color: #CAF0F8;
+  }
+
+  /* شبكة الكواشف */
+  .reagents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .reagent-card {
+    border-radius: 14px;
+    padding: 18px;
+    border: 2px solid var(--line);
+    background: var(--surface2);
+  }
+  .reagent-card.lime {
+    border-color: #0EA5E9;
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.08), transparent);
+  }
+  .reagent-card.blue {
+    border-color: #3B82F6;
+    background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), transparent);
+  }
+  .reagent-card.soda {
+    border-color: #F59E0B;
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), transparent);
+  }
+
+  /* صناديق المقارنة */
+  .compare-table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .compare-table th {
+    background: #1C2541;
+    color: #FFD166;
+    padding: 12px;
+    text-align: right;
+    font-weight: 800;
+  }
+  .compare-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.7;
+    font-size: 14.5px;
+  }
+
+  /* معادلات كيميائية */
+  .chem-eq-box {
+    background: #0B132B;
+    color: #fff;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    text-align: center;
+    direction: ltr;
+    font-family: 'Cairo', monospace, sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border: 2px solid #FFD166;
+    box-shadow: 0 6px 18px rgba(11, 19, 43, 0.35);
+  }
+
+  /* Mind Map Hub بطاقة الخريطة التجميعية */
+  .mindmap-hub-card {
+    background: linear-gradient(135deg, #0B132B 0%, #1C2541 50%, #2A0845 100%);
+    border: 2px solid #FFD166;
+    border-radius: 20px;
+    padding: 24px;
+    color: #fff;
+    margin: 30px 0;
+    box-shadow: 0 12px 34px rgba(11, 19, 43, 0.4);
+  }
+  .mm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    border-bottom: 1px solid rgba(255,209,102,0.3);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+  .mm-title {
+    font-size: 24px;
+    margin: 0;
+    color: #FFD166;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Reem Kufi', 'Cairo', sans-serif;
+  }
+  .mm-canvas-wrap {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px dashed rgba(72, 202, 228, 0.4);
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mm-nodes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  .mm-btn-node {
+    background: rgba(28, 37, 65, 0.85);
+    border: 2px solid #48CAE4;
+    border-radius: 14px;
+    padding: 14px 16px;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    text-align: right;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mm-btn-node:hover {
+    border-color: #FFD166;
+    background: rgba(58, 12, 163, 0.5);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(255, 209, 102, 0.25);
+  }
+  .mm-btn-node b {
+    font-size: 16px;
+    color: #FFD166;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mm-btn-node small {
+    font-size: 13px;
+    color: #CAF0F8;
+    line-height: 1.5;
+  }
+
+  /* المودال المنبثق عند الضغط */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+  }
+  .modal-box {
+    background: #0B132B;
+    border: 2px solid #FFD166;
+    border-radius: 18px;
+    padding: 24px;
+    max-width: 540px;
+    width: 100%;
+    color: #fff;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+    position: relative;
+    animation: modalPop 0.2s ease-out;
+  }
+  @keyframes modalPop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .modal-close-btn {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 18px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close-btn:hover { background: #DC2626; }
+
+  /* الطباعة */
+  @media screen {
+    .print-only { display: none !important; }
+  }
+  @media print {
+    body * { visibility: hidden; }
+    .print-only, .print-only * { visibility: visible; }
+    .print-only {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      display: block !important;
+      background: #fff;
+      color: #000;
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<script src="../js/layout.js" data-root="../" data-page="labs/respiration.html"></script>
+
+<div class="wrap"><main>
+
+<!-- هيدر الدرس السينمائي -->
+<div class="resp-hero">
+  <span class="resp-badge">الصف الثاني الإعدادي — الوحدة الثالثة ⚡</span>
+  <h1>الدرس الثاني: عملية التنفس الخلوي (Cellular Respiration)</h1>
+  <p class="hero-sub">
+    اكتشف كيف تحرر الخلية الطاقة من الجلوكوز: من تشبيه جهاز الصراف الآلي (ATM) وفك شفرة الكواشف وأسرار الليل والنهار، إلى هندسة الميتوكوندريا وأعرافها، ومراحل التحلل والأكسدة، وعمليات الأيض والتمثيل الغذائي.
+  </p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+    <a href="bio-lab.html" class="btn" style="background:#FFD166;color:#0B132B;font-weight:800;text-decoration:none">🔬 المعمل الافتراضي (ناقوس التنفس)</a>
+    <a href="#mindmapHub" class="btn" style="background:#48CAE4;color:#0B132B;font-weight:800;text-decoration:none">🗺️ الخريطة التفاعلية الشاملة</a>
+    <a href="../quiz.html" class="btn alt" style="border-color:#FFD166;color:#fff;text-decoration:none">📝 بنك الاختبارات والشهادات</a>
+  </div>
+</div>
+
+<!-- شريط التبديل بين الجزأين -->
+<div class="part-tabs" role="tablist">
+  <button type="button" class="part-tab-btn active" id="tabBtnR1" onclick="switchPart(1)">
+    <span>💨 الجزء الأول: التبادل الغازي والكواشف والناقوس</span>
+    <span class="part-num">الحصة 1</span>
+  </button>
+  <button type="button" class="part-tab-btn" id="tabBtnR2" onclick="switchPart(2)">
+    <span>⚡ الجزء الثاني: التنفس الخلوي، الميتوكوندريا، والأيض</span>
+    <span class="part-num">الحصة 2</span>
+  </button>
+</div>
+
+<!-- ========================================================
+     الجزء الأول: التبادل الغازي، الكواشف، والناقوس
+======================================================== -->
+<div id="part1Container">
+
+  <!-- بطاقة تحميل PDF الجزء الأول -->
+  <div class="pdf-quick-card">
+    <div>
+      <h3>[ 📥 حمّل ملف الحصة PDF ] – ملخص الجزء الأول (الدرس الثاني)</h3>
+      <p>مذكرة ملونة تشمل تشبيه الصراف الآلي، الفرق بين التبادل الغازي والتنفس، الكواشف الثلاثة، تجارب الناقوس والفأر بصيغة PDF للطباعة الفورية.</p>
+    </div>
+    <button type="button" class="btn-pdf-download" onclick="printPart(1)">
+      <span>📥 حمّل ملف الحصة PDF</span>
+    </button>
+  </div>
+
+  <!-- المحطة 1: تشبيه جهاز الصراف الآلي ATM -->
+  <section class="concept-card">
+    <span class="concept-badge">التمهيد العبقري 💳</span>
+    <h2 class="concept-title"><span>🏧</span><span>تشبيه جهاز الصراف الآلي (ATM): لغز طاقة الخلية</span></h2>
+
+    <p style="line-height:1.8">
+      عندما تقف أمام ماكينة الصراف الآلي (ATM)، تحتاج لثلاثة عناصر حتى تسحب نقودك: رصيدك البنكي، والكهرباء التي تشغل الماكينة، لتخرج لك النقود النقدية الفورية. وبالمثل تماماً داخل كل خلية حية:
+    </p>
+
+    <div class="atm-analogy-box">
+      <div style="font-size:17px;font-weight:800;color:#FFD166;margin-bottom:6px">
+        <span>⚡</span><span>جدول المقابلة في الخلية الحية:</span>
+      </div>
+      <div class="atm-grid">
+        <div class="atm-item">
+          <div class="atm-icon">💳</div>
+          <b>الرصيد البنكي</b>
+          <span>سكر الجلوكوز (C₆H₁₂O₆) المخزن في الخلية</span>
+        </div>
+        <div class="atm-item">
+          <div class="atm-icon">🔌</div>
+          <b>الكهرباء المشغلة</b>
+          <span>غاز الأكسجين (O₂) اللازم للأكسدة الكاملة</span>
+        </div>
+        <div class="atm-item">
+          <div class="atm-icon">💵</div>
+          <b>النقود الفورية (كاش)</b>
+          <span>طاقة جزيئات الـ ATP الجاهزة لصرفها للوظائف</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- المحطة 2: الفرق بين التبادل الغازي والتنفس الخلوي -->
+  <section class="concept-card">
+    <span class="concept-badge">مقارنة حاسمة ⚖️</span>
+    <h2 class="concept-title"><span>🔄</span><span>التبادل الغازي vs التنفس الخلوي: لا تخلط بينهما!</span></h2>
+
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>وجه المقارنة</th>
+            <th>عملية التبادل الغازي (Gas Exchange)</th>
+            <th>عملية التنفس الخلوي (Cellular Respiration)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>طبيعة العملية</b></td>
+            <td>عملية حيوية فيزيائية لتبادل الغازات بين الكائن الحي والبيئة المحيطة.</td>
+            <td>عملية حيوية كيميائية تجرى داخل خلايا الكائن الحي لتحرير الطاقة.</td>
+          </tr>
+          <tr>
+            <td><b>مكان الحدوث في النبات</b></td>
+            <td>عبر فتحات طبيعية في أسطح الأوراق تسمى <b>الثغور (Stomata)</b>.</td>
+            <td>داخل خلايا النبات (في <b>السيتوبلازم</b> و<b>الميتوكوندريا</b>).</td>
+          </tr>
+          <tr>
+            <td><b>الغازات المتبادلة</b></td>
+            <td>دخول O₂ وخروج CO₂ (أو العكس في البناء الضوئي نهاراً).</td>
+            <td>استهلاك O₂ لهدم الجلوكوز لإنتاج CO₂ وماء.</td>
+          </tr>
+          <tr>
+            <td><b>إنتاج الطاقة</b></td>
+            <td><b>لا تنتج طاقة مباشرة</b> (مجرد نقل وتبادل غازات).</td>
+            <td><b>ينتج عنها طاقة كيميائية كبيرة (ATP)</b> لتشغيل أنشطة الخلية.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- المحطة 3: الكواشف الكيميائية الثلاثة والتكامل مع الكيمياء -->
+  <section class="concept-card">
+    <span class="concept-badge">الكيمياء التحليلية 🧪</span>
+    <h2 class="concept-title"><span>⚗️</span><span>الكواشف الثلاثة: ماء الجير، أزرق الميثيلين، والجير الصودي</span></h2>
+
+    <div class="reagents-grid">
+      <div class="reagent-card lime">
+        <h3 style="color:#0284C7;margin:0 0 8px">🥛 1. ماء الجير الرائق</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.7">
+          • <b>الاسم الكيميائي:</b> محلول هيدروكسيد الكالسيوم Ca(OH)₂.<br>
+          • <b>الوظيفة:</b> الكشف عن غاز <b>ثاني أكسيد الكربون (CO₂)</b>.<br>
+          • <b>المشاهدة:</b> <b>يتعكر</b> بمرور غاز CO₂ فيه لتكون كربونات الكالسيوم شحيحة الذوبان في الماء.
+        </p>
+      </div>
+
+      <div class="reagent-card blue">
+        <h3 style="color:#2563EB;margin:0 0 8px">🔷 2. محلول أزرق الميثيلين</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.7">
+          • <b>الوظيفة:</b> الكشف عن <b>غياب غاز الأكسجين (O₂)</b>.<br>
+          • <b>المشاهدة:</b> <b>يزول لونه الأزرق تدريجياً</b> ويصبح عديم اللون في غياب الأكسجين (عند استهلاك الأكسجين في التنفس).
+        </p>
+      </div>
+
+      <div class="reagent-card soda">
+        <h3 style="color:#D97706;margin:0 0 8px">🧂 3. الجير الصودي</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.7">
+          • <b>التركيب:</b> خليط صلب من هيدروكسيد الصوديوم وأكسيد الكالسيوم.<br>
+          • <b>الوظيفة:</b> <b>امتصاص غاز ثاني أكسيد الكربون (CO₂)</b> تماماً من الوسط المحيط.
+        </p>
+      </div>
+    </div>
+
+    <!-- أنشطة الناقوس الزجاجي نهاراً وليلاً -->
+    <h3 style="color:#1C2541;margin:20px 0 10px">نتائج أنشطة الناقوس الزجاجي في النبات (نهاراً وليلاً):</h3>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>الكاشف تحت الناقوس</th>
+            <th>☀️ نهاراً (في وجود الضوء)</th>
+            <th>🌙 ليلاً (في الظلام)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>محلول ماء الجير الرائق</b></td>
+            <td><b>يظل رائقاً</b> (لأن النبات يستهلك CO₂ الناتج في البناء الضوئي).</td>
+            <td><b>يتعكر</b> (لوفرة CO₂ الناتج من عملية التنفس الخلوي فقط).</td>
+          </tr>
+          <tr>
+            <td><b>محلول أزرق الميثيلين</b></td>
+            <td><b>لا يحدث تغير في لونه</b> (لوفرة O₂ الناتج من عملية البناء الضوئي).</td>
+            <td><b>يزول لونه تدريجياً</b> (لغياب واستهلاك O₂ في عملية التنفس).</td>
+          </tr>
+          <tr>
+            <td><b>طبق به جير صودي</b></td>
+            <td><b>يقل معدل البناء الضوئي</b> لامتصاص الجير الصودي لـ CO₂، ويستمر التنفس.</td>
+            <td>تستمر عملية التنفس لفترة ثم <b>تتوقف</b> عند استهلاك أكسجين هواء الناقوس.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="atm-analogy-box" style="background:#111827;border-color:#38BDF8;margin-top:16px">
+      <h4 style="margin:0 0 8px;color:#38BDF8">🐭 تجربة الفأر والنبات تحت الناقوس الزجاجي (علل):</h4>
+      <p style="margin:0;font-size:15px;line-height:1.8;color:#E0F2FE">
+        • <b>فأر بمفرده تحت الناقوس:</b> يموت بعد يومين لاستهلاك الأكسجين في تنفسه ونفاذه من الناقوس.<br>
+        • <b>فأر بجواره أصيص نبات أخضر في الضوء:</b> لا يموت الفأر، لأن النبات الأخضر يمتص ثاني أكسيد الكربون الصادر من الفأر ويطلق بدلاً منه غاز الأكسجين بعملية البناء الضوئي!
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ========================================================
+     الجزء الثاني: التنفس الخلوي، الميتوكوندريا، والأيض
+======================================================== -->
+<div id="part2Container" style="display:none">
+
+  <!-- بطاقة تحميل PDF الجزء الثاني -->
+  <div class="pdf-quick-card">
+    <div>
+      <h3>[ 📥 حمّل ملف الحصة PDF ] – ملخص الجزء الثاني (الدرس الثاني)</h3>
+      <p>مذكرة ملونة تشمل تركيب الميتوكوندريا والأعراف، مرحلتي التحلل والأكسدة، عمليات البناء والهدم (الأيض)، وجهاز محلل معدل الأيض بصيغة PDF.</p>
+    </div>
+    <button type="button" class="btn-pdf-download" onclick="printPart(2)">
+      <span>📥 حمّل ملف الحصة PDF</span>
+    </button>
+  </div>
+
+  <!-- المحطة 4: تركيب الميتوكوندريا (محطة توليد الطاقة) -->
+  <section class="concept-card">
+    <span class="concept-badge">محطة الطاقة ⚡</span>
+    <h2 class="concept-title"><span>🔋</span><span>تركيب الميتوكوندريا (Mitochondria): دينامو الخلية</span></h2>
+
+    <p style="line-height:1.8">
+      عضيات متخصصة تشبه حبة الفاصوليا، توجد في معظم الخلايا الحية، وتعد المحطة الرئيسية لإنتاج الطاقة، وتتركب من:
+    </p>
+
+    <div class="reagents-grid">
+      <div class="reagent-card lime">
+        <h4 style="color:#0369A1">1. الغشاء المزدوج</h4>
+        <p style="margin:0;font-size:14.5px;line-height:1.7">
+          • <b>غشاء خارجي:</b> مستوٍ، يعمل على حماية مكونات الميتوكوندريا وتنظيم دخول وخروج المواد.<br>
+          • <b>غشاء داخلي:</b> متعرج، يشكل ثنيات تسمى <b>الأعراف (Cristae)</b>.
+        </p>
+      </div>
+
+      <div class="reagent-card soda">
+        <h4 style="color:#D97706">2. الحشوة (الماتركس Matrix)</h4>
+        <p style="margin:0;font-size:14.5px;line-height:1.7">
+          سائل جيلاتيني محاط بالغشاء الداخلي للميتوكوندريا، يحتوي على <b>الإنزيمات</b> لتحفيز التفاعلات الكيميائية التي تجرى داخل الميتوكوندريا.
+        </p>
+      </div>
+    </div>
+
+    <div class="atm-analogy-box" style="background:#1E293B;border-color:#F59E0B">
+      <h4 style="margin:0 0 6px;color:#F59E0B">علل لما يأتي:</h4>
+      <p style="margin:0 0 10px;line-height:1.8">
+        1. <b>يشكل الغشاء الداخلي للميتوكوندريا ثنيات تسمى الأعراف؟</b><br>
+        <b>ج:</b> لزيادة مساحة السطح الداخلي للميتوكوندريا، مما يسمح بإنتاج المزيد من الطاقة في عملية التنفس الخلوي بكفاءة عالية.
+      </p>
+      <p style="margin:0;line-height:1.8">
+        2. <b>يزداد عدد عضيات الميتوكوندريا داخل بعض الخلايا مثل خلايا الكبد والعضلات؟</b><br>
+        <b>ج:</b> لأنها خلايا شديدة النشاط والحركة تحتاج إلى قدر كبير ومستمر من الطاقة الحيوية (ATP).
+      </p>
+    </div>
+  </section>
+
+  <!-- المحطة 5: مرحلتا التنفس الخلوي والمعادلة الكلية -->
+  <section class="concept-card">
+    <span class="concept-badge">مسار التحلل والأكسدة 🧬</span>
+    <h2 class="concept-title"><span>🔥</span><span>مرحلتا التنفس الخلوي: التحلل الجزئي والأكسدة الكاملة</span></h2>
+
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>وجه المقارنة</th>
+            <th>المرحلة الأولى: التحلل الجزئي (Glycolysis)</th>
+            <th>المرحلة الثانية: الأكسدة الكاملة (Complete Oxidation)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>مكان الحدوث</b></td>
+            <td>في <b>السيتوبلازم</b> خارج الميتوكوندريا.</td>
+            <td>داخل <b>عضيات الميتوكوندريا</b>.</td>
+          </tr>
+          <tr>
+            <td><b>الحاجة للأكسجين</b></td>
+            <td><b>في غياب الأكسجين</b> (لا تحتاج لـ O₂).</td>
+            <td><b>في وجود أكسجين الهواء الجوي (O₂)</b>.</td>
+          </tr>
+          <tr>
+            <td><b>التفاعلات والآلية</b></td>
+            <td>يتفكك كل جزيء سكر جلوكوز في وجود الماء إلى <b>2 جزيء من حمض البيروفيك</b>.</td>
+            <td>بوجود O₂ والإنزيمات، يتحول حمض البيروفيك إلى <b>ثاني أكسيد الكربون (CO₂) والماء (H₂O)</b>.</td>
+          </tr>
+          <tr>
+            <td><b>كمية الطاقة الناتجة</b></td>
+            <td>كمية محدودة وصغيرة من الطاقة (ATP).</td>
+            <td><b>كمية طاقة كبيرة جداً (ATP)</b>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- المعادلة الكلية للتنفس الخلوي -->
+    <div class="chem-eq-box">
+      C₆H₁₂O₆ + 6O₂ &nbsp; ──[ إنزيمات ]──➔ &nbsp; 6CO₂ + 6H₂O + طاقة كبيرة (ATP)
+    </div>
+  </section>
+
+  <!-- المحطة 6: الطاقة والتمثيل الغذائي (الأيض: بناء وهدم) والتطبيق التكنولوجي -->
+  <section class="concept-card">
+    <span class="concept-badge">الأيض الحيوي ⚖️</span>
+    <h2 class="concept-title"><span>🥪</span><span>التمثيل الغذائي (الأيض): عمليات البناء vs عمليات الهدم</span></h2>
+
+    <div class="atm-analogy-box" style="background:#0F172A;border-color:#38BDF8">
+      <b>التمثيل الغذائي (الأيض Metabolism):</b> مجموعة التفاعلات الكيميائية التي تحدث في خلايا جسم الكائن الحي للقيام بجميع العمليات الحيوية اللازمة للبقاء على قيد الحياة والنمو والحركة.
+    </div>
+
+    <div class="reagents-grid">
+      <div class="reagent-card lime">
+        <h3 style="color:#0284C7;margin:0 0 8px">🧱 عمليات البناء (Anabolism)</h3>
+        <p style="margin:0;line-height:1.8;font-size:14.5px">
+          • <b>المفهوم:</b> عمليات <b>تستهلك طاقة</b> لبناء جزيء كبير معقد من جزيئات عديدة بسيطة.<br>
+          • <b>أمثلة:</b><br>
+          1. بناء جزيئات الجلوكوز في عملية البناء الضوئي من CO₂ والماء.<br>
+          2. بناء البروتينات في السيتوبلازم من الأحماض الأمينية.<br>
+          3. التئام الجروح والنمو.
+        </p>
+      </div>
+
+      <div class="reagent-card soda">
+        <h3 style="color:#D97706;margin:0 0 8px">💥 عمليات الهدم (Catabolism)</h3>
+        <p style="margin:0;line-height:1.8;font-size:14.5px">
+          • <b>المفهوم:</b> عمليات <b>تنطلق فيها طاقة</b> ناتجة من هدم جزيء كبير معقد سبق بناؤه إلى جزيئات أبسط.<br>
+          • <b>أمثلة:</b><br>
+          1. هدم جزيئات الجلوكوز في التنفس الخلوي لإنتاج ATP وCO₂ وماء.<br>
+          2. هدم البروتينات إلى أحماض أمينية.<br>
+          3. تحويل الدهون إلى طاقة.
+        </p>
+      </div>
+    </div>
+
+    <div class="atm-analogy-box" style="background:#1E1B4B;border-color:#A855F7;margin-top:16px">
+      <h4 style="margin:0 0 6px;color:#C084FC">🏃 تطبيق تكنولوجي: جهاز محلل معدل الأيض (Metabolic Analyzer)</h4>
+      <p style="margin:0;color:#E9D5FF;line-height:1.8">
+        يوفر بيانات دقيقة عن معدل الأيض الأساسي أثناء الراحة، مما يساعد أخصائيي التغذية والرياضيين في التخطيط الفعال للأنظمة الغذائية والتمارين الرياضية لإدارة وزن الجسم بشكل سليم ومستدام.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ========================================================
+     ثانياً: البطاقة الختامية والتجميعية (Mind Map Hub)
+======================================================== -->
+<section class="mindmap-hub-card" id="mindmapHub">
+  <div class="mm-header">
+    <div>
+      <h2 class="mm-title"><span>🗺️</span><span>الخريطة الذهنية التفاعلية الشاملة (Mind Map Hub)</span></h2>
+      <p style="margin:4px 0 0;color:#CAF0F8;font-size:15px">
+        دائرة تدفق الطاقة: البناء الضوئي والتنفس الخلوي يكملان بعضهما! اضغط على أي فرع لتشاهد شرحه ومعادلاته.
+      </p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn" style="background:#FFD166;color:#0B132B;font-weight:800" onclick="toggleFullscreenMindmap()">
+        <span>⛶ تكبير بملء الشاشة</span>
+      </button>
+      <button type="button" class="btn-pdf-download" onclick="printMindMap()">
+        <span>📥 حمّل الخريطة PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mm-canvas-wrap" id="mindmapCanvasWrap">
+    <!-- شريط التكامل الدائري الرئيسي -->
+    <div style="background:rgba(255,209,102,0.12);border:2px solid #FFD166;border-radius:14px;padding:14px;text-align:center;margin-bottom:18px">
+      <h3 style="margin:0 0 6px;color:#FFD166;font-size:18px">🔄 حلقة التكامل الحيوية بين البناء الضوئي والتنفس الخلوي</h3>
+      <p style="margin:0;color:#CAF0F8;font-size:14.5px">
+        <b>البناء الضوئي ينتج:</b> سكر الجلوكوز + غاز الأكسجين (O₂) ➔ <b>يستهلكهما التنفس الخلوي</b> لتحرير طاقة ATP وإنتاج CO₂ وH₂O ➔ <b>يعودان للنبات</b> لإعادة البناء الضوئي!
+      </p>
+    </div>
+
+    <!-- شبكة أزرار فروع الخريطة الذهنية القابلة للنقر -->
+    <div class="mm-nodes-grid">
+      <!-- 1. الكلوروفيل -->
+      <button type="button" class="mm-btn-node" onclick="openNodeModal('chlorophyll')">
+        <b><span>🍃</span><span>1. الكلوروفيل المنشط</span></b>
+        <small>يمتص الضوء الأحمر والأزرق فقط ليتحول إلى كلوروفيل a منشط (مثار) لبدء التفاعلات الضوئية.</small>
+      </button>
+
+      <!-- 2. الجرانا (التفاعلات الضوئية) -->
+      <button type="button" class="mm-btn-node" onclick="openNodeModal('grana')">
+        <b><span>☀️</span><span>2. الجرانا (التفاعلات الضوئية)</span></b>
+        <small>تحلل الماء ضوئياً H₂O ➔ O₂ يخرج للجو + هيدروجين، مع تخزين جزء من الطاقة في ATP.</small>
+      </button>
+
+      <!-- 3. الستروما (التفاعلات اللاضوئية) -->
+      <button type="button" class="mm-btn-node" onclick="openNodeModal('stroma')">
+        <b><span>🌑</span><span>3. الستروما (التفاعلات اللاضوئية)</span></b>
+        <small>اتحاد الهيدروجين مع CO₂ بمساعدة الإنزيمات لتكوين سكر الجلوكوز C₆H₁₂O₆ وتخزينه نشا.</small>
+      </button>
+
+      <!-- 4. المعادلة الكلية للبناء الضوئي -->
+      <button type="button" class="mm-btn-node" onclick="openNodeModal('eq_photo')">
+        <b><span>🧪</span><span>4. معادلة البناء الضوئي</span></b>
+        <small>6CO₂ + 6H₂O ──[ضوء + كلوروفيل]──➔ C₆H₁₂O₆ + 6O₂</small>
+      </button>
+
+      <!-- 5. السيتوبلازم (التحلل الجزئي) -->
+      <button type="button" class="mm-btn-node" onclick="openNodeModal('cytoplasm')">
+        <b><span>💧</span><span>5. السيتوبلازم (التحلل الجزئي)</span></b>
+        <small>لا تحتاج إلى O₂؛ تحلل الجلوكوز إلى 2 حمض بيروفيك مع تحرر جزء محدود من طاقة ATP.</small>
+      </button>
+
+      <!-- 6. الميتوكوندريا (الأكسدة الكاملة) -->
+      <button type="button" class="mm-btn-node" onclick="openNodeModal('mitochondria')">
+        <b><span>🔋</span><span>6. الميتوكوندريا والأعراف</span></b>
+        <small>بوجود O₂ والإنزيمات، يتحول حمض البيروفيك إلى CO₂ وماء وكمية طاقة كبيرة (ATP).</small>
+      </button>
+
+      <!-- 7. المعادلة الكلية للتنفس الخلوي -->
+      <button type="button" class="mm-btn-node" onclick="openNodeModal('eq_resp')">
+        <b><span>⚡</span><span>7. معادلة التنفس الخلوي</span></b>
+        <small>C₆H₁₂O₆ + 6O₂ ──[إنزيمات]──➔ 6CO₂ + 6H₂O + ATP</small>
+      </button>
+
+      <!-- 8. دائرة التكامل التبادلي -->
+      <button type="button" class="mm-btn-node" onclick="openNodeModal('cycle')">
+        <b><span>🤝</span><span>8. يكملان بعضهما في دائرة واحدة</span></b>
+        <small>نواتج البناء الضوئي هي متفاعلات التنفس الخلوي، ونواتج التنفس تعود متفاعلات للبناء الضوئي!</small>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- نافذة المودال المنبثقة التفاعلية -->
+<div class="modal-overlay" id="nodeModal" style="display:none" onclick="if(event.target===this)closeNodeModal()">
+  <div class="modal-box">
+    <button type="button" class="modal-close-btn" onclick="closeNodeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- بطاقة الانتقال للمعمل والاختبار -->
+<div class="card" style="background:linear-gradient(135deg, #0B132B, #1C2541);color:#fff;border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;border:2px solid #FFD166">
+  <div>
+    <h3 style="margin:0 0 6px;color:#FFD166;font-size:22px">انتقل الآن لاختبار فهمك وحصد الأوسمة! 🏆</h3>
+    <p style="margin:0;color:#CAF0F8;font-size:15px">اختبر نفسك في أسئلة التنفس الخلوي والكواشف، أو ادخل المعمل الافتراضي للتحكم في الناقوس.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a href="bio-lab.html" class="btn" style="background:#FFD166;color:#0B132B;font-weight:800;text-decoration:none">🔬 المعمل الافتراضي</a>
+    <a href="energy-game.html" class="btn" style="background:#48CAE4;color:#0B132B;font-weight:800;text-decoration:none">🎮 مهمة موازنة الطاقة</a>
+    <a href="../quiz.html" class="btn alt" style="border-color:#FFD166;color:#fff;text-decoration:none">📝 بنك الاختبارات والشهادات</a>
+  </div>
+</div>
+
+</main></div>
+
+<!-- ورقة الطباعة PDF المنظمة -->
+<div class="print-only" id="pdfPrintDoc">
+  <div style="text-align:center;border-bottom:3px solid #0284C7;padding-bottom:12px;margin-bottom:18px">
+    <h1 style="color:#0B132B;margin:0;font-size:24px">منصة «أتعب هتلاقي» – أستاذ كيرلس عماد</h1>
+    <h2 style="color:#D97706;margin:4px 0;font-size:18px">الصف الثاني الإعدادي — الوحدة الثالثة: تدفق الطاقة</h2>
+    <h3 style="margin:4px 0;font-size:16px" id="pdfDocTitle">ملخص الدرس الثاني: عملية التنفس الخلوي</h3>
+    <p style="color:#666;font-size:13px;margin:2px 0">«أتعب تعويض ربنا كبير» — «الذين يزرعون بالدموع يحصدون بالابتهاج»</p>
+  </div>
+
+  <div id="pdfDocContent"></div>
+
+  <div style="text-align:center;margin-top:24px;border-top:2px dashed #999;padding-top:8px;font-size:13px;font-weight:700">
+    منصة أتعب هتلاقي التعليمية – هاتف وواتساب أستاذ كيرلس عماد: 01019793696
+  </div>
+</div>
+
+<script>
+  function switchPart(part) {
+    var p1 = document.getElementById('part1Container');
+    var p2 = document.getElementById('part2Container');
+    var b1 = document.getElementById('tabBtnR1');
+    var b2 = document.getElementById('tabBtnR2');
+
+    if (part === 1) {
+      p1.style.display = 'block';
+      p2.style.display = 'none';
+      b1.className = 'part-tab-btn active';
+      b2.className = 'part-tab-btn';
+    } else {
+      p1.style.display = 'none';
+      p2.style.display = 'block';
+      b1.className = 'part-tab-btn';
+      b2.className = 'part-tab-btn active';
+    }
+    window.scrollTo({ top: 380, behavior: 'smooth' });
+  }
+
+  var nodeDetails = {
+    chlorophyll: {
+      title: '1. صبغ الكلوروفيل وامتصاص الضوء',
+      icon: '🍃',
+      body: '<p><b>الموقع:</b> على أغشية أقراص الجرانا داخل البلاستيدة الخضراء.</p>' +
+            '<p><b>الدور العلمي:</b> يمتص الضوء <b>الأحمر والأزرق</b> فقط من الضوء المرئي، فيكتسب إلكترونه طاقة وينتقل لمستوى أعلى ويتحول إلى <b>كلوروفيل a منشط (مثار)</b>.</p>' +
+            '<p><b>لماذا لا يمتص الأخضر؟</b> لأنه يعكسه وينفذه، ولذلك تظهر أوراق النباتات باللون الأخضر.</p>'
+    },
+    grana: {
+      title: '2. الجرانا (التفاعلات الضوئية)',
+      icon: '☀️',
+      body: '<p><b>المكان:</b> على أغشية أقراص الجرانا (الثايلاكويد).</p>' +
+            '<p><b>الشرط:</b> تعتمد على وجود الضوء مباشرة.</p>' +
+            '<p><b>الآلية:</b> يستخدم جزء من طاقة الكلوروفيل المنشط في <b>تحلل الماء ضوئياً</b> إلى غاز الأكسجين (O₂) الذي يخرج كناتج ثانوي، وهيدروجين (H₂). ويُخزن جزء من الطاقة في جزيئات <b>ATP</b>.</p>' +
+            '<div class="chem-eq-box" style="font-size:16px;padding:8px">H₂O ➔ O₂ ↑ + H₂</div>'
+    },
+    stroma: {
+      title: '3. الستروما (التفاعلات اللاضوئية)',
+      icon: '🌑',
+      body: '<p><b>المكان:</b> في أرضية البلاستيدة الخضراء (الستروما / الحشوة).</p>' +
+            '<p><b>الشرط:</b> لا تعتمد على الضوء مباشرة (تعتمد على الإنزيمات وطاقة التفاعلات الضوئية).</p>' +
+            '<p><b>الآلية:</b> يتحد الهيدروجين الناتج من الجرانا مع غاز ثاني أكسيد الكربون (CO₂) الممتص من الهواء، بمساعدة إنزيمات الستروما، ليتكون <b>سكر الجلوكوز (C₆H₁₂O₆)</b> ثم يخزن نشا.</p>' +
+            '<div class="chem-eq-box" style="font-size:16px;padding:8px">H₂ + CO₂ ➔ C₆H₁₂O₆ + H₂O</div>'
+    },
+    eq_photo: {
+      title: '4. المعادلة الكلية للبناء الضوئي',
+      icon: '🧪',
+      body: '<p>إعادة ترتيب ذرات المتفاعلات البسيطة (CO₂ والماء) لتكوين سكر الجلوكوز عالي الطاقة وإطلاق الأكسجين:</p>' +
+            '<div class="chem-eq-box" style="font-size:17px;padding:12px">6CO₂ + 6H₂O ──[ضوء + كلوروفيل]──➔ C₆H₁₂O₆ + 6O₂</div>' +
+            '<p>ينتج 1 جزيء جلوكوز + 6 جزيئات غاز الأكسجين من تفاعل 6 جزيئات ثاني أكسيد كربون و6 جزيئات ماء.</p>'
+    },
+    cytoplasm: {
+      title: '5. السيتوبلازم (مرحلة التحلل الجزئي)',
+      icon: '💧',
+      body: '<p><b>المكان:</b> في سيتوبلازم الخلية الحية خارج الميتوكوندريا.</p>' +
+            '<p><b>الأكسجين:</b> <b>لا تحتاج إلى O₂</b> (تحدث بمعزل عن الأكسجين).</p>' +
+            '<p><b>الآلية:</b> يتفكك جزيء الجلوكوز C₆H₁₂O₆ إلى <b>2 جزيء من حمض البيروفيك</b> مع تحرر كمية محدودة من طاقة ATP.</p>'
+    },
+    mitochondria: {
+      title: '6. الميتوكوندريا (مرحلة الأكسدة الكاملة)',
+      icon: '🔋',
+      body: '<p><b>المكان:</b> داخل عضيات الميتوكوندريا.</p>' +
+            '<p><b>الأكسجين والإنزيمات:</b> تتم <b>في وجود O₂ وإنزيمات الماتركس</b>.</p>' +
+            '<p><b>الآلية:</b> يتحول حمض البيروفيك إلى غاز CO₂ وماء مع انطلاق <b>كمية طاقة كبيرة جداً (ATP)</b>.</p>' +
+            '<p><b>الأعراف:</b> ثنيات الغشاء الداخلي تزيد مساحة السطح لإنتاج المزيد من الطاقة بكفاءة عالية.</p>'
+    },
+    eq_resp: {
+      title: '7. المعادلة الكلية للتنفس الخلوي',
+      icon: '⚡',
+      body: '<p>هدم جزيء الجلوكوز المعقد في وجود الأكسجين لتحرير الطاقة المخزنة فيه:</p>' +
+            '<div class="chem-eq-box" style="font-size:17px;padding:12px">C₆H₁₂O₆ + 6O₂ ──[إنزيمات]──➔ 6CO₂ + 6H₂O + طاقة (ATP)</div>' +
+            '<p>تنتج طاقة كيميائية جاهزة (ATP) لتشغيل الحركة والنمو وبناء البروتينات والتئام الجروح.</p>'
+    },
+    cycle: {
+      title: '8. دورة تدفق الطاقة: يكملان بعضهما!',
+      icon: '🤝',
+      body: '<p><b>العلاقة التكاملية العبقرية:</b></p>' +
+            '<ul>' +
+            '<li><b>البناء الضوئي:</b> يستهلك CO₂ وماء لينتج الجلوكوز والأكسجين.</li>' +
+            '<li><b>التنفس الخلوي:</b> يستهلك الجلوكوز والأكسجين ليطلق الطاقة وCO₂ والماء.</li>' +
+            '<li>نواتج أحدهما هي مدخلات ومتفاعلات للآخر، وبذلك تستمر دورة الحياة وتدفق الطاقة في الطبيعة دون انقطاع!</li>' +
+            '</ul>'
+    }
+  };
+
+  function openNodeModal(nodeKey) {
+    var data = nodeDetails[nodeKey];
+    if (!data) return;
+    var contentEl = document.getElementById('modalContent');
+    contentEl.innerHTML = 
+      '<h3 style="color:#FFD166;margin:0 0 12px;font-size:20px;display:flex;align-items:center;gap:8px">' +
+      '<span>' + data.icon + '</span><span>' + data.title + '</span></h3>' +
+      '<div style="font-size:15px;line-height:1.8;color:#CAF0F8">' + data.body + '</div>';
+    document.getElementById('nodeModal').style.display = 'flex';
+  }
+
+  function closeNodeModal() {
+    document.getElementById('nodeModal').style.display = 'none';
+  }
+
+  function toggleFullscreenMindmap() {
+    var elem = document.getElementById('mindmapCanvasWrap');
+    if (!document.fullscreenElement) {
+      if (elem.requestFullscreen) elem.requestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+    }
+  }
+
+  function printMindMap() {
+    var titleEl = document.getElementById('pdfDocTitle');
+    var contentEl = document.getElementById('pdfDocContent');
+    titleEl.textContent = 'الخريطة الذهنية التجميعية: تكامل البناء الضوئي والتنفس الخلوي';
+    contentEl.innerHTML = 
+      '<div style="background:#F0FDF4;border:2px solid #059669;padding:12px;border-radius:10px;margin-bottom:14px;text-align:center">' +
+      '<b style="color:#065F46;font-size:16px">حلقة تدفق الطاقة: نواتج أحدهما متفاعلات للآخر</b><br>' +
+      '<span>البناء الضوئي ينتج الجلوكوز و O₂ ➔ يستهلكهما التنفس لإنتاج ATP و CO₂ وماء ➔ يعودان للبناء الضوئي</span>' +
+      '</div>' +
+      '<table border="1" cellpadding="8" style="width:100%;border-collapse:collapse;margin-bottom:14px">' +
+      '<tr style="background:#E0F2FE"><th style="width:30%">المرحلة والعضو</th><th>الوصف العلمي والمعادلة الكيميائية</th></tr>' +
+      '<tr><td><b>1. الكلوروفيل (الجرانا)</b></td><td>يمتص الضوء الأحمر والأزرق ويتحول لكلوروفيل a منشط (مثار).</td></tr>' +
+      '<tr><td><b>2. التفاعلات الضوئية (الجرانا)</b></td><td>تحلل الماء ضوئياً H₂O ➔ O₂ (يخرج للجو) + هيدروجين + طاقة ATP.</td></tr>' +
+      '<tr><td><b>3. التفاعلات اللاضوئية (الستروما)</b></td><td>اتحاد الهيدروجين مع CO₂ بالإنزيمات لتكوين سكر الجلوكوز C₆H₁₂O₆ وتخزينه نشا.</td></tr>' +
+      '<tr><td><b>4. معادلة البناء الضوئي الكلية</b></td><td><b class="ltr">6CO₂ + 6H₂O ──[ضوء + كلوروفيل]──➔ C₆H₁₂O₆ + 6O₂</b></td></tr>' +
+      '<tr><td><b>5. التحلل الجزئي (السيتوبلازم)</b></td><td>في غياب O₂: تحلل الجلوكوز لـ 2 حمض بيروفيك مع قدر محدود من ATP.</td></tr>' +
+      '<tr><td><b>6. الأكسدة الكاملة (الميتوكوندريا)</b></td><td>بوجود O₂ وإنزيمات الماتركس: تحول البيروفيك إلى CO₂ وماء وطاقة كبيرة ATP.</td></tr>' +
+      '<tr><td><b>7. معادلة التنفس الخلوي الكلية</b></td><td><b class="ltr">C₆H₁₂O₆ + 6O₂ ──[إنزيمات]──➔ 6CO₂ + 6H₂O + ATP</b></td></tr>' +
+      '</table>';
+    window.print();
+  }
+
+  function printPart(part) {
+    var titleEl = document.getElementById('pdfDocTitle');
+    var contentEl = document.getElementById('pdfDocContent');
+
+    if (part === 1) {
+      titleEl.textContent = 'ملخص ملف الحصة: الدرس الثاني (الجزء الأول: التبادل الغازي والكواشف والناقوس)';
+      contentEl.innerHTML = 
+        '<table border="1" cellpadding="8" style="width:100%;border-collapse:collapse;margin-bottom:14px">' +
+        '<tr style="background:#F0F9FF"><th style="width:25%">المفهوم العلمي</th><th>الشرح والأهمية المقررة</th></tr>' +
+        '<tr><td><b>تشبيه الصراف الآلي ATM</b></td><td>الرصيد = الجلوكوز المخزن، الكهرباء = الأكسجين، النقود الفورية = طاقة ATP.</td></tr>' +
+        '<tr><td><b>التبادل الغازي</b></td><td>عملية فيزيائية لتبادل CO₂ و O₂ بين الكائن والبيئة عبر الثغور دون إنتاج طاقة.</td></tr>' +
+        '<tr><td><b>ماء الجير الرائق Ca(OH)₂</b></td><td>كاشف CO₂، يتعكر عند مروره فيه؛ نهاراً يظل رائقاً وليلاً يتعكر لوفرة CO₂ من التنفس.</td></tr>' +
+        '<tr><td><b>أزرق الميثيلين</b></td><td>كاشف غياب O₂، يزول لونه في غياب الأكسجين؛ نهاراً لا يتغير وليلاً يزول لونه لاستهلاك O₂.</td></tr>' +
+        '<tr><td><b>الجير الصودي</b></td><td>خليط صلب من هيدروكسيد الصوديوم وأكسيد الكالسيوم يمتص غاز ثاني أكسيد الكربون من الوسط.</td></tr>' +
+        '<tr><td><b>تجربة الفأر والنبات</b></td><td>الفأر بمفرده يموت لنقص O₂، ومع النبات في الضوء لا يموت لتبادل الأكسجين و CO₂ بينهما.</td></tr>' +
+        '</table>';
+    } else {
+      titleEl.textContent = 'ملخص ملف الحصة: الدرس الثاني (الجزء الثاني: التنفس الخلوي والميتوكوندريا والأيض)';
+      contentEl.innerHTML = 
+        '<table border="1" cellpadding="8" style="width:100%;border-collapse:collapse;margin-bottom:14px">' +
+        '<tr style="background:#F0F9FF"><th style="width:25%">المفهوم العلمي</th><th>الشرح والأهمية المقررة</th></tr>' +
+        '<tr><td><b>التنفس الخلوي</b></td><td>هدم جزيئات الجلوكوز في وجود O₂ لتحرير الطاقة المخزنة في صورة ATP.</td></tr>' +
+        '<tr><td><b>الميتوكوندريا والأعراف</b></td><td>محطة إنتاج الطاقة، ثنيات الأعراف تزيد مساحة السطح الداخلي لزيادة إنتاج الطاقة بكفاءة، وتكثر في الكبد والعضلات.</td></tr>' +
+        '<tr><td><b>مرحلة التحلل الجزئي</b></td><td>تتم في السيتوبلازم بمعزل عن O₂، يتحلل الجلوكوز لـ 2 حمض بيروفيك وقليل من ATP.</td></tr>' +
+        '<tr><td><b>مرحلة الأكسدة الكاملة</b></td><td>تتم في الميتوكوندريا بوجود O₂ وإنزيمات الماتركس، ينتج CO₂ وماء وطاقة كبيرة ATP.</td></tr>' +
+        '<tr><td><b>معادلة التنفس الكلية</b></td><td><b class="ltr">C₆H₁₂O₆ + 6O₂ ──➔ 6CO₂ + 6H₂O + ATP</b></td></tr>' +
+        '<tr><td><b>عمليات البناء (Anabolism)</b></td><td>تستهلك طاقة لبناء معقد من بسيط (بناء الجلوكوز، بناء البروتين، التئام الجروح، النمو).</td></tr>' +
+        '<tr><td><b>عمليات الهدم (Catabolism)</b></td><td>تنطلق منها طاقة لهدم معقد إلى أبسط (هدم الجلوكوز في التنفس، تحويل الدهون لطاقة).</td></tr>' +
+        '<tr><td><b>جهاز محلل معدل الأيض</b></td><td>يوفر بيانات عن معدل الأيض بالراحة للتخطيط الغذائي والرياضي وإدارة الوزن.</td></tr>' +
+        '</table>';
+    }
+    window.print();
+  }
+</script>
+<script src="../js/config.js"></script>
+<script src="../js/helper.js" data-page="respiration" data-logo="../assets/logo.png"></script>
+</body>
+</html>

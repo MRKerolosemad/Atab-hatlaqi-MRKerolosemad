@@ -17,7 +17,18 @@ function render(rows,visits,regs){renderVisits(visits);renderRegs(regs);
   var wl=Object.keys(wk).sort(function(a,b){return wk[b]-wk[a];}).slice(0,8);
   $('tw').innerHTML=wl.length?wl.map(function(w){return '<div class="rev no"><b>'+esc(w)+'</b> — '+wk[w]+' مرة</div>';}).join(''):'<p class="lead">لا توجد أخطاء مسجلة بعد.</p>';
   $('ts').innerHTML=Object.keys(st).sort().map(function(k){var s=st[k];return '<tr><td>'+esc(k)+'</td><td>'+s.n+'</td><td>'+s.best+'%</td><td>'+fd(s.last)+'</td></tr>';}).join('');
-  $('tr').innerHTML=rows.slice(-20).reverse().map(function(r){return '<tr><td>'+fd(r.time)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.quiz)+'</td><td>'+esc(r.pct)+'%</td><td>'+esc(r.weak||'—')+'</td></tr>';}).join('');
+  $('tr').innerHTML=rows.slice(-30).reverse().map(function(r){
+    return '<tr>'+
+      '<td>'+fd(r.time)+'</td>'+
+      '<td><b>'+esc(r.name)+'</b></td>'+
+      '<td class="ltr">'+esc(r.phone||'—')+'</td>'+
+      '<td>'+esc(r.quiz)+'</td>'+
+      '<td><b>'+esc(r.pct)+'%</b></td>'+
+      '<td style="color:#DC2626">'+esc(r.weak||'—')+'</td>'+
+      '<td style="color:#16A34A">'+esc(r.strength||'—')+'</td>'+
+      '<td><small>'+esc(r.plan||'—')+'</small></td>'+
+    '</tr>';
+  }).join('')||'<tr><td colspan="8">لا توجد محاولات مسجلة بعد</td></tr>';
 }
 $('go').addEventListener('click',function(){
   var m=$('lmsg');if(!C.endpoint){m.textContent='لم يُضبط رابط استقبال الدرجات (endpoint) في ملف config.js بعد. راجع README.';return;}

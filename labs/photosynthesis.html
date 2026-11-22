@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5XYK1ZMZPK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5XYK1ZMZPK');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الأول: عملية البناء الضوئي – منصة أتعب هتلاقي التعليمية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap">
+<link rel="stylesheet" href="../css/brand.css">
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  :root {
+    --leaf-dark: #064E3B;
+    --leaf-main: #059669;
+    --leaf-light: #10B981;
+    --sun-gold: #F59E0B;
+    --sun-warm: #FEF3C7;
+  }
+
+  /* هيدر بنمط واحة خضراء مشعة بأشعة الشمس والمنشور */
+  .photo-hero {
+    background: linear-gradient(135deg, #064E3B 0%, #065F46 45%, #047857 75%, #0D9488 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 24px;
+    border: 2px solid #34D399;
+    box-shadow: 0 10px 30px rgba(5, 150, 105, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .photo-hero::before {
+    content: '';
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.3) 0%, rgba(52, 211, 153, 0.15) 50%, transparent 70%);
+    top: -80px;
+    left: -80px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sunPulse 6s ease-in-out infinite alternate;
+  }
+  @keyframes sunPulse {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    100% { transform: scale(1.15); opacity: 1; }
+  }
+  .photo-badge {
+    background: #FDE047;
+    color: #064E3B;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 13px;
+    display: inline-block;
+  }
+  .photo-hero h1 {
+    font-size: 28px;
+    margin: 12px 0 6px;
+    color: #fff;
+    font-family: 'Reem Kufi', 'Cairo', sans-serif;
+  }
+  .photo-hero .hero-sub {
+    color: #D1FAE5;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 760px;
+  }
+
+  /* شريط التنقل بين الجزأين */
+  .part-tabs {
+    display: flex;
+    gap: 12px;
+    margin: 18px 0 24px;
+    flex-wrap: wrap;
+  }
+  .part-tab-btn {
+    flex: 1 1 240px;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    padding: 14px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+  }
+  .part-tab-btn:hover {
+    border-color: var(--leaf-light);
+    transform: translateY(-2px);
+  }
+  .part-tab-btn.active {
+    background: linear-gradient(135deg, #065F46, #059669);
+    color: #fff;
+    border-color: #34D399;
+    box-shadow: 0 4px 16px rgba(5, 150, 105, 0.35);
+  }
+  .part-tab-btn.active .part-num {
+    background: #FDE047;
+    color: #064E3B;
+  }
+  .part-num {
+    background: var(--surface2);
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  /* بطاقة الحصة PDF السريعة */
+  .pdf-quick-card {
+    background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+    border: 2px dashed #059669;
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 16px 0 24px;
+  }
+  .pdf-quick-card h3 {
+    margin: 0 0 4px;
+    color: #064E3B;
+    font-size: 18px;
+  }
+  .pdf-quick-card p {
+    margin: 0;
+    color: #047857;
+    font-size: 14px;
+  }
+  .btn-pdf-download {
+    background: linear-gradient(135deg, #059669, #047857) !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    padding: 10px 18px !important;
+    border-radius: 10px !important;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+    cursor: pointer;
+    border: none;
+  }
+
+  /* بطاقات المحطات والأقسام */
+  .concept-card {
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    position: relative;
+  }
+  .concept-badge {
+    position: absolute;
+    top: -14px;
+    right: 22px;
+    background: linear-gradient(135deg, #059669, #10B981);
+    color: #fff;
+    padding: 3px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(5,150,105,0.3);
+  }
+  .concept-title {
+    font-size: 22px;
+    color: #065F46;
+    margin: 8px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+  }
+
+  /* صناديق التشبيه والأفكار */
+  .analogy-box {
+    background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+    border-inline-start: 6px solid #F59E0B;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .analogy-box h4 {
+    margin: 0 0 8px;
+    color: #92400E;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .analogy-box p {
+    margin: 0;
+    color: #78350F;
+    line-height: 1.8;
+    font-size: 15.5px;
+  }
+
+  /* بطاقات المقارنة والشبكات */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .info-card {
+    border-radius: 14px;
+    padding: 18px;
+    border: 2px solid var(--line);
+    background: var(--surface2);
+  }
+  .info-card.grana {
+    border-color: #10B981;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), transparent);
+  }
+  .info-card.stroma {
+    border-color: #3B82F6;
+    background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), transparent);
+  }
+
+  /* صناديق المعادلات الكيميائية */
+  .chem-eq-box {
+    background: #064E3B;
+    color: #fff;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    text-align: center;
+    direction: ltr;
+    font-family: 'Cairo', monospace, sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border: 2px solid #34D399;
+    box-shadow: 0 6px 18px rgba(6, 78, 59, 0.35);
+  }
+  .chem-caption {
+    direction: rtl;
+    text-align: center;
+    font-size: 14.5px;
+    color: #A7F3D0;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* طيف الألوان السبعة */
+  .spectrum-bar {
+    display: flex;
+    height: 36px;
+    border-radius: 18px;
+    overflow: hidden;
+    margin: 12px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .spectrum-segment {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+  }
+
+  /* أسئلة علل الملونة */
+  .reason-item {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 10px 0;
+    border-inline-start: 4px solid #059669;
+  }
+  .reason-item b {
+    color: #065F46;
+  }
+
+  /* أسئلة اختبر فهمك التفاعلية */
+  .quiz-item {
+    background: var(--surface2);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 12px 0;
+    border: 1px solid var(--line);
+  }
+  .quiz-q {
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+  .quiz-opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .quiz-opt-btn {
+    background: var(--surface);
+    border: 2px solid var(--line);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .quiz-opt-btn:hover:not(:disabled) {
+    border-color: #059669;
+    background: #ECFDF5;
+  }
+  .quiz-opt-btn.correct {
+    background: #D1FAE5 !important;
+    border-color: #059669 !important;
+    color: #064E3B !important;
+    font-weight: 800;
+  }
+  .quiz-opt-btn.wrong {
+    background: #FEE2E2 !important;
+    border-color: #DC2626 !important;
+    color: #991B1B !important;
+  }
+  .quiz-fb {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    display: none;
+    line-height: 1.6;
+  }
+
+  /* ورقة الطباعة PDF */
+  @media screen {
+    .print-only { display: none !important; }
+  }
+  @media print {
+    body * { visibility: hidden; }
+    .print-only, .print-only * { visibility: visible; }
+    .print-only {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      display: block !important;
+      background: #fff;
+      color: #000;
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<script src="../js/layout.js" data-root="../" data-page="labs/photosynthesis.html"></script>
+
+<div class="wrap"><main>
+
+<!-- هيدر الدرس السينمائي -->
+<div class="photo-hero">
+  <span class="photo-badge">الصف الثاني الإعدادي — الوحدة الثالثة 🌿</span>
+  <h1>الدرس الأول: عملية البناء الضوئي (Photosynthesis)</h1>
+  <p class="hero-sub">
+    رحلة استكشاف مصنع الغذاء الأخضر الأعظم في الكون: من كشف لغز فان هيلمونت، وتركيب البلاستيدة وأقراص الجرانا، وحتى أسرار التفاعلات الضوئية واللاضوئية، واختبار النشا والزراعة العمودية.
+  </p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+    <a href="bio-lab.html" class="btn" style="background:#FDE047;color:#064E3B;font-weight:800;text-decoration:none">🔬 ادخل المعمل الافتراضي (3 محاكيات)</a>
+    <a href="energy-game.html" class="btn" style="background:#10B981;color:#fff;font-weight:800;text-decoration:none">🎮 العب: مهمة موازنة الطاقة</a>
+    <a href="../quiz.html" class="btn alt" style="border-color:#34D399;color:#fff;text-decoration:none">📝 بنك الاختبارات والشهادات</a>
+  </div>
+</div>
+
+<!-- شريط التبديل بين الجزأين -->
+<div class="part-tabs" role="tablist">
+  <button type="button" class="part-tab-btn active" id="tabBtnP1" onclick="switchPart(1)">
+    <span>🌱 الجزء الأول: فان هيلمونت والبلاستيدة والكلوروفيل</span>
+    <span class="part-num">الحصة 1</span>
+  </button>
+  <button type="button" class="part-tab-btn" id="tabBtnP2" onclick="switchPart(2)">
+    <span>⚡ الجزء الثاني: آلية الحدوث، النشا، والعوامل المؤثرة</span>
+    <span class="part-num">الحصة 2</span>
+  </button>
+</div>
+
+<!-- ========================================================
+     الجزء الأول: من فان هيلمونت حتى امتصاص الكلوروفيل
+======================================================== -->
+<div id="part1Container">
+
+  <!-- بطاقة تحميل PDF الجزء الأول -->
+  <div class="pdf-quick-card">
+    <div>
+      <h3>[ 📥 حمّل ملف الحصة PDF ] – ملخص الجزء الأول (الدرس الأول)</h3>
+      <p>مذكرة ملونة تشمل تجربة فان هيلمونت، مقارنة الخشب واللحاء، تركيب البلاستيدة، نشاط الكلوروفيل، وأسئلة علل الهامة جاهزة للطباعة فوراً.</p>
+    </div>
+    <button type="button" class="btn-pdf-download" onclick="printPart(1)">
+      <span>📥 حمّل ملف الحصة PDF</span>
+    </button>
+  </div>
+
+  <!-- المحطة 1: التمهيد وتشبيه الألواح الشمسية -->
+  <section class="concept-card">
+    <span class="concept-badge">التمهيد العلمي ☀️</span>
+    <h2 class="concept-title"><span>🌞</span><span>مصنع الغذاء الأخضر vs الألواح الشمسية</span></h2>
+    
+    <div class="analogy-box">
+      <h4><span>💡</span><span>فكرة التشبيه: كيف تلتقط الطاقة؟</span></h4>
+      <p>
+        مثلما تستقبل <b>الألواح الشمسية</b> فوتونات ضوء الشمس وتحولها إلى <b>طاقة كهربية</b> لتشغيل المنازل والمصانع؛ فإن <b>البلاستيدات الخضراء</b> في خلايا أوراق النبات تمثل ألواحاً شمسية حيوية فائقة الدقة تمتص ضوء الشمس وتحوله إلى <b>طاقة كيميائية</b> تُخزن في الروابط الكيميائية لجزيئات سكر الجلوكوز والنشا!
+      </p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4 style="margin:0 0 6px;color:#065F46">🔋 في الألواح الشمسية</h4>
+        <p style="margin:0;font-size:14.5px;line-height:1.7">
+          تحول الطاقة الضوئية للشمس مباشرة إلى <b>طاقة كهربية</b> تسري في الأسلاك.
+        </p>
+      </div>
+      <div class="info-card grana">
+        <h4 style="margin:0 0 6px;color:#059669">🌿 في البلاستيدة الخضراء</h4>
+        <p style="margin:0;font-size:14.5px;line-height:1.7">
+          تحول الطاقة الضوئية إلى <b>طاقة كيميائية</b> مخزنة في الغذاء (سكر الجلوكوز) الذي يعتمد عليه كوكب الأرض.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- المحطة 2: تجربة فان هيلمونت (هل يأكل النبات من التربة؟) -->
+  <section class="concept-card">
+    <span class="concept-badge">اكتشاف تاريخي 🌳</span>
+    <h2 class="concept-title"><span>👨‍🔬</span><span>تجربة العالم فان هيلمونت (1648م): لغز نمو النبات</span></h2>
+
+    <p style="line-height:1.8">
+      ظل العلماء حتى القرن السابع عشر يعتقدون أن النبات يتغذى على التربة تماماً كما يأكل الحيوان، حتى جاء العالم البلجيكي <b>يان فان هيلمونت</b> وأجرى تجربته العبقرية الشهيرة على شجرة الصفصاف:
+    </p>
+
+    <div style="background:var(--surface2);border-radius:14px;padding:18px;margin:14px 0">
+      <div style="display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:16px;text-align:center">
+        <div>
+          <span style="font-size:32px">🌱</span>
+          <div style="font-weight:800;color:#065F46">بداية التجربة</div>
+          <div style="font-size:14px">كتلة الشتلة = <b>2.2 kg</b></div>
+          <div style="font-size:14px">كتلة التربة الجافة = <b>90 kg</b></div>
+        </div>
+        <div style="font-size:24px;color:#F59E0B">➔ (رعاية بماء المطر لـ 5 سنوات) ➔</div>
+        <div>
+          <span style="font-size:32px">🌳</span>
+          <div style="font-weight:800;color:#059669">بعد 5 سنوات كاملة</div>
+          <div style="font-size:14px">كتلة الشجرة أصبحت = <b>75 kg</b> (+72.8 kg!)</div>
+          <div style="font-size:14px">نقص التربة = <b>55 g فقط!</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reason-item">
+      <b>ماذا استنتج فان هيلمونت؟</b><br>
+      1. نمو النباتات <b>لا يعتمد</b> بشكل أساسي على امتصاص الغذاء من التربة.<br>
+      2. النقص الطفيف جداً في كتلة التربة (55 جم في 5 سنوات) يرجع إلى امتصاص النبات لكميات ضئيلة من الأملاح المعدنية.<br>
+      3. النبات يحتاج إلى <b>الماء</b> (وأثبتت الأبحاث اللاحقة حاجته لغاز <b>ثاني أكسيد الكربون</b> و<b>ضوء الشمس</b>) لصنع غذائه بنفسه.
+    </div>
+  </section>
+
+  <!-- المحطة 3: التراكم المعرفي (الخشب واللحاء) -->
+  <section class="concept-card">
+    <span class="concept-badge">شبكة النقل 🔄</span>
+    <h2 class="concept-title"><span>🪵</span><span>التراكم المعرفي: أوعية الخشب وأوعية اللحاء</span></h2>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3 style="color:#B45309;margin:0 0 8px">💧 أوعية الخشب</h3>
+        <p style="margin:0;line-height:1.8">
+          تنقل <b>الماء والأملاح المعدنية</b> الممتصة من الجذور وتصعد بها لأعلى عبر الساق إلى الأوراق (اتجاه صاعد فقط ↑).
+        </p>
+      </div>
+      <div class="info-card grana">
+        <h3 style="color:#059669;margin:0 0 8px">🍃 أوعية (أنابيب) اللحاء</h3>
+        <p style="margin:0;line-height:1.8">
+          تنقل <b>الغذاء المصنوع (الجلوكوز)</b> المتكون في الأوراق بعملية البناء الضوئي إلى جميع أجزاء النبات (صعود وهبوط ⇅).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- المحطة 4: تركيب البلاستيدة الخضراء وأنواع البلاستيدات -->
+  <section class="concept-card">
+    <span class="concept-badge">تشريح البلاستيدة 🔬</span>
+    <h2 class="concept-title"><span>🧬</span><span>تركيب البلاستيدة الخضراء: مصنع الغذاء الخلوي</span></h2>
+
+    <p style="line-height:1.8">
+      توجد البلاستيدات الخضراء في خلايا الأجزاء الخضراء من النباتات (الأوراق والسيقان العشبية) وفي الطحالب الخضراء، وتتركب من 3 أجزاء رئيسية:
+    </p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4 style="color:#065F46">1. الغشاء المزدوج</h4>
+        <p style="margin:0;font-size:14.5px;line-height:1.7">
+          غشاءان: خارجي وداخلي، يسمح بانتقال المواد الغذائية والغازات من وإلى البلاستيدة الخضراء بحرية ودقة.
+        </p>
+      </div>
+      <div class="info-card grana">
+        <h4 style="color:#059669">2. أقراص الجرانا (Grana)</h4>
+        <p style="margin:0;font-size:14.5px;line-height:1.7">
+          أقراص متراصة (تصل لـ 15 قرصاً أو أكثر في الحبيبة)، تحتوي على <b>صبغ الكلوروفيل الأخضر</b>، وتحدث فيها <b>التفاعلات الضوئية</b>. تمتد حواف أقراصها لتلتقي بالجرانا المجاورة لزيادة مساحة السطح المعرضة للضوء.
+        </p>
+      </div>
+      <div class="info-card stroma">
+        <h4 style="color:#2563EB">3. الستروما (الحشوة)</h4>
+        <p style="margin:0;font-size:14.5px;line-height:1.7">
+          أرضية البلاستيدة الخضراء، تحتوي على معظم <b>الإنزيمات</b> اللازمة لحدوث <b>التفاعلات اللاضوئية</b> لتخليق سكر الجلوكوز.
+        </p>
+      </div>
+    </div>
+
+    <div class="reason-item">
+      <b>علل لما يأتي: تمتد حواف بعض أقراص الجرانا لتلتقي بحواف أقراص في جرانا مجاورة؟</b><br>
+      <b>الإجابة النموذجية:</b> لزيادة مساحة سطح الأقراص المعرضة للضوء، وبالتالي امتصاص أكبر قدر ممكن من الطاقة الضوئية لزيادة كفاءة البناء الضوئي.
+    </div>
+
+    <h3 style="color:#065F46;margin-top:20px">تصنيف البلاستيدات حسب الأصباغ:</h3>
+    <div class="info-grid">
+      <div class="info-card grana">
+        <b>1. بلاستيدات خضراء:</b> توجد في أوراق وسيقان النباتات الخضراء كالملوخية والطحالب الخضراء (تقوم بالبناء الضوئي).
+      </div>
+      <div class="info-card" style="border-color:#EC4899">
+        <b>2. بلاستيدات ملونة:</b> توجد في بتلات الأزهار وبعض الثمار كالطماطم والبرقوق (لجذب الحشرات لإتمام التلقيح).
+      </div>
+      <div class="info-card" style="border-color:#9CA3AF">
+        <b>3. بلاستيدات عديمة اللون:</b> توجد في درنات البطاطس وجذور البطاطا (وظيفتها تخزين النشا).
+      </div>
+    </div>
+  </section>
+
+  <!-- المحطة 5: التكامل مع الفيزياء (الضوء والمنشور وامتصاص الكلوروفيل) -->
+  <section class="concept-card">
+    <span class="concept-badge">فيزياء الضوء 🌈</span>
+    <h2 class="concept-title"><span>📐</span><span>المنشور الثلاثي وأسرار امتصاص الكلوروفيل للضوء</span></h2>
+
+    <p style="line-height:1.8">
+      الضوء شكل من أشكال الطاقة ينتشر على هيئة موجات كهرومغناطيسية. وعند سقوط الضوء الأبيض على أحد أوجه منشور ثلاثي زجاجي، يتحلل إلى ألوان الطيف السبعة:
+    </p>
+
+    <div class="spectrum-bar">
+      <div class="spectrum-segment" style="background:#EF4444">أحمر</div>
+      <div class="spectrum-segment" style="background:#F97316">برتقالي</div>
+      <div class="spectrum-segment" style="background:#FBBF24;color:#000">أصفر</div>
+      <div class="spectrum-segment" style="background:#10B981">أخضر</div>
+      <div class="spectrum-segment" style="background:#06B6D4">أزرق</div>
+      <div class="spectrum-segment" style="background:#3B82F6">نيلي</div>
+      <div class="spectrum-segment" style="background:#8B5CF6">بنفسجي</div>
+    </div>
+
+    <div class="analogy-box" style="background:#ECFDF5;border-color:#10B981">
+      <h4 style="color:#065F46"><span>🔬</span><span>لماذا نرى أوراق النباتات باللون الأخضر؟</span></h4>
+      <p style="color:#047857">
+        لأن الأجسام المعتمة تمتص جميع ألوان الطيف الساقطة عليها وتنفذ/تعكس لونها فقط! أوراق النبات الخضراء تمتص جميع ألوان الطيف <b>ما عدا اللون الأخضر الذي تعكسه</b> فيصل إلى أعيننا فنراها خضراء.
+      </p>
+    </div>
+
+    <div class="reason-item">
+      <b>تجربة استخلاص الكلوروفيل والشفافيات الملونة (النشاط العملي):</b><br>
+      عند استخلاص صبغ الكلوروفيل بالكحول الإيثيلي (الإيثانول) وتمرير الضوء عبر شفافية حمراء ثم زرقاء ثم خضراء:<br>
+      • <b>الشفافية الحمراء والزرقاء:</b> لا ينفذ الضوء من محلول الكلوروفيل ➔ لأنه <b>يمتص الضوء الأحمر والأزرق</b> بالكامل لاستخدام طاقتهما في التفاعلات الضوئية.<br>
+      • <b>الشفافية الخضراء:</b> ينفذ الضوء الأخضر من محلول الكلوروفيل ➔ لأن الكلوروفيل <b>لا يمتص الضوء الأخضر</b> بل يعكسه وينفذه.
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <b>الذرة المثارة:</b> ذرة يكتسب إلكترونها كماً من الطاقة فينتقل لمستوى طاقة أعلى، وسرعان ما يعود لمستواه الأصلي فاقداً كم الطاقة الذي اكتسبه (هكذا ينشط الكلوروفيل إلى كلوروفيل a منشط).
+      </div>
+      <div class="info-card grana">
+        <b>الإنزيمات:</b> جزيئات بروتينية تعمل كعوامل حفز حيوية تزيد من سرعة التفاعلات دون الحاجة إلى درجات حرارة مرتفعة.
+      </div>
+    </div>
+  </section>
+
+  <!-- تدريب فوري لاختبار الفهم الجزء 1 -->
+  <section class="concept-card">
+    <span class="concept-badge">اختبر فهمك 1 ✍️</span>
+    <h2 class="concept-title"><span>🎯</span><span>تحدي التميز السريع: أسئلة الجزء الأول</span></h2>
+
+    <div class="quiz-item" data-c="2">
+      <div class="quiz-q">1. أثبتت تجربة العالم فان هيلمونت أن العنصر الأساسي لنمو شجرة الصفصاف ليس من:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 0)">الماء</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 1)">الهواء الجوي</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 2)">التربة</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 3)">ضوء الشمس</button>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <div class="quiz-item" data-c="1">
+      <div class="quiz-q">2. النسيج المسؤول عن نقل الغذاء المصنوع من الأوراق إلى جميع أجزاء النبات هو:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 0)">أوعية الخشب</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 1)">أنابيب اللحاء</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 2)">أقراص الجرانا</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 3)">الثغور</button>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <div class="quiz-item" data-c="0">
+      <div class="quiz-q">3. يمتص صبغ الكلوروفيل الأخضر من ألوان الطيف الضوئي كلاً من:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 0)">الضوء الأحمر والأزرق</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 1)">الضوء الأخضر فقط</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 2)">الضوء الأصفر والأخضر</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 3)">جميع ألوان الطيف بنفس النسبة</button>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ========================================================
+     الجزء الثاني: آلية الحدوث، النشا، العوامل المؤثرة، والزراعة العمودية
+======================================================== -->
+<div id="part2Container" style="display:none">
+
+  <!-- بطاقة تحميل PDF الجزء الثاني -->
+  <div class="pdf-quick-card">
+    <div>
+      <h3>[ 📥 حمّل ملف الحصة PDF ] – ملخص الجزء الثاني (الدرس الأول)</h3>
+      <p>مذكرة ملونة تشمل آلية الحدوث ومقارنة التفاعلات الضوئية واللاضوئية، اختبار النشا باليود، منحنيات العوامل المؤثرة، والزراعة العمودية بصيغة PDF.</p>
+    </div>
+    <button type="button" class="btn-pdf-download" onclick="printPart(2)">
+      <span>📥 حمّل ملف الحصة PDF</span>
+    </button>
+  </div>
+
+  <!-- المحطة 6: آلية حدوث البناء الضوئي (ضوئية ولاضوئية) -->
+  <section class="concept-card">
+    <span class="concept-badge">محرك التفاعلات ⚡</span>
+    <h2 class="concept-title"><span>🔄</span><span>آلية حدوث البناء الضوئي: التفاعلات الضوئية واللاضوئية</span></h2>
+
+    <p style="line-height:1.8">
+      تتم عملية البناء الضوئي على مرحلتين متتاليتين تتكاملان داخل البلاستيدة الخضراء:
+    </p>
+
+    <div class="info-grid">
+      <div class="info-card grana">
+        <h3 style="color:#059669;margin:0 0 10px">☀️ 1. التفاعلات الضوئية</h3>
+        <p style="margin:0;font-size:15px;line-height:1.8">
+          • <b>مكان الحدوث:</b> على أغشية أقراص <b>الجرانا</b> (لوجود الكلوروفيل).<br>
+          • <b>الشروط:</b> تعتمد على وجود الضوء مباشرة.<br>
+          • <b>الآلية:</b> يمتص الكلوروفيل الضوء الأزرق والأحمر فيصبح منشطاً. يُستخدم جزء من الطاقة في <b>تحلل الماء ضوئياً</b> إلى غاز الأكسجين (O₂) الذي يخرج من النبات للجو، وهيدروجين (H₂).<br>
+          • <b>مخزن الطاقة:</b> يُخزن جزء من طاقة الكلوروفيل في صورة جزيئات <b>ATP</b>.<br>
+          • <b>المعادلة:</b> <span class="ltr">H₂O ➔ O₂ ↑ + H₂</span>
+        </p>
+      </div>
+
+      <div class="info-card stroma">
+        <h3 style="color:#2563EB;margin:0 0 10px">🌑 2. التفاعلات اللاضوئية</h3>
+        <p style="margin:0;font-size:15px;line-height:1.8">
+          • <b>مكان الحدوث:</b> في أرضية البلاستيدة الخضراء (<b>الستروما</b>).<br>
+          • <b>الشروط:</b> لا تعتمد على وجود الضوء (تحتاج لإنزيمات وطاقة التفاعلات الضوئية).<br>
+          • <b>الآلية:</b> ينتقل الهيدروجين إلى الستروما ليتحد مع <b>ثاني أكسيد الكربون (CO₂)</b> بمساعدة الإنزيمات وطاقة ATP.<br>
+          • <b>الناتج:</b> يتكون <b>سكر الجلوكوز (C₆H₁₂O₆)</b> ثم يُخزن على هيئة نشا.<br>
+          • <b>المعادلة:</b> <span class="ltr">H₂ + CO₂ ➔ C₆H₁₂O₆ + H₂O</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- المعادلة الكلية للبناء الضوئي -->
+    <div class="chem-eq-box">
+      6CO₂ + 6H₂O &nbsp; ──[ ضوء الشمس + كلوروفيل ]──➔ &nbsp; C₆H₁₂O₆ + 6O₂ ↑
+      <div class="chem-caption">
+        المعادلة الكلية للبناء الضوئي: 6 جزيئات ثاني أكسيد كربون + 6 جزيئات ماء ينتج جزيء سكر جلوكوز + 6 جزيئات أكسجين.
+      </div>
+    </div>
+  </section>
+
+  <!-- المحطة 7: تكوين النشا واختبار اليود -->
+  <section class="concept-card">
+    <span class="concept-badge">كشف النشا 🥔</span>
+    <h2 class="concept-title"><span>🧪</span><span>تكوين النشا وتجربة اختبار اليود (الورقة المبرقشة والمغطاة)</span></h2>
+
+    <p style="line-height:1.8">
+      تتجمع جزيئات سكر الجلوكوز الناتجة من البناء الضوئي لتكوّن حبيبات <b>النشا</b> شحيحة الذوبان في الماء البارد، وتُخزن في أوراق النبات، وسيقان البطاطس، وجذور البطاطا.
+    </p>
+
+    <div class="analogy-box" style="background:#FEF3C7;border-color:#D97706">
+      <h4 style="color:#B45309"><span>🧪</span><span>خطوات الكشف عن النشا في أوراق النبات:</span></h4>
+      <ol style="margin:0;padding-inline-start:20px;line-height:1.8;color:#78350F">
+        <li><b>غلي الورقة في الماء لدقيقتين:</b> علل؟ <b>لكسر جدران الخلايا</b> والسماح بنفاذ الكواشف.</li>
+        <li><b>وضع الورقة في كحول إيثيلي داخل حمام مائي ساخن:</b> علل؟ <b>لإزالة صبغ الكلوروفيل الأخضر</b> حتى لا يعيق وضوح تغير اللون.</li>
+        <li><b>غسل الورقة بالماء البارد:</b> علل؟ لجعل أنسجة الورقة <b>طرية</b> بعد تصلبها بالكحول.</li>
+        <li><b>إضافة قطرات محلول اليود البني المصفر:</b> يلاحظ تحول المناطق الخضراء المعرضة للضوء فقط إلى اللون <b>الأزرق الداكن (القاتم)</b> لوجود النشا، بينما المناطق البيضاء أو المغطاة بشريط معتم تظل باللون البني المصفر لغياب النشا.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- المحطة 8: العوامل المؤثرة على معدل البناء الضوئي والزراعة العمودية -->
+  <section class="concept-card">
+    <span class="concept-badge">التحكم في الإنتاج 📈</span>
+    <h2 class="concept-title"><span>🌱</span><span>العوامل المؤثرة على معدل البناء الضوئي والزراعة العمودية</span></h2>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4 style="color:#DC2626">🌡️ 1. درجة الحرارة</h4>
+        <p style="margin:0;font-size:14.5px;line-height:1.8">
+          تؤدي زيادة الحرارة من 0°C إلى زيادة معدل البناء الضوئي حتى يصل لأعلى قيمة مثلى عند <b>20°C</b>، ثم يتناقص تدريجياً لتعطل الإنزيمات حتى يتوقف تماماً عند 50°C.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h4 style="color:#2563EB">💨 2. تركيز غاز CO₂</h4>
+        <p style="margin:0;font-size:14.5px;line-height:1.8">
+          تؤدي زيادة تركيز ثاني أكسيد الكربون إلى زيادة معدل البناء الضوئي تدريجياً، حتى <b>يثبت المعدل عند تركيز 0.1%</b> ولا يزيد بعده.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h4 style="color:#D97706">💡 3. شدة الاستضاءة</h4>
+        <p style="margin:0;font-size:14.5px;line-height:1.8">
+          تؤدي زيادة شدة الضوء إلى زيادة معدل البناء الضوئي تدريجياً حتى يثبت عند حد معين لوصول الكلوروفيل لطاقة الامتصاص القصوى.
+        </p>
+      </div>
+    </div>
+
+    <div class="analogy-box" style="background:#ECFDF5;border-color:#059669;margin-top:16px">
+      <h4 style="color:#064E3B"><span>🏢</span><span>الزراعة العمودية (Vertical Farming): مستقبل الزراعة الذكية</span></h4>
+      <p style="color:#065F46">
+        تكنولوجيا زراعية مستحدثة في المدن المتقدمة تحاكي الظروف البيئية المثلى لإتمام البناء الضوئي باستخدام <b>إضاءة صناعية مدروسة ومغذيات مائية</b> في مبانٍ متعددة الطوابق، لإنتاج الخضراوات والفاكهة وتوفير حل مستدام ومبهر لمشكلة نقص الأراضي الزراعية!
+      </p>
+    </div>
+  </section>
+
+  <!-- تدريب فوري لاختبار الفهم الجزء 2 -->
+  <section class="concept-card">
+    <span class="concept-badge">اختبر فهمك 2 ✍️</span>
+    <h2 class="concept-title"><span>🎯</span><span>تحدي التميز السريع: أسئلة الجزء الثاني</span></h2>
+
+    <div class="quiz-item" data-c="1">
+      <div class="quiz-q">1. تحدث التفاعلات اللاضوئية التي يتكون فيها سكر الجلوكوز في:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 0)">أقراص الجرانا</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 1)">أرضية الستروما</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 2)">أوعية الخشب</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 3)">الغشاء الخارجي</button>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <div class="quiz-item" data-c="0">
+      <div class="quiz-q">2. درجة الحرارة المثلى لعملية البناء الضوئي للنبات طبقاً للمنحنى البياني هي:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 0)">20°C</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 1)">0°C</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 2)">50°C</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 3)">100°C</button>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <div class="quiz-item" data-c="2">
+      <div class="quiz-q">3. عند إضافة محلول اليود البني المصفر إلى الأجزاء الخضراء من ورقة نبات تعرضت للضوء، يتغير لونها إلى:</div>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 0)">الأحمر الفاقع</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 1)">الأخضر الفاتح</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 2)">الأزرق الداكن</button>
+        <button type="button" class="quiz-opt-btn" onclick="evalQuiz(this, 3)">عديم اللون</button>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- بطاقة الانتقال للمعمل والاختبار -->
+<div class="card" style="background:linear-gradient(135deg, #064E3B, #047857);color:#fff;border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px">
+  <div>
+    <h3 style="margin:0 0 6px;color:#FDE047;font-size:22px">طبّق ما تعلمته عملياً في المعمل الافتراضي! 🔬</h3>
+    <p style="margin:0;color:#D1FAE5;font-size:15px">جرّب محاكاة اختبار النشا باليود، ومحاكي تأثير الحرارة والضوء، وتحدّ موازنة الطاقة في الخلية.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a href="bio-lab.html" class="btn" style="background:#FDE047;color:#064E3B;font-weight:800;text-decoration:none">🔬 المعمل الافتراضي</a>
+    <a href="energy-game.html" class="btn" style="background:#10B981;color:#fff;font-weight:800;text-decoration:none">🎮 لعبة موازنة الطاقة</a>
+    <a href="respiration.html" class="btn alt" style="border-color:#FDE047;color:#fff;text-decoration:none">الدرس الثاني: التنفس الخلوي ←</a>
+  </div>
+</div>
+
+</main></div>
+
+<!-- ورقة الطباعة PDF المنظمة تلقائيًا عند التحميل -->
+<div class="print-only" id="pdfPrintDoc">
+  <div style="text-align:center;border-bottom:3px solid #059669;padding-bottom:12px;margin-bottom:18px">
+    <h1 style="color:#064E3B;margin:0;font-size:24px">منصة «أتعب هتلاقي» – أستاذ كيرلس عماد</h1>
+    <h2 style="color:#D97706;margin:4px 0;font-size:18px">الصف الثاني الإعدادي — الوحدة الثالثة: تدفق الطاقة</h2>
+    <h3 style="margin:4px 0;font-size:16px" id="pdfDocTitle">ملخص الدرس الأول: عملية البناء الضوئي (الجزء الأول)</h3>
+    <p style="color:#666;font-size:13px;margin:2px 0">«أتعب تعويض ربنا كبير» — «الذين يزرعون بالدموع يحصدون بالابتهاج»</p>
+  </div>
+
+  <div id="pdfDocContent">
+    <!-- محتوى ديناميكي يتغير حسب الجزء المطلوب طباعته -->
+  </div>
+
+  <div style="text-align:center;margin-top:24px;border-top:2px dashed #999;padding-top:8px;font-size:13px;font-weight:700">
+    منصة أتعب هتلاقي التعليمية – هاتف وواتساب أستاذ كيرلس عماد: 01019793696
+  </div>
+</div>
+
+<script>
+  function switchPart(part) {
+    var p1 = document.getElementById('part1Container');
+    var p2 = document.getElementById('part2Container');
+    var b1 = document.getElementById('tabBtnP1');
+    var b2 = document.getElementById('tabBtnP2');
+
+    if (part === 1) {
+      p1.style.display = 'block';
+      p2.style.display = 'none';
+      b1.className = 'part-tab-btn active';
+      b2.className = 'part-tab-btn';
+    } else {
+      p1.style.display = 'none';
+      p2.style.display = 'block';
+      b1.className = 'part-tab-btn';
+      b2.className = 'part-tab-btn active';
+    }
+    window.scrollTo({ top: 380, behavior: 'smooth' });
+  }
+
+  function printPart(part) {
+    var titleEl = document.getElementById('pdfDocTitle');
+    var contentEl = document.getElementById('pdfDocContent');
+
+    if (part === 1) {
+      titleEl.textContent = 'ملخص ملف الحصة: الدرس الأول (الجزء الأول: من فان هيلمونت حتى امتصاص الكلوروفيل)';
+      contentEl.innerHTML = 
+        '<table border="1" cellpadding="8" style="width:100%;border-collapse:collapse;margin-bottom:14px">' +
+        '<tr style="background:#ECFDF5"><th style="width:25%">المفهوم العلمي</th><th>الشرح والأهمية المقررة</th></tr>' +
+        '<tr><td><b>تشبيه الألواح الشمسية</b></td><td>البلاستيدات تحول الطاقة الضوئية لطاقة كيميائية مخزنة بسكر الجلوكوز، مثلما تحول الألواح الضوء لكهرباء.</td></tr>' +
+        '<tr><td><b>تجربة فان هيلمونت (1648)</b></td><td>زرع شتلة صفصاف (2.2 كجم) في 90 كجم تربة، وبعد 5 سنوات أصبحت الشجرة 75 كجم ونقص التربة 55 جم فقط. الاستنتاج: النبات لا يعتمد على أكل التربة بل يحتاج للماء والهواء وضوء الشمس.</td></tr>' +
+        '<tr><td><b>أوعية الخشب</b></td><td>تنقل الماء والأملاح المعدنية صعوداً من الجذور إلى الأوراق فقط (↑).</td></tr>' +
+        '<tr><td><b>أنابيب اللحاء</b></td><td>تنقل الغذاء المصنوع (الجلوكوز) من الأوراق إلى جميع أجزاء النبات (صعوداً وهبوطاً ⇅).</td></tr>' +
+        '<tr><td><b>أقراص الجرانا</b></td><td>أقراص متراصة بالبلاستيدة بها الكلوروفيل، تحدث بها التفاعلات الضوئية وتمتد حوافها لزيادة مساحة السطح المعرضة للضوء.</td></tr>' +
+        '<tr><td><b>أرضية الستروما</b></td><td>أرضية البلاستيدة الخضراء، تحتوي على معظم الإنزيمات لحدوث التفاعلات اللاضوئية.</td></tr>' +
+        '<tr><td><b>امتصاص الضوء والكلوروفيل</b></td><td>يمتص الكلوروفيل الضوء الأحمر والأزرق فقط وينفذ الضوء الأخضر لذلك تبدو أوراق النبات خضراء.</td></tr>' +
+        '</table>' +
+        '<h4 style="color:#065F46;margin:8px 0">أهم تعليلات الجزء الأول:</h4>' +
+        '<p>1. <b>علل: تمتد حواف أقراص الجرانا لتلتقي بالجرانا المجاورة؟</b> ج: لزيادة مساحة سطح الأقراص المعرضة للضوء.</p>' +
+        '<p>2. <b>علل: تبدو أوراق النباتات باللون الأخضر؟</b> ج: لأنها تمتص جميع ألوان الطيف الساقطة عليها وتعكس اللون الأخضر فقط.</p>';
+    } else {
+      titleEl.textContent = 'ملخص ملف الحصة: الدرس الأول (الجزء الثاني: آلية الحدوث، النشا، العوامل والزراعة العمودية)';
+      contentEl.innerHTML = 
+        '<table border="1" cellpadding="8" style="width:100%;border-collapse:collapse;margin-bottom:14px">' +
+        '<tr style="background:#ECFDF5"><th style="width:25%">المفهوم العلمي</th><th>الشرح والأهمية المقررة</th></tr>' +
+        '<tr><td><b>التفاعلات الضوئية</b></td><td>تحدث في الجرانا، تعتمد على الضوء، يتحلل الماء ضوئياً: H₂O ➔ O₂ (ينطلق كناتج ثانوي) + هيدروجين + طاقة ATP.</td></tr>' +
+        '<tr><td><b>التفاعلات اللاضوئية</b></td><td>تحدث في الستروما بالإنزيمات، يتحد الهيدروجين مع CO₂ لتكوين سكر الجلوكوز (C₆H₁₂O₆).</td></tr>' +
+        '<tr><td><b>المعادلة الكلية للبناء الضوئي</b></td><td><b class="ltr">6CO₂ + 6H₂O ──[ضوء + كلوروفيل]──➔ C₆H₁₂O₆ + 6O₂</b></td></tr>' +
+        '<tr><td><b>تكوين النشا واختبار اليود</b></td><td>يتجمع الجلوكوز نشا بالبطاطس والبطاطا، وعند إضافة اليود البني المصفر يتحول للأزرق الداكن بالأجزاء الخضراء فقط.</td></tr>' +
+        '<tr><td><b>خطوات كشف النشا علل</b></td><td>ماء يغلي (كسر الجدران)، كحول إيثيلي بحمام مائي (إزالة الكلوروفيل)، ماء بارد (تطرية الورقة).</td></tr>' +
+        '<tr><td><b>العوامل المؤثرة</b></td><td>الحرارة (القمة المثلى عند 20°C وتتوقف عند 50°C)، تركيز CO₂ (يثبت عند 0.1%)، وشدة الاستضاءة.</td></tr>' +
+        '<tr><td><b>الزراعة العمودية</b></td><td>محاكاة الظروف بإضاءة صناعية ومغذيات مائية بمبانٍ طابقية لحل نقص الأراضي الزراعية.</td></tr>' +
+        '</table>';
+    }
+
+    window.print();
+  }
+
+  function evalQuiz(btn, userPick) {
+    var parent = btn.closest('.quiz-item');
+    var correctPick = parseInt(parent.getAttribute('data-c'), 10);
+    var btns = parent.querySelectorAll('.quiz-opt-btn');
+    var fb = parent.querySelector('.quiz-fb');
+
+    btns.forEach(function(b, idx) {
+      b.disabled = true;
+      if (idx === correctPick) b.classList.add('correct');
+      else if (idx === userPick) b.classList.add('wrong');
+    });
+
+    fb.style.display = 'block';
+    if (userPick === correctPick) {
+      fb.style.background = '#ECFDF5';
+      fb.style.color = '#065F46';
+      fb.innerHTML = '✨ إجابة صحيحة وممتازة! أحسنت يا بطل العلوم.';
+    } else {
+      fb.style.background = '#FEF2F2';
+      fb.style.color = '#991B1B';
+      fb.innerHTML = '❌ الإجابة الصحيحة هي: ' + btns[correctPick].textContent;
+    }
+  }
+</script>
+<script src="../js/config.js"></script>
+<script src="../js/helper.js" data-page="photosynthesis" data-logo="../assets/logo.png"></script>
+</body>
+</html>
