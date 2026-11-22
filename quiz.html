@@ -27,7 +27,21 @@
 <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="nx" type="button" disabled>التالي</button></div></section>
 <section id="vR" hidden>
 <div class="card"><h2 id="rt"></h2><div class="tiles" style="margin-top:10px"><div class="tile r"><small>صحيحة</small><b id="rOk"></b></div><div class="tile i"><small>خاطئة</small><b id="rNo"></b></div><div class="tile v"><small>النسبة</small><b class="ltr" id="rPc"></b></div></div>
-<p class="fb info" id="rMsg"></p><div class="fb ok" id="rGame" style="font-size:18px"></div><div class="card" style="margin-top:12px" id="rAnBox" hidden><h3>تحليل أخطائك</h3><div id="rAn"></div></div><div class="fb info noprint" id="rSend" style="margin-top:12px"></div><div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="retry" type="button">إعادة الاختبار</button><button class="btn alt" id="home" type="button">اختبار آخر</button></div></div>
+<p class="fb info" id="rMsg"></p><div class="fb ok" id="rGame" style="font-size:18px"></div><div class="card" style="margin-top:12px" id="rAnBox">
+  <h3 style="color:var(--c-v);margin:0 0 12px">📊 تقرير تحليل الأداء ومخرجات التعلم:</h3>
+  <div style="margin-bottom:14px">
+    <h4 style="color:#10B981;margin:0 0 6px">🌟 نقاط القوة (المفاهيم التي أتقنتها):</h4>
+    <div id="rStrengths"></div>
+  </div>
+  <div style="margin-bottom:14px" id="rWeakWrap">
+    <h4 style="color:#EF4444;margin:0 0 6px">⚠️ نقاط الضعف (المفاهيم والأسئلة التي تحتاج مراجعة):</h4>
+    <div id="rAn"></div>
+  </div>
+  <div>
+    <h4 style="color:#7C3AED;margin:0 0 6px">🎯 خطة التحسين الموصى بها:</h4>
+    <div id="rPlan" style="background:var(--surface2);border-inline-start:4px solid #7C3AED;padding:12px 16px;border-radius:10px;line-height:1.8;font-weight:600"></div>
+  </div>
+</div><div class="fb info noprint" id="rSend" style="margin-top:12px"></div><div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="retry" type="button">إعادة الاختبار</button><button class="btn alt" id="home" type="button">اختبار آخر</button></div></div>
 <div id="certWrap" hidden><div class="card noprint" style="margin-top:14px"><b>مبروك! هذه شهادتك:</b> يمكنك طباعتها أو حفظها PDF (اختر «حفظ بصيغة PDF» من نافذة الطباعة) ثم مشاركتها مع أسرتك.<div style="margin-top:10px"><button class="btn" id="prn" type="button">طباعة / حفظ PDF</button></div></div>
 <div id="certArea" style="margin-top:14px"><div class="cert"><img src="assets/logo.png" alt="" onerror="this.style.display='none'"><div class="brand">منصة أتعب هتلاقي – أستاذ كيرلس عماد</div><div class="slogan">أتعب تعويض ربنا كبير</div>
 <div class="ttl" id="cT"></div><p>تشهد منصة أتعب هتلاقي بأن الطالب/الطالبة</p><div class="nm" id="cN"></div><p>قد اجتاز/اجتازت الاختبار بنجاح وحصل/حصلت على</p><div class="sc" id="cS"></div><div class="ph" id="cP"></div>
