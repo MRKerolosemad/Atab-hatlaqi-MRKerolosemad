@@ -1,7 +1,7 @@
 /* يحقن الشريط العلوي والتذييل في كل صفحة. لإضافة صفحة جديدة للقائمة: عدّل مصفوفة PAGES */
 (function(){
   var s=document.currentScript, root=s.getAttribute('data-root')||'', cur=s.getAttribute('data-page')||'';
-  var PAGES=[['index.html','الرئيسية'],['grade2.html','الصف الثاني الإعدادي 🌿'],['grade3.html','الصف الثالث الإعدادي'],['journey.html','رحلة النجوم 🚀'],['summary.html','الملخص'],['ask.html','اسألني سؤال'],['quiz.html','الاختبارات والشهادات'],['register.html','سجّل الآن']];
+  var PAGES=[['index.html','الرئيسية'],['grade2.html','الصف الثاني الإعدادي 🌿'],['grade3.html','الصف الثالث الإعدادي'],['models.html','النماذج الاسترشادية 2027'],['journey.html','رحلة النجوم 🚀'],['summary.html','الملخص'],['ask.html','اسألني سؤال'],['quiz.html','الاختبارات والشهادات'],['register.html','سجّل الآن']];
   /* أيقونة التطبيق + قابلية التثبيت (تعمل عند النشر على https) */
   (function(){var hd=document.head;function L(rel,href){var l=document.createElement('link');l.rel=rel;l.href=root+href;hd.appendChild(l);}
     L('manifest','manifest.webmanifest');L('icon','assets/icon-192.png');L('apple-touch-icon','assets/icon-192.png');

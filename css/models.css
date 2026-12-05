@@ -1,0 +1,822 @@
+/* تنسيقات قسم النماذج الاسترشادية التفاعلية – الصف الثالث الإعدادي – علوم – 2027 */
+.models-hero {
+  background: linear-gradient(135deg, #14284B 0%, #1E3A6E 55%, #0F4C5C 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 24px 22px;
+  border: 2px solid #D4AF37;
+  box-shadow: 0 10px 28px rgba(20, 40, 75, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+.models-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 12% 20%, rgba(212, 175, 55, 0.16), transparent 45%);
+  pointer-events: none;
+}
+.models-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #D4AF37;
+  color: #14284B;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.models-hero h1 {
+  color: #fff;
+  font-size: clamp(22px, 4.5vw, 32px);
+  margin-bottom: 6px;
+}
+.models-hero p {
+  color: #D2E0F3;
+  font-size: 15.5px;
+  max-width: 760px;
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.hero-stat-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #FFFBEB;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* لوحة متابعة الطالب وتحليل الأداء */
+.analytics-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.analytics-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.stat-tile {
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.stat-tile small {
+  display: block;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+}
+.stat-tile b {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--c-v);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-tile.good b { color: var(--good); }
+.stat-tile.warn b { color: var(--c-i); }
+
+.storage-note {
+  background: var(--surface2);
+  border-inline-start: 4px solid #D4AF37;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* شبكة بطاقات النماذج الستة */
+.models-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 16px;
+}
+.model-card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  text-align: start;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  box-shadow: 0 4px 14px rgba(20, 40, 75, 0.06);
+}
+.model-card:hover,
+.model-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--m-color, var(--c-v));
+  box-shadow: 0 12px 26px rgba(20, 40, 75, 0.14);
+}
+.model-card:active {
+  transform: translateY(-1px) scale(0.992);
+}
+.model-card-top {
+  padding: 18px 18px 16px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+}
+.model-icon-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: #fff;
+  box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s ease;
+}
+.model-card:hover .model-icon-wrap {
+  transform: scale(1.07) rotate(-3deg);
+}
+.model-top-meta {
+  flex: 1;
+  min-width: 0;
+}
+.model-num-pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #FFFBEB;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+.model-card-top h2 {
+  color: #fff;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.model-card-body {
+  padding: 15px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.model-desc {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.model-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.m-badge {
+  background: var(--surface2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.m-badge.done {
+  background: var(--good-bg);
+  color: var(--good);
+  border-color: transparent;
+}
+.m-badge.warn {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #F59E0B;
+}
+.model-card-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  color: var(--c-v);
+  font-size: 15px;
+}
+
+/* مساحة حل النموذج */
+.ws-topbar {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ws-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ws-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ws-mini-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.ws-mini-icon svg {
+  width: 34px;
+  height: 34px;
+}
+.mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mode-btn {
+  flex: 1 1 170px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--surface2);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.18s ease;
+}
+.mode-btn:hover {
+  border-color: var(--c-v);
+}
+.mode-btn.active {
+  background: var(--c-v);
+  color: var(--on-c);
+  border-color: var(--c-v);
+  box-shadow: 0 4px 12px rgba(31, 62, 120, 0.25);
+}
+.mode-btn.challenge.active {
+  background: linear-gradient(135deg, #B45309, #D97706);
+  border-color: #F59E0B;
+  color: #fff;
+}
+
+/* شريط التقدم والمؤقت */
+.ws-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--surface2);
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+.prog-wrap {
+  flex: 1 1 220px;
+}
+.prog-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #14284B;
+  color: #FDE047;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.timer-pill.danger {
+  background: #991B1B;
+  color: #fff;
+  animation: pulse-timer 1s infinite alternate;
+}
+@keyframes pulse-timer {
+  from { transform: scale(1); }
+  to { transform: scale(1.03); }
+}
+
+/* خريطة أرقام الأسئلة */
+.q-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.q-dot {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  border-radius: 9px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.q-dot:hover { transform: translateY(-1px); border-color: var(--c-v); }
+.q-dot.current {
+  border: 2.5px solid var(--c-v);
+  box-shadow: 0 0 0 2px rgba(31, 62, 120, 0.18);
+}
+.q-dot.answered { background: var(--surface2); border-color: var(--c-r); }
+.q-dot.ok { background: var(--good-bg); color: var(--good); border-color: var(--good); }
+.q-dot.no { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.q-dot.flagged::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  inset-inline-end: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #F59E0B;
+  border: 1.5px solid #fff;
+}
+
+/* بطاقة السؤال التفاعلي */
+.q-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: q-fade 0.18s ease;
+}
+@keyframes q-fade {
+  from { opacity: 0.65; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.q-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.q-sec-pill {
+  background: var(--surface2);
+  color: var(--c-v);
+  border-inline-start: 4px solid var(--c-i);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 14px;
+}
+.q-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.q-type-badge {
+  background: var(--c-v);
+  color: var(--on-c);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.q-mistake-pill {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #F59E0B;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.flag-btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.flag-btn.flagged {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #F59E0B;
+}
+.q-stem {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.85;
+  color: var(--ink);
+}
+.q-num-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 7px;
+  border-radius: 10px;
+  background: var(--c-r);
+  color: var(--on-c);
+  font-weight: 800;
+  font-size: 15px;
+  margin-inline-end: 8px;
+}
+
+/* الرسومات والأشكال العلمية */
+.q-diag-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.q-diag-card {
+  margin: 0;
+  width: 100%;
+  max-width: 520px;
+  background: var(--surface2);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+}
+.q-diag-card figcaption {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.q-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #fff;
+  border-radius: 10px;
+  padding: 4px;
+  direction: ltr;
+}
+.svg-stroke { stroke: #1E293B; }
+.svg-dot { fill: #1E293B; }
+.svg-fill-ink { fill: #1E293B; }
+.svg-box { fill: #fff; stroke: #1E293B; }
+.svg-lbl { fill: #334155; font-family: 'Cairo', Tahoma, sans-serif; font-size: 12px; font-weight: 700; }
+.svg-sign { fill: #0F172A; font-family: 'Cairo', Tahoma, sans-serif; font-size: 14px; font-weight: 800; }
+
+/* خيارات الاختيار من متعدد */
+.mcq-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 10px;
+}
+.mcq-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+  width: 100%;
+  padding: 12px 14px;
+  min-height: 52px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.mcq-opt:hover:not(:disabled) {
+  border-color: var(--c-v);
+  transform: translateY(-1px);
+}
+.mcq-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--surface2);
+  color: var(--c-v);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex: none;
+}
+.mcq-opt.selected {
+  border-color: var(--c-v);
+  background: var(--surface2);
+}
+.mcq-opt.selected .mcq-letter {
+  background: var(--c-v);
+  color: var(--on-c);
+}
+.mcq-opt.correct {
+  border-color: var(--good);
+  background: var(--good-bg);
+  color: var(--good);
+}
+.mcq-opt.correct .mcq-letter {
+  background: var(--good);
+  color: #fff;
+}
+.mcq-opt.wrong {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.mcq-opt.wrong .mcq-letter {
+  background: var(--bad);
+  color: #fff;
+}
+
+/* حقول الكتابة والمقارنة والمسائل والوراثة */
+.essay-box {
+  width: 100%;
+  min-height: 98px;
+  resize: vertical;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.7;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+.essay-box:focus { border-color: var(--c-v); outline: none; }
+
+.math-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+.math-field-item {
+  background: var(--surface2);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.math-field-item label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.num-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.num-input-row input {
+  flex: 1;
+  min-width: 0;
+  direction: ltr;
+  text-align: center;
+  font: inherit;
+  font-weight: 800;
+  font-size: 18px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.unit-tag {
+  background: var(--c-v);
+  color: var(--on-c);
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.cmp-table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+}
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 440px;
+}
+.cmp-table th, .cmp-table td {
+  border: 1px solid var(--line);
+  padding: 10px;
+  vertical-align: middle;
+}
+.cmp-table th {
+  background: var(--c-v);
+  color: var(--on-c);
+  font-weight: 800;
+}
+.cmp-table td textarea,
+.cmp-table td input {
+  width: 100%;
+  font: inherit;
+  font-size: 14.5px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  resize: vertical;
+}
+
+/* مربع بانيت التفاعلي */
+.punnett-interactive {
+  background: var(--surface2);
+  border: 2px solid #A855F7;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.punnett-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.allele-chip {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #9333EA;
+  background: var(--surface);
+  color: #6B21A8;
+  cursor: pointer;
+}
+.punnett-grid-tbl {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 6px;
+  text-align: center;
+}
+.punnett-grid-tbl th {
+  background: #6B21A8;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px;
+}
+.punnett-grid-tbl td {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 6px;
+}
+.punnett-grid-tbl input {
+  width: 100%;
+  direction: ltr;
+  text-align: center;
+  font: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 6px;
+  border-radius: 7px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* صندوق الإجابة والتفسير */
+.answer-box {
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  background: var(--surface2);
+  line-height: 1.75;
+}
+.answer-box.ok { border-color: var(--good); background: var(--good-bg); }
+.answer-box.no { border-color: var(--bad); background: var(--bad-bg); }
+.answer-box.pending {
+  border-color: #F59E0B;
+  background: #FFFBEB;
+  color: #78350F;
+}
+@media (prefers-color-scheme: dark) {
+  .answer-box.pending {
+    background: #3B270C;
+    color: #FDE68A;
+  }
+  .m-badge.warn {
+    background: #3B270C;
+    color: #FDE68A;
+  }
+}
+.self-mark-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.self-btn {
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.self-btn.active-ok { background: var(--good); color: #fff; border-color: var(--good); }
+.self-btn.active-no { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+/* أزرار التنقل أسفل السؤال */
+.q-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+/* نتائج الامتحان والمراجعة */
+.review-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.rev-item {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-inline-start-width: 6px;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 10px;
+}
+.rev-item.ok { border-inline-start-color: var(--good); }
+.rev-item.no { border-inline-start-color: var(--bad); }
+.rev-item.pending { border-inline-start-color: #F59E0B; }
+
+@media (max-width: 640px) {
+  .q-card { padding: 14px; }
+  .q-stem { font-size: 17px; }
+  .model-card-top { padding: 14px; }
+  .model-icon-wrap { width: 56px; height: 56px; }
+}
