@@ -385,13 +385,6 @@
     var an = computeAnalytics();
     var icons = window.MODEL_ICONS || {};
 
-    var pendingCount = 0;
-    models.forEach(function (m) {
-      m.questions.forEach(function (q) {
-        if (getAnswer(q.id).status !== 'approved') pendingCount++;
-      });
-    });
-
     var impText = an.avgImprovement === null
       ? '—'
       : (an.avgImprovement >= 0 ? '+' + an.avgImprovement + '%' : an.avgImprovement + '%');
@@ -466,14 +459,17 @@
         '</button>';
     });
 
+    var waNum = (window.PLATFORM && window.PLATFORM.waNumber) || '201019793696';
+    var waPdfUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent('السلام عليكم مستر كيرلس عماد، لو سمحت محتاج ملف PDF بإجابات النماذج الاسترشادية التفاعلية – الصف الثالث الإعدادي 2027.');
+
     html += '  </div></section>' +
-      '<section class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">' +
+      '<section class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border:2px solid #D4AF37;background:linear-gradient(135deg,var(--surface),var(--surface2))">' +
       '  <div>' +
-      '    <h3 style="margin-bottom:4px">👩‍🏫 اعتماد ومراجعة الإجابات النموذجية</h3>' +
-      '    <p class="lead" style="font-size:14px">الأسئلة المعتمدة: <b>' + (meta.totalQuestions - pendingCount) + '</b> من ' + meta.totalQuestions + ' • أسئلة معلّمة بأنها «تحتاج مراجعة واعتماد المدرس»: <b>' + pendingCount + '</b>. لا تُعرض إجابات مخمّنة ولا يُصحح المقال آليًا.</p>' +
+      '    <h3 style="margin-bottom:4px;color:var(--c-v)">📄 هل تحتاج ملف PDF بالإجابات النموذجية؟</h3>' +
+      '    <p style="font-size:15px;font-weight:700">لو محتاج PDF بالإجابات تواصل مع المستر كيرلس عماد عبر الواتساب</p>' +
       '  </div>' +
       '  <div style="display:flex;gap:8px;flex-wrap:wrap">' +
-      '    <button type="button" class="btn alt" id="btnOpenTeacher" style="font-size:14px">إدارة واعتماد الإجابات</button>' +
+      '    <a class="btn" href="' + waPdfUrl + '" target="_blank" rel="noopener" style="text-decoration:none;background:#1B8049;color:#fff;font-size:14.5px">💬 تواصل عبر الواتساب</a>' +
       '    <a class="btn alt" href="grade3.html" style="text-decoration:none;font-size:14px">← بوابة 3 إعدادي</a>' +
       '  </div>' +
       '</section>';
@@ -496,15 +492,6 @@
           localStorage.removeItem(STORAGE_KEY);
           renderHub();
         }
-      });
-    }
-
-    var teacherBtn = document.getElementById('btnOpenTeacher');
-    if (teacherBtn) {
-      teacherBtn.addEventListener('click', function () {
-        state.view = 'teacher';
-        render();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
   }
@@ -1041,7 +1028,9 @@
       '  <button type="button" class="btn" id="btnRetryModel">🔄 إعادة المحاولة</button>' +
       (r.wrongIds.length && state.modelId ? '<button type="button" class="btn" id="btnRetryModelWrong" style="background:#B85A05">🎯 إعادة حل الأخطاء فقط (' + r.wrongIds.length + ')</button>' : '') +
       '  <button type="button" class="btn alt" id="btnResultToHub">🏠 قائمة النماذج الستة</button>' +
-      '</div></section>';
+      '</div>' +
+      '<div class="storage-note" style="margin-top:12px">📄 <b>لو محتاج PDF بالإجابات تواصل مع المستر كيرلس عماد عبر الواتساب:</b> <a href="https://wa.me/' + ((window.PLATFORM && window.PLATFORM.waNumber) || '201019793696') + '?text=' + encodeURIComponent('السلام عليكم مستر كيرلس عماد، لو سمحت محتاج ملف PDF بإجابات النماذج الاسترشادية التفاعلية – الصف الثالث الإعدادي 2027.') + '" target="_blank" rel="noopener" style="color:var(--good);font-weight:800">اضغط هنا للتواصل عبر الواتساب</a></div>' +
+      '</section>';
 
     /* مراجعة تفصيلية لكل الأسئلة */
     html += '<section class="card">' +

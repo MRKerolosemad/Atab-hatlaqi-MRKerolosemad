@@ -122,12 +122,12 @@
         '</figure>';
     },
 
-    /* النموذج 2 - س 10 (صفحة 7): دائرة تحقيق قانون أوم */
+    /* النموذج 2 - س 10 (صفحة 7): دائرة تحقيق قانون أوم (الفولتميتر على التوالي والأميتر على التوازي) */
     ohm_circuit_m2: function () {
       return '<figure class="q-diag-card" aria-label="دائرة كهربية لتحقيق قانون أوم - النموذج الثاني">' +
-        '<svg viewBox="0 0 420 220" class="q-svg" role="img" aria-label="دائرة كهربية بها بطارية ومفتاح وريوستات وأميتر ومقاومة ثابتة وفولتميتر">' +
+        '<svg viewBox="0 0 420 220" class="q-svg" role="img" aria-label="دائرة كهربية بها بطارية ومفتاح وريوستات وفولتميتر متصل على التوالي ومقاومة ثابتة وأميتر متصل على التوازي">' +
         '<!-- الإطار الخارجي -->' +
-        '<path d="M72 48 L120 48 M142 48 L182 48 M212 48 L250 48 M305 48 L352 48 L352 162 L274 162 M176 162 L72 162 L72 118 M72 90 L72 48" fill="none" class="svg-stroke" stroke-width="2.4"/>' +
+        '<path d="M72 48 L120 48 M142 48 L182 48 M212 48 L250 48 M305 48 L352 48 L352 162 L274 162 M176 162 L72 162 L72 120 M72 88 L72 48" fill="none" class="svg-stroke" stroke-width="2.4"/>' +
         '<!-- بطارية (+ يسار، - يمين) -->' +
         '<line x1="120" y1="34" x2="120" y2="62" class="svg-stroke" stroke-width="2.6"/>' +
         '<line x1="130" y1="41" x2="130" y2="55" class="svg-stroke" stroke-width="4.2"/>' +
@@ -136,27 +136,27 @@
         '<text x="115" y="29" text-anchor="middle" class="svg-sign">+</text>' +
         '<text x="145" y="29" text-anchor="middle" class="svg-sign">−</text>' +
         '<text x="131" y="21" text-anchor="middle" class="svg-lbl">بطارية</text>' +
-        '<!-- مفتاح -->' +
+        '<!-- مفتاح مغلق -->' +
         '<circle cx="182" cy="48" r="3" class="svg-dot"/><circle cx="212" cy="48" r="3" class="svg-dot"/>' +
         '<line x1="182" y1="48" x2="212" y2="48" class="svg-stroke" stroke-width="2.6"/>' +
         '<text x="197" y="24" text-anchor="middle" class="svg-lbl">مفتاح</text>' +
-        '<!-- ريوستات مطابق للشكل في صفحة 7 -->' +
+        '<!-- ريوستات -->' +
         '<polyline points="250,48 256,39 264,57 273,39 282,57 291,39 299,57 305,48" fill="none" class="svg-stroke" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<line x1="258" y1="62" x2="298" y2="33" class="svg-stroke" stroke-width="2"/>' +
-        '<polyline points="291,33 298,33 296,40" fill="none" class="svg-stroke" stroke-width="2"/>' +
-        '<line x1="258" y1="34" x2="296" y2="62" class="svg-stroke" stroke-width="2"/>' +
-        '<text x="278" y="22" text-anchor="middle" class="svg-lbl">ريوستات</text>' +
-        '<!-- أميتر A على اليسار -->' +
+        '<line x1="278" y1="26" x2="278" y2="39" class="svg-stroke" stroke-width="2"/>' +
+        '<polyline points="274,34 278,39 282,34" fill="none" class="svg-stroke" stroke-width="2"/>' +
+        '<text x="278" y="20" text-anchor="middle" class="svg-lbl">ريوستات</text>' +
+        '<!-- فولتميتر V متصل على التوالي على اليسار -->' +
         '<circle cx="72" cy="104" r="16" class="svg-box" stroke-width="2.4"/>' +
-        '<text x="72" y="109" text-anchor="middle" class="svg-sign">A</text>' +
+        '<text x="72" y="109" text-anchor="middle" class="svg-sign">V</text>' +
+        '<text x="114" y="109" text-anchor="middle" class="svg-lbl">فولتميتر</text>' +
         '<!-- مقاومة ثابتة -->' +
         '<polyline points="176,162 184,151 195,173 207,151 219,173 231,151 243,173 255,151 266,173 274,162" fill="none" class="svg-stroke" stroke-width="2.4" stroke-linejoin="round"/>' +
         '<text x="225" y="138" text-anchor="middle" class="svg-lbl">مقاومة ثابتة</text>' +
-        '<!-- فولتميتر V على التوازي -->' +
+        '<!-- أميتر A متصل على التوازي أسفل المقاومة -->' +
         '<path d="M168 162 L168 194 L208 194 M242 194 L282 194 L282 162" fill="none" class="svg-stroke" stroke-width="2.2"/>' +
         '<circle cx="225" cy="194" r="16" class="svg-box" stroke-width="2.4"/>' +
-        '<text x="225" y="199" text-anchor="middle" class="svg-sign">V</text>' +
-        '<text x="275" y="210" text-anchor="middle" class="svg-lbl">فولتميتر</text>' +
+        '<text x="225" y="199" text-anchor="middle" class="svg-sign">A</text>' +
+        '<text x="275" y="210" text-anchor="middle" class="svg-lbl">أميتر</text>' +
         '</svg>' +
         '<figcaption>دائرة تحقيق قانون أوم الموضحة في النموذج الثاني</figcaption>' +
         '</figure>';
